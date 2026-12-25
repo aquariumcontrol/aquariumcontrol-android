@@ -43,6 +43,7 @@ import me.tatarka.inject.annotations.Inject
  *
  * @property heatingSetValsRepository The repository for managing heating setpoint values.
  */
+// [impl->SW_REQ__android__ui_heating_manager]
 class HeatingSetValsViewModel @Inject constructor(
     private var heatingSetValsRepository: HeatingSetValsRepository,
 ) : ViewModel() {

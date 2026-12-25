@@ -41,6 +41,7 @@ import me.tatarka.inject.annotations.Inject
  * @property feedScheduleRepository The repository for managing scheduled feed entries.
  * @property feedProfilesRepository The repository for fetching feed profile details.
  */
+// [impl->SW_REQ__android__ui_feed_manager]
 @Inject
 class FeedScheduleViewModel(
     private val feedScheduleRepository: FeedScheduleRepository,

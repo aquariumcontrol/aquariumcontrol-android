@@ -56,6 +56,7 @@ import kotlinx.coroutines.flow.first
  *  @property dataStore The DataStore instance for persistent date tracking.
  *  @property logType The prefix/type of log for DataStore key storage.
  */
+// [impl->SW_REQ__android__kmp_paginated_history_cache]
 @OptIn(ExperimentalPagingApi::class)
 class HistoryRemoteMediator<T : BaseHistoryLogEntry>(
     private val database: RoomDatabase,

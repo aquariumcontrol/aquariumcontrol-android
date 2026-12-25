@@ -64,6 +64,7 @@ import me.tatarka.inject.annotations.Inject
  * @property repositoryScope The coroutine scope tied to the repository\'s lifecycle.
  * @property ioDispatcher The dispatcher for blocking IO operations.
  */
+// [impl->SW_REQ__android__kmp_feed_schedule_repository]
 @ApplicationScope
 open class FeedScheduleRepositoryImpl @Inject constructor(
     private val logger: Logger,

@@ -46,6 +46,7 @@ import com.mikepenz.aboutlibraries.Libs
 import com.mikepenz.aboutlibraries.ui.compose.m3.LibrariesContainer
 import com.mikepenz.aboutlibraries.util.withContext
 
+// [impl->SW_REQ__android__ui_info_and_licenses]
 @Composable
 fun InfoScreen() {
     // This screen displays information about the app, the developer and the licenses.

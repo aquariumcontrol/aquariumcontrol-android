@@ -22,6 +22,7 @@
 
 package com.laimburggasse.aquariumcontrol.common.data.remote
 
+// [impl->SW_REQ__android__kmp_ktor_rest_transport]
 object WebApiUrls {
     private const val BASE_URL = "/api.php?action="
     const val OVERVIEW_GET_DATA = "${BASE_URL}load_overview_signals"

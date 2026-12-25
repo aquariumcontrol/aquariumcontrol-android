@@ -42,6 +42,7 @@ import me.tatarka.inject.annotations.Inject
  *
  * @property scheduleRepository The repository providing schedule data and synchronization methods.
  */
+// [impl->SW_REQ__android__ui_schedule_manager]
 class ScheduleViewModel @Inject constructor(
     private val scheduleRepository: ScheduleRepository
 ): ViewModel() {

@@ -32,6 +32,7 @@ import com.laimburggasse.aquariumcontrol.common.presentation.maindropdownmenu.pr
 import com.laimburggasse.aquariumcontrol.common.presentation.maindropdownmenu.presentation.MainDropdownMenuComposable
 import com.laimburggasse.aquariumcontrol.common.presentation.theme.AquariumControllerTheme
 
+// [impl->SW_REQ__android__common_ui_framework]
 @Composable
 fun MainScaffold(
     isControllerLoaded: Boolean,

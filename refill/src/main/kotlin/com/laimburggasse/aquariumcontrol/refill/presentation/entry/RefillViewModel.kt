@@ -41,6 +41,7 @@ import me.tatarka.inject.annotations.Inject
  *
  * @property refillRepository The repository for fetching state and sending refill commands.
  */
+// [impl->SW_REQ__android__ui_refill_manager]
 class RefillViewModel @Inject constructor(private val refillRepository: RefillRepository): ViewModel() {
     /** Internal mutable flow for dispatching one-time screen events (e.g., Toasts). */
     private val _events = MutableSharedFlow<RefillScreenEvent>()

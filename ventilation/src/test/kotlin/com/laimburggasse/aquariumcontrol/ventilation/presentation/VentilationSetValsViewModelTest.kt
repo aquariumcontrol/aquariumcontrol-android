@@ -53,6 +53,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
+// [utest->SW_REQ__android__ui_ventilation_manager]
 @OptIn(ExperimentalCoroutinesApi::class)
 class VentilationSetValsViewModelTest {
 

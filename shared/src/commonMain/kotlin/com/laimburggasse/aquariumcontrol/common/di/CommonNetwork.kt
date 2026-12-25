@@ -25,6 +25,7 @@ package com.laimburggasse.aquariumcontrol.common.di
 import me.tatarka.inject.annotations.Provides
 import kotlinx.serialization.json.Json
 
+// [impl->SW_REQ__android__kmp_ktor_rest_transport]
 interface CommonNetwork {
     @Provides
     @ApplicationScope

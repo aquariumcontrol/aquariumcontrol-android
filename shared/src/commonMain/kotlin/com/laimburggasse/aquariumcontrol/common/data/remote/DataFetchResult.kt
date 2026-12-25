@@ -22,6 +22,7 @@
 
 package com.laimburggasse.aquariumcontrol.common.data.remote
 
+// [impl->SW_REQ__android__kmp_ktor_rest_transport]
 sealed class DataFetchResult<out T> {
     data class Success<out T>(val data: T) : DataFetchResult<T>()
     data class Error(val exception: Exception?, val errorMessage: String) : DataFetchResult<Nothing>()

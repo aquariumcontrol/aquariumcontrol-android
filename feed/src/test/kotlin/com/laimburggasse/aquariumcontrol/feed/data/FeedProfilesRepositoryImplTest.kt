@@ -67,6 +67,7 @@ import org.junit.Before
 import org.junit.Test
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 
+// [utest->SW_REQ__android__kmp_feed_profiles_repository]
 class FeedProfilesRepositoryImplTest {
 
     private lateinit var repository: FeedProfilesRepositoryImpl

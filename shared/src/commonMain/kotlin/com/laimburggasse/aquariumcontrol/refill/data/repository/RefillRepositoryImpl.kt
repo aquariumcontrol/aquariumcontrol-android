@@ -63,6 +63,7 @@ import me.tatarka.inject.annotations.Inject
  * @property repositoryScope The coroutine scope tied to the repository\'s lifecycle.
  * @property context The dispatcher provider for IO operations.
  */
+// [impl->SW_REQ__android__kmp_refill_repository]
 open class RefillRepositoryImpl @Inject constructor(
     private val logger: Logger,
     private val sessionManager: SessionManager,

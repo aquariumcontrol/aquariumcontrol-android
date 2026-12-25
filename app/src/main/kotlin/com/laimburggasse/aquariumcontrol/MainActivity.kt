@@ -109,6 +109,7 @@ import com.laimburggasse.aquariumcontrol.ventilation.presentation.VentilationSet
  * The main activity of the application, responsible for setting up the navigation host and
  * initializing the global session state.
  */
+// [impl->SW_REQ__android__app_navigation_shell]
 @Suppress("UNCHECKED_CAST")
 class MainActivity : ComponentActivity() {
 

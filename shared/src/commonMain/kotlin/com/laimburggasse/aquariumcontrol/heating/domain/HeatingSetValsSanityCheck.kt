@@ -34,6 +34,7 @@ import com.laimburggasse.aquariumcontrol.heating.domain.model.HeatingSetVals
  * @param heatingSetVals The setpoints to validate.
  * @return A [SetValsSanityCheckResult] indicating success or the specific error type.
  */
+// [impl->SW_REQ__android__kmp_heating_setpoints_and_sanity]
 fun heatingSetValsSanityCheck(heatingSetVals: HeatingSetVals):
         SetValsSanityCheckResult<Unit> {
     val heatingSetValInterval: ClosedFloatingPointRange<Double> = 20.0..30.0

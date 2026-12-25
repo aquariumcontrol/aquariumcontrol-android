@@ -38,6 +38,7 @@ import me.tatarka.inject.annotations.Inject
  * @property sessionManager The global session manager for controller context.
  * @property pager The Paging library Pager instance.
  */
+// [impl->SW_REQ__android__kmp_paginated_history_cache]
 open class HistoryRepositoryImpl<T : Any> @Inject constructor(
     sessionManager: SessionManager,
     private val pager: Pager<Int, T>

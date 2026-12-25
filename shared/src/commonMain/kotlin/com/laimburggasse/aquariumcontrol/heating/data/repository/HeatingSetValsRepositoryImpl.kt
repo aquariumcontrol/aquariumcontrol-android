@@ -64,6 +64,7 @@ import kotlin.time.Duration.Companion.milliseconds
  * @property repositoryScope Coroutine scope for reactive flows.
  * @property context Dispatcher provider for IO operations.
  */
+// [impl->SW_REQ__android__kmp_heating_setpoints_and_sanity]
 @ApplicationScope
 open class HeatingSetValsRepositoryImpl @Inject constructor(
     private val logger: Logger,

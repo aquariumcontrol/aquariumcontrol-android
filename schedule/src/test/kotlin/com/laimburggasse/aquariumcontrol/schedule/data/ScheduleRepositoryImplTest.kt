@@ -63,6 +63,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
+// [utest->SW_REQ__android__kmp_schedule_repository]
 @OptIn(ExperimentalCoroutinesApi::class)
 class ScheduleRepositoryImplTest {
 

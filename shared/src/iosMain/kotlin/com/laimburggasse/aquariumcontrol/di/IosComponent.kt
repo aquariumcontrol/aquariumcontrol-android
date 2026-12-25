@@ -19,6 +19,7 @@ import com.laimburggasse.aquariumcontrol.timedata.domain.repository.TimeDataRepo
 import com.laimburggasse.aquariumcontrol.ventilation.domain.repository.VentilationSetValsRepository
 import me.tatarka.inject.annotations.Component
 
+// [impl->SW_REQ__android__kmp_ios_bridge_export]
 @Component
 @ApplicationScope
 abstract class IosComponent : SharedModule, IosPlatformModule {

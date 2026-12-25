@@ -34,6 +34,7 @@ import com.laimburggasse.aquariumcontrol.ventilation.domain.model.VentilationSet
  * @param ventilationSetVals The setpoints to validate.
  * @return A [SetValsSanityCheckResult] indicating success or the specific error type.
  */
+// [impl->SW_REQ__android__kmp_ventilation_setpoints_and_sanity]
 fun ventilationSetValsSanityCheck(ventilationSetVals: VentilationSetVals):
         SetValsSanityCheckResult<Unit> {
     val ventilationSetValInterval: ClosedFloatingPointRange<Double> = 20.0..30.0

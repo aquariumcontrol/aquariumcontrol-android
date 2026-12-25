@@ -39,6 +39,7 @@ import me.tatarka.inject.annotations.Inject
  *
  * @property ballingProfilesRepository The repository for fetching and refreshing Balling profiles.
  */
+// [impl->SW_REQ__android__ui_balling_manager]
 class BallingProfilesViewModel @Inject constructor(
     private val ballingProfilesRepository: BallingProfilesRepository
 ): ViewModel() {

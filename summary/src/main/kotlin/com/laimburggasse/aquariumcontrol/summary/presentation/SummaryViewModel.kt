@@ -39,6 +39,7 @@ import me.tatarka.inject.annotations.Inject
  *
  * @property summaryRepository The repository for fetching and refreshing summary data.
  */
+// [impl->SW_REQ__android__ui_summary_dashboard]
 class SummaryViewModel @Inject constructor(
     private val summaryRepository: SummaryRepository
 ): ViewModel() {

@@ -1,0 +1,43 @@
+@startuml
+title Android Multi-Module & Shared KMP Architecture (COMP_ARC~__android~__kmp_and_module_architecture)
+
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 10
+skinparam packageStyle rectangle
+
+left to right direction
+
+package "Android Presentation (Jetpack Compose)" #E8F4FD {
+    component ":app\nMainActivity & NavHost\nAppComponent (kotlin-inject)" as App #DAE8FC
+    component ":common\nMainScaffold, Theme,\nGenericHistoryScreen, Routes" as Common #DAE8FC
+    component "Feature Modules (10)\n:controller, :summary, :timedata,\n:balling, :feed, :heating,\n:ventilation, :refill, :schedule, :info" as Features #DAE8FC
+}
+
+package "iOS Consumer\n(aquariumcontrol-ios)" #F5F5F5 {
+    component "SwiftUI Views &\nDataProviders\n(FlowCollector)" as IosApp #EEEEEE
+}
+
+package "Shared KMP Module (:shared)\nCOMP~__android~__shared_kmp" #E9F5E9 {
+    component "Domain Layer\n15 Repository Interfaces,\nSessionManager,\nHeating/Ventilation SanityChecks" as Domain #D5E8D4
+    component "Data Layer\n15 RepositoryImpls,\nHistoryRemoteMediator,\nKtor *ApiServices (WebApiUrls)" as Data #D5E8D4
+    component "Local Persistence\nRoom KMP (AquariumDatabase)\nDataStore (Default Profile)" as Local #D5E8D4
+    component "iOS Bridge\nIosComponent &\nIosComponentFactory" as IosBridge #C8E6C9
+}
+
+cloud "INT~__rest_api\nHTTPS + Basic Auth\napi.php?action=..." as RestApi #FFF2CC
+
+App --> Features : NavHost routes
+Features --> Common : shared UI & routes
+Features --> Domain : StateFlow / intents
+App ..> Domain : AppComponent\nextends SharedModule
+
+IosApp --> IosBridge : INT~__kmp_shared_bridge\n(Apple Framework)
+IosBridge --> Domain : exposes repositories
+
+Domain <-- Data : implements
+Data --> Local : profiles & paged history
+Data --> RestApi : Ktor HTTP/JSON
+
+@enduml

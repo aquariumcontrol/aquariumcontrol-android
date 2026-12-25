@@ -44,6 +44,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Before
 import org.junit.Test
 
+// [utest->SW_REQ__android__ui_controller_management]
 @OptIn(ExperimentalCoroutinesApi::class)
 class ControllerEditViewModelTest {
 

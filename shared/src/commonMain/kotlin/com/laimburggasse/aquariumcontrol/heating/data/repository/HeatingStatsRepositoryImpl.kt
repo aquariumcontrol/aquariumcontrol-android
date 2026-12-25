@@ -62,6 +62,7 @@ import me.tatarka.inject.annotations.Inject
  * @param logger Utility for recording exceptions.
  * @param sessionManager Manager providing the active controller profile.
  */
+// [impl->SW_REQ__android__kmp_heating_stats_repository]
 @ApplicationScope
 open class HeatingStatsRepositoryImpl @Inject constructor(
     logger: Logger,

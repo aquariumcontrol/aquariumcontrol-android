@@ -40,6 +40,7 @@ import me.tatarka.inject.annotations.Inject
  *
  * @property feedProfilesRepository The repository for managing and fetching feed profiles.
  */
+// [impl->SW_REQ__android__ui_feed_manager]
 class FeedProfilesViewModel @Inject constructor(
     val feedProfilesRepository: FeedProfilesRepository
 ) : ViewModel() {

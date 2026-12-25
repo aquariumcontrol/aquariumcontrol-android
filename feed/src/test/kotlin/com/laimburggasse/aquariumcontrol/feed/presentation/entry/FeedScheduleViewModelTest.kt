@@ -64,6 +64,7 @@ import org.junit.Before
 import org.junit.Test
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 
+// [utest->SW_REQ__android__ui_feed_manager]
 @OptIn(ExperimentalCoroutinesApi::class)
 class FeedScheduleViewModelTest {
 

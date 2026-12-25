@@ -43,6 +43,7 @@ import me.tatarka.inject.annotations.Inject
  *
  * @property ventilationSetValsRepository The repository for managing ventilation setpoint values.
  */
+// [impl->SW_REQ__android__ui_ventilation_manager]
 class VentilationSetValsViewModel @Inject constructor(
     private val ventilationSetValsRepository: VentilationSetValsRepository
 ) : ViewModel() {

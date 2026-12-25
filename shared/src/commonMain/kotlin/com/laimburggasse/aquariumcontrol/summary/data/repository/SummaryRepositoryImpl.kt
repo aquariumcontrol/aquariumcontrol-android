@@ -60,6 +60,7 @@ import me.tatarka.inject.annotations.Inject
  * @property repositoryScope Coroutine scope for reactive flow management.
  * @property context Dispatcher provider for IO operations.
  */
+// [impl->SW_REQ__android__kmp_summary_repository]
 open class SummaryRepositoryImpl @Inject constructor(
     private val logger: Logger,
     private val sessionManager: SessionManager,

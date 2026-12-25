@@ -22,6 +22,7 @@
 
 package com.laimburggasse.aquariumcontrol.common.presentation
 
+// [impl->SW_REQ__android__common_ui_framework]
 object ViewNavigationRoutes {
     var feed = "feed"
     var feedHistory = "feedHistory"

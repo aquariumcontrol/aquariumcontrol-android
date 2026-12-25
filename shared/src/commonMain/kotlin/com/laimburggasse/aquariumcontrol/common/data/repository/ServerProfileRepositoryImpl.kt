@@ -12,6 +12,7 @@ import com.laimburggasse.aquariumcontrol.common.di.ApplicationScope
  *
  * @property dao The Room DAO for controller profiles.
  */
+// [impl->SW_REQ__android__kmp_controller_profiles_and_session]
 @ApplicationScope
 class ServerProfileRepositoryImpl @Inject constructor(
     private val dao: ControllerProfileDao

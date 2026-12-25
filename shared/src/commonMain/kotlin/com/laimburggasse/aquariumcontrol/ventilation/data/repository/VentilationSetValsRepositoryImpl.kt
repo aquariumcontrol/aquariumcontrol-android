@@ -64,6 +64,7 @@ import kotlin.time.Duration.Companion.milliseconds
  * @property context Dispatcher provider for IO operations.
  * @param repositoryScope Coroutine scope for reactive flows.
  */
+// [impl->SW_REQ__android__kmp_ventilation_setpoints_and_sanity]
 @ApplicationScope
 open class VentilationSetValsRepositoryImpl @Inject constructor(
     private val logger: Logger,

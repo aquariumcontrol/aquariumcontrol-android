@@ -43,6 +43,7 @@ import me.tatarka.inject.annotations.Inject
  *
  * @property dao The Data Access Object for persisting controller profiles.
  */
+// [impl->SW_REQ__android__ui_controller_management]
 class ControllerAddViewModel @Inject constructor(
     private val dao: ControllerProfileDao,
 ): ViewModel() {

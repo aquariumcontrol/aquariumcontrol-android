@@ -56,6 +56,7 @@ import kotlinx.datetime.*
  * @property externalScope A coroutine scope for managing background tasks tied to the session lifetime.
  * @property database The AquariumDatabase instance.
  */
+// [impl->SW_REQ__android__kmp_controller_profiles_and_session]
 @Inject
 open class SessionManagerImpl(
     private val dataStore: DataStore<Preferences>,

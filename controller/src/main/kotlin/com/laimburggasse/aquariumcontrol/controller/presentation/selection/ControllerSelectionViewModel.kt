@@ -44,6 +44,7 @@ import me.tatarka.inject.annotations.Inject
  * @property dao The Data Access Object for database operations on controller profiles.
  * @property sessionManager The manager for global session state and profile selection.
  */
+// [impl->SW_REQ__android__ui_controller_management]
 class ControllerSelectionViewModel @Inject constructor(
     private val dao: ControllerProfileDao,
     private val sessionManager: SessionManager

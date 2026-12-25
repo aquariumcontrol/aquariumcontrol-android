@@ -70,6 +70,7 @@ import org.junit.Before
 import org.junit.Test
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 
+// [utest->SW_REQ__android__kmp_feed_schedule_repository]
 class FeedScheduleRepositoryImplTest {
 
     private lateinit var repository: FeedScheduleRepositoryImpl

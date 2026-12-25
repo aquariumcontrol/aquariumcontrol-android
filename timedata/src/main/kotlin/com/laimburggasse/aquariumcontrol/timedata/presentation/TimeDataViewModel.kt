@@ -39,6 +39,7 @@ import me.tatarka.inject.annotations.Inject
  *
  * @property timeDataRepository The repository for fetching and refreshing time data samples.
  */
+// [impl->SW_REQ__android__ui_timedata_charts]
 class TimeDataViewModel @Inject constructor(
     private val timeDataRepository: TimeDataRepository
 ) : ViewModel() {

@@ -39,6 +39,7 @@ import me.tatarka.inject.annotations.Inject
  *
  * @property heatingStatsRepository The repository for fetching and refreshing heating statistics.
  */
+// [impl->SW_REQ__android__ui_heating_manager]
 class HeatingStatsViewModel @Inject constructor(
     private val heatingStatsRepository: HeatingStatsRepository
 ): ViewModel() {

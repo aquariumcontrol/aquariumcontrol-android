@@ -47,6 +47,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
+// [utest->SW_REQ__android__kmp_ventilation_setpoints_and_sanity]
 @OptIn(ExperimentalCoroutinesApi::class)
 class VentilationSetValsRepositoryImplTest {
     private lateinit var repository: VentilationSetValsRepositoryImpl
