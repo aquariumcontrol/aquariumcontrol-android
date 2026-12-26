@@ -2,32 +2,61 @@
 Android & KMP Verification Suite
 ================================
 
-``aquariumcontrol-android`` combines five verification layers across the
-Android UI modules and the cross-platform ``:shared`` KMP module:
+Component Test Plan for :need:`MOD__android` (``aquariumcontrol-android``,
+including the cross-platform ``:shared`` KMP module consumed by both Android
+and iOS). For the system-wide verification strategy, see
+:doc:`/system/test_plan`.
 
-1. **Linting** — ``./gradlew lint`` static analysis.
-2. **JUnit Unit Tests (auto-extracted below)** — 26 test suites (141 ``@Test``
-   cases) covering all ``:shared`` repositories (mocking Ktor ``*ApiService``
-   interfaces) and Android ViewModels (using ``MockK`` and ``Turbine``),
-   annotated with ``// [utest->SW_REQ__android__*]`` and automatically
-   extracted into :doc:`generated_traces`.
-3. **Static Mobile-to-API Contract Check** — ``make check-android-api`` in
-   ``aquariumcontrol-doc`` verifies every endpoint in ``:shared``'s
+Scope & Test Levels
+===================
+
+``aquariumcontrol-android`` combines five verification layers across the
+Android Jetpack Compose modules and the shared KMP data/domain layer:
+
+#. **Static Analysis (Linting)** — ``./gradlew lint`` across all Gradle modules.
+#. **JUnit Unit Tests (auto-extracted below)** — 26 test suites (141 ``@Test``
+   cases) covering all ``:shared`` repositories and Android ViewModels.
+#. **Static Mobile-to-API Contract Check** — ``make check-android-api`` in
+   ``aquariumcontrol-doc`` verifying every endpoint in ``:shared``'s
    ``WebApiUrls.kt`` against ``aquariumcontrol-api/api.php``.
-4. **Compose Preview Screenshot Tests** — 66 screenshot test files validating
-   portrait/landscape and light/dark renderings across modules.
-5. **Instrumented Emulator Tests** — 26 connected Android test suites verifying
+#. **Compose Preview Screenshot Tests** — 66 screenshot test files validating
+   portrait/landscape and light/dark renderings across modules without an
+   emulator.
+#. **Instrumented Emulator Tests** — 26 connected Android test suites verifying
    full-screen rendering and navigation callbacks on a Pixel 5 emulator.
 
+Test Methodologies & Tools
+==========================
+
+* **Repository & ViewModel Unit Mocking:** JUnit unit tests mock Ktor
+  ``*ApiService`` interfaces for ``:shared`` repositories and use ``MockK`` +
+  ``Turbine`` to assert ``StateFlow`` emissions and UI event handling in
+  Android ViewModels. Coverage is measured with **JaCoCo** (excluding generated
+  DI code).
+* **Static API Contract Verification (CI-Enforced):** Zero-dependency Python
+  script ``scripts/check_android_api_contract.py`` confirms every declared
+  endpoint in ``WebApiUrls.kt`` exists in ``aquariumcontrol-api/api.php``.
+* **Multi-Configuration Visual Regression:** Compose Preview Screenshot Testing
+  validates four variants (portrait/landscape × light/dark) quickly on the JVM;
+  instrumented tests add full-screen screenshot verification
+  (``<ScreenName>Test``) and interactive navigation callback assertions
+  (``<ScreenName>UITest``) on an Android emulator.
+* **Traceability & JUnit XML Ingestion:** Unit test suites carry
+  ``// [utest->SW_REQ__android__*]`` annotations extracted into
+  :doc:`generated_traces`; Gradle ``TEST-*.xml`` reports can be ingested by
+  ``aquariumcontrol-doc``.
+
+Test Environment & Execution
+============================
+
 Linting
-=======
+-------
 
-Run ``./gradlew lint`` — this command shall yield no warnings. Use Android
-Studio code inspection for deeper static analysis (a few IDE-only inspections
-cannot be resolved automatically).
+Run ``./gradlew lint`` (should yield zero warnings); use Android Studio code
+inspection for deeper IDE-only static checks.
 
-Unit Tests & Coverage
-=====================
+Unit Tests & JaCoCo Coverage
+----------------------------
 
 .. code-block:: bash
 
@@ -48,32 +77,19 @@ To populate live passed/failed test status in ``aquariumcontrol-doc``:
    make strict ANDROID_JUNIT_DIR=../aquariumcontrol-android
 
 Mobile-to-API Static Contract Check
-===================================
-
-``aquariumcontrol-doc`` includes a zero-dependency static check
-(``scripts/check_android_api_contract.py``) verifying that every endpoint
-declared in ``:shared``'s ``WebApiUrls.kt`` exists as a registered ``case`` in
-``aquariumcontrol-api/api.php``:
+-----------------------------------
 
 .. code-block:: bash
 
    cd aquariumcontrol-doc
    make check-android-api
 
-This check also runs automatically during ``make html``, ``make strict``, and
-GitHub Actions CI.
-
 Compose Preview Screenshot Tests
-================================
+--------------------------------
 
-Compose preview screenshot tests run quickly without an emulator, covering four
-variants: portrait/landscape and light/dark mode.
-
-**Locations:**
-
-* Tests: ``<module>/src/screenshotTest/kotlin/com/aquariumcontrol/<module>/``
-* Reference images: ``<module>/src/screenshotTestDebug/kotlin/com/aquariumcontrol/<module>/``
-* HTML reports (reference, actual, delta): ``build/reports/screenshotTest/preview/debug/``
+* **Tests:** ``<module>/src/screenshotTest/kotlin/com/aquariumcontrol/<module>/``
+* **Reference images:** ``<module>/src/screenshotTestDebug/kotlin/com/aquariumcontrol/<module>/``
+* **HTML reports (reference, actual, delta):** ``build/reports/screenshotTest/preview/debug/``
 
 .. code-block:: bash
 
@@ -82,21 +98,10 @@ variants: portrait/landscape and light/dark mode.
 
 Omitting ``:<module>`` runs across all modules.
 
-**Limitations:**
-
-* Two tests inside ``:feed`` (``FeedProfileScheduleScreenTest``,
-  ``FeedHistoryScreenTest``) run in landscape mode only due to heap memory
-  usage.
-* The ``:info`` screen is excluded because ``LibrariesContainer`` renders
-  dynamic content that cannot be mocked.
-
 Instrumented Emulator Tests
-===========================
+---------------------------
 
-Instrumented tests run against an Android emulator (Pixel 5, API S) and cover
-full-screen screenshot verification (``<ScreenName>Test``) and navigation
-callback verification (``<ScreenName>UITest``). The ``:info`` screen is excluded
-because ``LibrariesContainer`` cannot be mocked.
+Run against an Android emulator (**Pixel 5, API S**):
 
 .. code-block:: bash
 
@@ -109,8 +114,26 @@ captures new images on the device under
 for download into the repository, while ``false`` validates against existing
 references.
 
-Auto-Extracted Unit Test Suites
-===============================
+Quality Gates & Known Limitations
+=================================
+
+* **CI gate:** ``make check-android-api`` runs automatically in
+  ``aquariumcontrol-doc`` GitHub Actions CI.
+* **Release gate:** Before building a signed Play Store ``.aab``
+  (:doc:`developer_guide`), ``./gradlew lint`` (zero warnings),
+  ``testDebugUnitTest``, ``validateDebugScreenshotTest``, and
+  ``connectedDebugAndroidTest`` must pass.
+* **Known limitations:**
+
+  * Two preview screenshot tests inside ``:feed``
+    (``FeedProfileScheduleScreenTest``, ``FeedHistoryScreenTest``) run in
+    landscape mode only due to JVM heap usage.
+  * The ``:info`` screen is excluded from both preview screenshot tests and
+    instrumented tests because ``LibrariesContainer`` renders dynamic content
+    that cannot be mocked deterministically.
+
+Traceable Test Cases
+====================
 
 .. needtable::
    :filter: type == 'test_case' and repo == 'aquariumcontrol-android'
