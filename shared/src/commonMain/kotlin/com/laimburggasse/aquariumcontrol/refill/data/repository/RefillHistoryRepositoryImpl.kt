@@ -24,8 +24,10 @@ package com.laimburggasse.aquariumcontrol.refill.data.repository
 
 import androidx.paging.*
 
+import com.laimburggasse.aquariumcontrol.common.data.remote.WebApiUrls
 import com.laimburggasse.aquariumcontrol.common.data.repository.HistoryRepositoryImpl
 import com.laimburggasse.aquariumcontrol.common.domain.SessionManager
+import com.laimburggasse.aquariumcontrol.refill.data.remote.RefillHistoryApiService
 import com.laimburggasse.aquariumcontrol.refill.domain.model.RefillHistoryLogEntry
 import com.laimburggasse.aquariumcontrol.refill.domain.repository.RefillHistoryRepository
 import kotlinx.coroutines.flow.Flow
@@ -37,10 +39,12 @@ import me.tatarka.inject.annotations.Inject
  *
  * @param sessionManager The manager for active session state.
  * @param pager The Pager instance used for loading paged history data.
+ * @param apiService The Ktor API service used for direct date-based history lookups.
  */
 open class RefillHistoryRepositoryImpl @Inject constructor(
     sessionManager: SessionManager,
-    pager: Pager<Int, RefillHistoryLogEntry>
+    pager: Pager<Int, RefillHistoryLogEntry>,
+    private val apiService: RefillHistoryApiService
 ) : HistoryRepositoryImpl<RefillHistoryLogEntry>(sessionManager, pager), RefillHistoryRepository {
 
     /**
@@ -49,11 +53,21 @@ open class RefillHistoryRepositoryImpl @Inject constructor(
     override val refillHistoryEventFlow: Flow<PagingData<RefillHistoryLogEntry>> = historyEventFlow
 
     /**
-     * Fetches refill history entries for a specific date.
-     * Currently, it returns an empty list as date-specific fetching is not implemented.
+     * Fetches refill history entries for a specific calendar date via Ktor.
      *
      * @param date The date in epoch milliseconds.
      * @return A list of [RefillHistoryLogEntry] for the given date.
      */
-    override suspend fun getHistory(date: Long): List<RefillHistoryLogEntry> = emptyList()
+    override suspend fun getHistory(date: Long): List<RefillHistoryLogEntry> {
+        val (url, authHeader) = resolveEndpoint(WebApiUrls.REFILL_LOAD_EVENTS) ?: return emptyList()
+        return apiService.getHistory(url, authHeader, date)
+    }
+
+    /**
+     * Fetches the earliest recorded refill history timestamp (epoch milliseconds).
+     */
+    override suspend fun getHistoryStart(): Long? {
+        val (url, authHeader) = resolveEndpoint(WebApiUrls.REFILL_LOAD_FIRST_EVENT) ?: return null
+        return apiService.getHistoryStart(url, authHeader).transformToTimestamp().takeIf { it > 0L }
+    }
 }

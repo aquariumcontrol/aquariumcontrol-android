@@ -26,6 +26,7 @@ import androidx.paging.Pager
 import androidx.paging.PagingData
 import com.laimburggasse.aquariumcontrol.common.domain.HistoryRepository
 import com.laimburggasse.aquariumcontrol.common.domain.SessionManager
+import com.laimburggasse.aquariumcontrol.common.util.Base64
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.*
 import me.tatarka.inject.annotations.Inject
@@ -40,7 +41,7 @@ import me.tatarka.inject.annotations.Inject
  */
 // [impl->SW_REQ__android__kmp_paginated_history_cache]
 open class HistoryRepositoryImpl<T : Any> @Inject constructor(
-    sessionManager: SessionManager,
+    protected val sessionManager: SessionManager,
     private val pager: Pager<Int, T>
 ) : HistoryRepository<T> {
 
@@ -65,13 +66,26 @@ open class HistoryRepositoryImpl<T : Any> @Inject constructor(
         }
 
     /**
-     * Fetches a full list of history items for a specific date.
-     * Currently, it returns an empty list as date-specific batch fetching is not implemented.
-     *
-     * @param date The date in epoch milliseconds.
-     * @return A list of history items for the given date.
+     * Resolves the full HTTP URL and Basic Auth header for [urlPath] using the
+     * currently selected controller profile in [sessionManager].
      */
+    protected fun resolveEndpoint(urlPath: String): Pair<String, String>? {
+        val user = sessionManager.getControllerUser()
+        val password = sessionManager.getControllerPassword()
+        val address = sessionManager.getControllerAddress()
+        val port = sessionManager.getControllerPort()
+        if (user == null || password == null || address == null || port == null) {
+            return null
+        }
+        val authHeader = "Basic " + Base64.encode("$user:$password".encodeToByteArray())
+        val baseUrl = "http://$address:$port"
+        val fullUrl = if (urlPath.startsWith("/")) "$baseUrl$urlPath" else "$baseUrl/$urlPath"
+        return fullUrl to authHeader
+    }
+
     override suspend fun getHistory(date: Long): List<T> = emptyList()
+
+    override suspend fun getHistoryStart(): Long? = null
 
     /**
      * Triggers a manual refresh of the paging flow.

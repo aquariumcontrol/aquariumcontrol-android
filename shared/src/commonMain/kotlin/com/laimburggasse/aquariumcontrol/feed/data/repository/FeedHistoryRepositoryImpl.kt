@@ -24,8 +24,10 @@ package com.laimburggasse.aquariumcontrol.feed.data.repository
 
 import androidx.paging.*
 
+import com.laimburggasse.aquariumcontrol.common.data.remote.WebApiUrls
 import com.laimburggasse.aquariumcontrol.common.data.repository.HistoryRepositoryImpl
 import com.laimburggasse.aquariumcontrol.common.domain.SessionManager
+import com.laimburggasse.aquariumcontrol.feed.data.remote.FeedHistoryApiService
 import com.laimburggasse.aquariumcontrol.feed.domain.model.FeedHistoryLogEntry
 import com.laimburggasse.aquariumcontrol.feed.domain.repository.FeedHistoryRepository
 import kotlinx.coroutines.flow.Flow
@@ -37,23 +39,35 @@ import me.tatarka.inject.annotations.Inject
  *
  * @param sessionManager The manager for active session state.
  * @param pager The Pager instance used for loading paged history data.
+ * @param apiService The Ktor API service used for direct date-based history lookups.
  */
 open class FeedHistoryRepositoryImpl @Inject constructor(
     sessionManager: SessionManager,
-    pager: Pager<Int, FeedHistoryLogEntry>
+    pager: Pager<Int, FeedHistoryLogEntry>,
+    private val apiService: FeedHistoryApiService
 ) : HistoryRepositoryImpl<FeedHistoryLogEntry>(sessionManager, pager), FeedHistoryRepository {
 
-        /**
+    /**
      * A flow of paged feed history log entries.
      */
     override val feedHistoryEventFlow: Flow<PagingData<FeedHistoryLogEntry>> = historyEventFlow
 
-        /**
-     * Fetches history entries for a specific date.
-     * Currently, it returns an empty list as date-specific fetching is not implemented.
+    /**
+     * Fetches history entries for a specific calendar date via Ktor.
      *
      * @param date The date in epoch milliseconds.
      * @return A list of [FeedHistoryLogEntry] for the given date.
      */
-    override suspend fun getHistory(date: Long): List<FeedHistoryLogEntry> = emptyList()
+    override suspend fun getHistory(date: Long): List<FeedHistoryLogEntry> {
+        val (url, authHeader) = resolveEndpoint(WebApiUrls.FEED_LOAD_EVENTS) ?: return emptyList()
+        return apiService.getHistory(url, authHeader, date)
+    }
+
+    /**
+     * Fetches the earliest recorded feed history timestamp (epoch milliseconds).
+     */
+    override suspend fun getHistoryStart(): Long? {
+        val (url, authHeader) = resolveEndpoint(WebApiUrls.FEED_LOAD_FIRST_EVENT) ?: return null
+        return apiService.getHistoryStart(url, authHeader).transformToTimestamp().takeIf { it > 0L }
+    }
 }

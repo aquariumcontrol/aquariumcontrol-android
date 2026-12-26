@@ -28,5 +28,8 @@ import kotlinx.coroutines.flow.Flow
 interface HistoryRepository<T : Any> {
     val historyEventFlow: Flow<PagingData<T>>
     suspend fun triggerRefresh()
+    @Throws(Exception::class)
     suspend fun getHistory(date: Long): List<T>
+    @Throws(Exception::class)
+    suspend fun getHistoryStart(): Long?
 }
