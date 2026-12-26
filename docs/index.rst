@@ -16,6 +16,8 @@ aggregated and built centrally by ``aquariumcontrol-doc`` (Option B).
 
    components
    architecture
+   developer_guide
+   shared_kmp
    requirements/index
    generated_traces
    verification
