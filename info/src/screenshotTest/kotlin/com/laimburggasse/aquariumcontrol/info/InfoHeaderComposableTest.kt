@@ -29,6 +29,12 @@ import com.android.tools.screenshot.PreviewTest
 import com.laimburggasse.aquariumcontrol.info.presentation.InfoHeaderComposableDarkPreview
 import com.laimburggasse.aquariumcontrol.info.presentation.InfoHeaderComposableLightPreview
 
+/**
+ * Verifies Compose screenshot rendering of InfoHeaderComposable in both dark and light themes,
+ * validating the app metadata, developer/repository hyperlinks, MIT license notice, and library
+ * attribution header of the Info screen.
+ */
+// [utest->SW_REQ__android__ui_info_and_licenses]
 class InfoHeaderComposableTest {
     @PreviewTest
     @Preview(showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)

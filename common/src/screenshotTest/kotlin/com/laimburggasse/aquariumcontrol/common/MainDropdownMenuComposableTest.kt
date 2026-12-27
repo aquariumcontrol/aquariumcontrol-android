@@ -29,6 +29,11 @@ import com.android.tools.screenshot.PreviewTest
 import com.laimburggasse.aquariumcontrol.common.presentation.maindropdownmenu.presentation.MainDropdownMenuComposableDarkPreview
 import com.laimburggasse.aquariumcontrol.common.presentation.maindropdownmenu.presentation.MainDropdownMenuComposableLightPreview
 
+/**
+ * Verifies Compose screenshot rendering of the shared MainDropdownMenuComposable navigation
+ * drawer/menu items in both dark and light AquariumControllerTheme configurations.
+ */
+// [utest->SW_REQ__android__common_ui_framework]
 class MainDropdownMenuComposableTest {
     @PreviewTest
     @Preview(showBackground = false, uiMode = Configuration.UI_MODE_NIGHT_YES)

@@ -87,6 +87,7 @@ kotlin {
         }
         jvmTest.dependencies {
             implementation(libs.ktor.client.cio)
+            implementation(libs.ktor.client.mock)
             implementation(libs.kotlinx.coroutines.test)
             implementation(libs.junit)
         }
