@@ -43,6 +43,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -66,10 +67,12 @@ fun BallingProfileEditScreen(
     // - Slider to adjust the dosing volume
     // - Text to display the current dosing volume
     // - Button to confirm the new dosing volume
+    // - Button to execute the currently edited balling profile
 
     val context: Context = LocalContext.current
     val configuration: Configuration = LocalConfiguration.current
     val toastText = stringResource(id = R.string.sent_request_to_controller_for_updating_dosing_volume)
+    val executeToastText = stringResource(id = R.string.sent_request_to_controller_for_executing_balling_profile)
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally
@@ -124,6 +127,47 @@ fun BallingProfileEditScreen(
                                     onEvent
                                 )
                             }
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 8.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Button(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .padding(end = 4.dp)
+                                        .testTag("updateBallingProfileButton"),
+                                    onClick = {
+                                        onEvent(
+                                            BallingProfileEditUiEvent.ConfirmDosingVolume(
+                                                newDosingValue = sliderPositionNewDosingVolume
+                                            )
+                                        )
+                                        Toast.makeText(context, toastText, Toast.LENGTH_SHORT).show()
+                                    },
+                                ) {
+                                    Text(
+                                        text = stringResource(id = R.string.update_dosing_value),
+                                        fontSize = 16.sp
+                                    )
+                                }
+                                Button(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .padding(start = 4.dp)
+                                        .testTag("executeBallingProfileButton"),
+                                    onClick = {
+                                        onEvent(BallingProfileEditUiEvent.ExecuteBallingProfile)
+                                        Toast.makeText(context, executeToastText, Toast.LENGTH_SHORT).show()
+                                    },
+                                ) {
+                                    Text(
+                                        text = stringResource(id = R.string.execute_balling_profile),
+                                        fontSize = 16.sp
+                                    )
+                                }
+                            }
                         }
 
                         else -> {
@@ -131,23 +175,42 @@ fun BallingProfileEditScreen(
                                 sliderPositionNewDosingVolume,
                                 onEvent
                             )
+                            Button(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 8.dp)
+                                    .testTag("updateBallingProfileButton"),
+                                onClick = {
+                                    onEvent(
+                                        BallingProfileEditUiEvent.ConfirmDosingVolume(
+                                            newDosingValue = sliderPositionNewDosingVolume
+                                        )
+                                    )
+                                    Toast.makeText(context, toastText, Toast.LENGTH_SHORT).show()
+                                },
+                            ) {
+                                Text(
+                                    text = stringResource(id = R.string.update_dosing_value),
+                                    fontSize = 16.sp
+                                )
+                            }
+                            Spacer(modifier = Modifier.size(size = 8.dp))
+                            Button(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 8.dp)
+                                    .testTag("executeBallingProfileButton"),
+                                onClick = {
+                                    onEvent(BallingProfileEditUiEvent.ExecuteBallingProfile)
+                                    Toast.makeText(context, executeToastText, Toast.LENGTH_SHORT).show()
+                                },
+                            ) {
+                                Text(
+                                    text = stringResource(id = R.string.execute_balling_profile),
+                                    fontSize = 16.sp
+                                )
+                            }
                         }
-                    }
-                    Button(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 8.dp),
-                        onClick = {
-                            onEvent(BallingProfileEditUiEvent.ConfirmDosingVolume(
-                                newDosingValue = sliderPositionNewDosingVolume)
-                            )
-                            Toast.makeText(context, toastText, Toast.LENGTH_SHORT).show()
-                        },
-                    ) {
-                        Text(
-                            text = stringResource(id = R.string.update_dosing_value),
-                            fontSize = 16.sp
-                        )
                     }
                 }
             }

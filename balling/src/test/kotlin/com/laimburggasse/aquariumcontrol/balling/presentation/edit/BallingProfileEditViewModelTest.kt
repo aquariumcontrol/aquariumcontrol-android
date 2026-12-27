@@ -43,7 +43,8 @@ import org.junit.Test
 
 /**
  * Verifies BallingProfileEditViewModel state transitions from Loading to Success for a selected
- * pump profile, editing the unconfirmed dosing volume, and committing updates via the repository.
+ * pump profile, editing the unconfirmed dosing volume, committing updates via the repository,
+ * and triggering immediate execution of the currently edited Balling profile.
  */
 // [utest->SW_REQ__android__ui_balling_manager]
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -134,6 +135,25 @@ class BallingProfileEditViewModelTest {
 
             // Assert
             coVerify(exactly = 1) { repository.updateBallingProfile(match { it.volume == newVolume }) }
+        }
+    }
+
+    @Test
+    fun `ExecuteBallingProfile event calls repository executeBallingProfile with edited pumpId`() = runTest {
+        coEvery { repository.executeBallingProfile(any()) } just Runs
+        val expectedPumpId = BallingMockData.mockBallingProfiles[0].pumpId
+
+        viewModel.ballingProfileEditUiState.test {
+            assertEquals(BallingProfileEditUiState.Loading, awaitItem())
+
+            viewModel.setProfileId(expectedPumpId)
+            repositoryFlow.value = DataFetchResult.Success(BallingMockData.mockBallingProfiles)
+            assertTrue(awaitItem() is BallingProfileEditUiState.Success)
+
+            viewModel.onEvent(BallingProfileEditUiEvent.ExecuteBallingProfile)
+            testDispatcher.scheduler.advanceUntilIdle()
+
+            coVerify(exactly = 1) { repository.executeBallingProfile(expectedPumpId) }
         }
     }
 }

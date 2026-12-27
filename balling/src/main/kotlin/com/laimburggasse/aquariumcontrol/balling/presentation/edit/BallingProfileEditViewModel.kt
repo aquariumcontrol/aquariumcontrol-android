@@ -140,6 +140,19 @@ class BallingProfileEditViewModel @Inject constructor(
 
     
     /**
+     * Triggers immediate manual execution of the Balling dosing profile currently being edited.
+     */
+    fun onExecuteBallingProfile() {
+        val currentState: BallingProfileEditUiState = ballingProfileEditUiState.value
+        if (currentState is BallingProfileEditUiState.Success) {
+            val pumpId = currentState.ballingProfile.pumpId
+            viewModelScope.launch {
+                ballingProfilesRepository.executeBallingProfile(pumpId = pumpId)
+            }
+        }
+    }
+
+    /**
      * Central event handler for UI interactions on the editing screen.
      *
      * @param event The specific [BallingProfileEditUiEvent] to handle.
@@ -151,6 +164,9 @@ class BallingProfileEditViewModel @Inject constructor(
             }
             is BallingProfileEditUiEvent.ChangeDosingVolume -> {
                 onVolumeChange(newVolume = event.newDosingValue)
+            }
+            BallingProfileEditUiEvent.ExecuteBallingProfile -> {
+                onExecuteBallingProfile()
             }
         }
     }

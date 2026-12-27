@@ -92,7 +92,7 @@ twelve Android Jetpack Compose and application modules under
    ``:timedata`` shall observe ``TimeDataViewModel`` and plot 24-hour sensor
    telemetry series with empty, loading, and error UI states.
 
-.. sw_req:: Display and Edit Balling Dosing Profiles and History
+.. sw_req:: Display, Edit, and Execute Balling Dosing Profiles and History
    :id: SW_REQ__android__ui_balling_manager
    :reqtype: Functional
    :safety: none
@@ -100,13 +100,14 @@ twelve Android Jetpack Compose and application modules under
    :status: valid
    :repo: aquariumcontrol-android
    :satisfied_by: COMP__android__balling
-   :derived_from: SYS_REQ__api__expose_telemetry_and_config
+   :derived_from: SYS_REQ__api__expose_telemetry_and_config, SYS_REQ__mineral__execute_manual_dosing
    :verification_method: unit_test
    :tags: needs_impl, needs_utest
    :version: 1
 
    ``:balling`` shall present Balling pump profiles (``BallingProfilesViewModel``),
-   allow editing individual pump dosing volumes (``BallingProfileEditViewModel``),
+   allow editing individual pump dosing volumes and triggering immediate manual
+   execution of the currently edited profile (``BallingProfileEditViewModel``),
    and display paginated Balling dosing history.
 
 .. sw_req:: Manage Feed Profiles, Phase Visualization, Execution, and Schedule UI

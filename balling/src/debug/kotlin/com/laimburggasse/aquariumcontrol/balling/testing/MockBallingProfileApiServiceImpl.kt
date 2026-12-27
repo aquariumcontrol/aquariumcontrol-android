@@ -29,6 +29,9 @@ class MockBallingProfileApiServiceImpl(
     private var mockBallingProfiles: List<BallingProfile>? = null
 ): BallingProfileApiService {
 
+    var lastExecutedUrl: String? = null
+    var executeSucceeds: Boolean = true
+
     override suspend fun getBallingProfiles(
         url: String,
         authHeader: String
@@ -42,6 +45,14 @@ class MockBallingProfileApiServiceImpl(
         params: Map<String, String>
     ): Boolean {
         return mockBallingProfiles != null
+    }
+
+    override suspend fun executeBallingProfile(
+        url: String,
+        authHeader: String
+    ): Boolean {
+        lastExecutedUrl = url
+        return executeSucceeds && mockBallingProfiles != null
     }
 
     fun updateMockBallingProfile(updatedBallingProfile: BallingProfile?) {

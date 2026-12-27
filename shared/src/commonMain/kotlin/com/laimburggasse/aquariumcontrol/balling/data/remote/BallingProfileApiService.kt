@@ -35,4 +35,9 @@ interface BallingProfileApiService {
         authHeader: String,
         params: Map<String, String>
     ): Boolean
+
+    suspend fun executeBallingProfile(
+        url: String,
+        authHeader: String
+    ): Boolean
 }

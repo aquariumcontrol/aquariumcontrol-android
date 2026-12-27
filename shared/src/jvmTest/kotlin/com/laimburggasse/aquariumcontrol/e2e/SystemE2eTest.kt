@@ -266,9 +266,11 @@ class SystemE2eTest {
     /**
      * Verifies KMP BallingProfileReader and KtorBallingProfileApiService read seeded
      * Balling dosing profiles from MariaDB, update pump 1 dosing volume via the PHP API,
-     * and persist the change without altering other pumps.
+     * persist the change without altering other pumps, and dispatch manual execution via
+     * execute_balling_profile (accepting valid pumpId=1 and rejecting unknown pumpId=9999).
      */
     // [stest->SYS_REQ__mineral__read_profiles]
+    // [stest->SYS_REQ__mineral__execute_manual_dosing]
     // [stest->SYS_REQ__api__expose_telemetry_and_config]
     @Test
     fun testBallingProfilesReadAndUpdatePersistence() = runBlocking {
@@ -300,6 +302,19 @@ class SystemE2eTest {
         val reloaded = reader.readBallingProfiles() as DataFetchResult.Success
         assertEquals(1.25, reloaded.data.first { it.pumpId == 1 }.volume, 0.01)
         assertEquals(0.5, reloaded.data.first { it.pumpId == 2 }.volume, 0.01)
+
+        // Trigger execute_balling_profile (Phase 1 exercises API dispatch in simulation mode)
+        val execOk = apiService.executeBallingProfile(
+            url = E2eTestEnvironment.endpoint(WebApiUrls.BALLING_EXECUTE_PROFILE + "1"),
+            authHeader = E2eTestEnvironment.authHeader()
+        )
+        assertTrue("executeBallingProfile should return true for pumpId=1", execOk)
+
+        val execUnknown = apiService.executeBallingProfile(
+            url = E2eTestEnvironment.endpoint(WebApiUrls.BALLING_EXECUTE_PROFILE + "9999"),
+            authHeader = E2eTestEnvironment.authHeader()
+        )
+        assertFalse("executeBallingProfile should return false for unknown pumpId=9999", execUnknown)
     }
 
     /**

@@ -22,6 +22,8 @@
 
 package com.laimburggasse.aquariumcontrol.e2e
 
+import com.laimburggasse.aquariumcontrol.balling.data.remote.KtorBallingHistoryApiService
+import com.laimburggasse.aquariumcontrol.balling.data.remote.KtorBallingProfileApiService
 import com.laimburggasse.aquariumcontrol.common.data.remote.DataFetchResult
 import com.laimburggasse.aquariumcontrol.common.data.remote.WebApiParams
 import com.laimburggasse.aquariumcontrol.common.data.remote.WebApiUrls
@@ -381,6 +383,83 @@ class SystemE2ePhase2Test {
             profileApi.deleteFeedProfile(
                 url = E2eTestEnvironment.endpoint(WebApiUrls.FEED_DELETE_PROFILE + domainProfile.profileID),
                 authHeader = E2eTestEnvironment.authHeader()
+            )
+        }
+    }
+
+    /**
+     * Verifies end-to-end manual Balling dosing execution: updates pump 1 dosing volume to a
+     * distinctive value via KMP/API, triggers execute_balling_profile through aquarium_client
+     * and POSIX MQ so aquarium_control actuates the simulated peristaltic pump over TCP, and
+     * confirms a new balling_log entry appears in MariaDB via KtorBallingHistoryApiService.
+     */
+    // [stest->SYS_REQ__mineral__execute_manual_dosing]
+    // [stest->SYS_REQ__mineral__log_database]
+    // [stest->SYS_REQ__relays__control_actuators]
+    // [stest->SYS_REQ__simulator__virtual_actuator_commands]
+    @Test
+    fun testRemoteBallingExecutionViaPosixMqLogsToDatabase() = runBlocking {
+        val ballingApi = KtorBallingProfileApiService(client)
+        val historyApi = KtorBallingHistoryApiService(client)
+        val targetPumpId = 1
+        val targetVolume = 0.75
+
+        try {
+            assertTrue(
+                "updateBallingProfile should succeed before manual execution",
+                ballingApi.updateBallingProfile(
+                    url = E2eTestEnvironment.endpoint(WebApiUrls.BALLING_UPDATE_SET_VALS),
+                    authHeader = E2eTestEnvironment.authHeader(),
+                    params = mapOf(
+                        WebApiParams.PUMP_ID to targetPumpId.toString(),
+                        WebApiParams.DOSING_VOLUME to targetVolume.toString()
+                    )
+                )
+            )
+
+            val serverDateMillis = readLiveSummary().timestamp
+            val beforeCount = historyApi.getHistory(
+                url = E2eTestEnvironment.endpoint(WebApiUrls.BALLING_LOAD_EVENTS),
+                authHeader = E2eTestEnvironment.authHeader(),
+                date = serverDateMillis
+            ).count { it.pumpId == targetPumpId }
+
+            // Trigger manual Balling dosing over POSIX MQ -> aquarium_control -> aquarium_test_server -> balling_log
+            val execOk = ballingApi.executeBallingProfile(
+                url = E2eTestEnvironment.endpoint(WebApiUrls.BALLING_EXECUTE_PROFILE + targetPumpId),
+                authHeader = E2eTestEnvironment.authHeader()
+            )
+            assertTrue("executeBallingProfile should succeed", execOk)
+
+            val updatedEntries = pollUntil(
+                timeoutMs = 20_000L,
+                intervalMs = 500L,
+                description = "new balling_log entry for pumpId=$targetPumpId (beforeCount=$beforeCount)",
+                predicate = { entries ->
+                    entries.count { it.pumpId == targetPumpId } > beforeCount
+                }
+            ) {
+                historyApi.getHistory(
+                    url = E2eTestEnvironment.endpoint(WebApiUrls.BALLING_LOAD_EVENTS),
+                    authHeader = E2eTestEnvironment.authHeader(),
+                    date = serverDateMillis
+                )
+            }
+
+            val newest = updatedEntries
+                .filter { it.pumpId == targetPumpId }
+                .maxByOrNull { it.timestamp }
+            assertNotNull("Expected a newly logged Balling entry for pump $targetPumpId", newest)
+            assertEquals("Ca", newest!!.label)
+            assertEquals(targetVolume, newest.volume, 0.05)
+        } finally {
+            ballingApi.updateBallingProfile(
+                url = E2eTestEnvironment.endpoint(WebApiUrls.BALLING_UPDATE_SET_VALS),
+                authHeader = E2eTestEnvironment.authHeader(),
+                params = mapOf(
+                    WebApiParams.PUMP_ID to targetPumpId.toString(),
+                    WebApiParams.DOSING_VOLUME to "0.6"
+                )
             )
         }
     }

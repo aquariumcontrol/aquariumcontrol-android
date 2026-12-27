@@ -36,4 +36,14 @@ class KtorBallingProfileApiService @Inject constructor(
         }
         return response.status.isSuccess()
     }
+
+    override suspend fun executeBallingProfile(
+        url: String,
+        authHeader: String
+    ): Boolean {
+        val response = client.post(url) {
+            header("Authorization", authHeader)
+        }
+        return response.status.isSuccess()
+    }
 }

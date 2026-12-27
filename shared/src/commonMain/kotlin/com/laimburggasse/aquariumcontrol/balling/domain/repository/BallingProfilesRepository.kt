@@ -29,5 +29,6 @@ import kotlinx.coroutines.flow.StateFlow
 interface BallingProfilesRepository {
     val ballingProfiles: StateFlow<DataFetchResult<List<BallingProfile>>>
     suspend fun updateBallingProfile(ballingProfile: BallingProfile)
+    suspend fun executeBallingProfile(pumpId: Int)
     suspend fun triggerRefresh()
 }

@@ -74,6 +74,7 @@ object GlobalConstants {
     const val ERR_MSG_LOADING_FEED_PROFILES_FAILED = "Loading feed profiles failed."
 
     const val ERR_MSG_UPDATING_BALLING_PROFILE_FAILED = "Update of Balling profile on server failed."
+    const val ERR_MSG_EXECUTING_BALLING_PROFILE_FAILED = "Execution of Balling profile on server failed."
     const val ERR_MSG_UPDATING_FEED_PROFILE_FAILED = "Update of feed profile on server failed."
     const val ERR_MSG_EXECUTING_FEED_PROFILE_FAILED = "Execution of feed profile on server failed."
     const val ERR_MSG_INVALID_CONTROLLER_ADDRESS = "No valid controller address."

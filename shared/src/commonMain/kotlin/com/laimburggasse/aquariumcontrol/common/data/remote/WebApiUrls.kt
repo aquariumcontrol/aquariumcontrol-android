@@ -47,6 +47,7 @@ object WebApiUrls {
     const val FEED_SCHEDULE_DELETE_ENTRY = "${BASE_URL}delete_feed_schedule_entry"
     const val BALLING_LOAD_SET_VALS = "${BASE_URL}load_balling_set_vals"
     const val BALLING_UPDATE_SET_VALS = "${BASE_URL}update_balling_set_vals"
+    const val BALLING_EXECUTE_PROFILE = "${BASE_URL}execute_balling_profile&pumpId="
     const val BALLING_LOAD_EVENTS = "${BASE_URL}load_balling_log"
     const val BALLING_LOAD_FIRST_EVENT = "${BASE_URL}load_balling_log_start"
     const val HEATING_LOAD_STATS = "${BASE_URL}load_heating_stats"

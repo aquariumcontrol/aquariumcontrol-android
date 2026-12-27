@@ -7,6 +7,7 @@
     <string name="balling_dosing_profile">"Balling dosing profile: "</string>
     <string name="ml">" ml"</string>
     <string name="sent_request_to_controller_for_updating_dosing_volume">Sent request to controller for updating dosing volume</string>
+    <string name="sent_request_to_controller_for_executing_balling_profile">Sent request to controller for executing Balling profile</string>
     <string name="new_dosing_volume_ml_h">New Dosing Volume (ml/h)</string>
     <string name="pump_id">"Pump ID: "</string>
     <string name="dosing_volume">"Dosing volume: "</string>
@@ -18,4 +19,5 @@
     <string name="balling_profile_not_found">Balling profile not found</string>
     <string name="label">"Label: "</string>
     <string name="update_dosing_value">Update Dosing Value</string>
+    <string name="execute_balling_profile">Execute Balling Profile</string>
 </resources>

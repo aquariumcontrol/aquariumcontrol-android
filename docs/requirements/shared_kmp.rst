@@ -96,7 +96,7 @@ iOS applications via :need:`INT__kmp_shared_bridge`.
    controller profile, expose typed telemetry samples through ``StateFlow``,
    and emit ``Error`` on network or API failures.
 
-.. sw_req:: Manage Balling Pump Setpoints with Optimistic Updates
+.. sw_req:: Manage Balling Pump Setpoints and Remote Execution
    :id: SW_REQ__android__kmp_balling_repository
    :reqtype: Functional
    :safety: none
@@ -104,15 +104,16 @@ iOS applications via :need:`INT__kmp_shared_bridge`.
    :status: valid
    :repo: aquariumcontrol-android
    :satisfied_by: COMP__android__shared_kmp
-   :derived_from: SYS_REQ__api__expose_telemetry_and_config
+   :derived_from: SYS_REQ__api__expose_telemetry_and_config, SYS_REQ__mineral__execute_manual_dosing
    :verification_method: unit_test
    :tags: needs_impl, needs_utest
    :version: 1
 
    ``BallingProfilesRepositoryImpl`` shall load Balling pump profiles via
    ``load_balling_set_vals``, apply optimistic updates when modifying dosing
-   volumes via ``update_balling_set_vals``, refresh from the backend on
-   success, and emit ``Error`` on failure.
+   volumes via ``update_balling_set_vals``, trigger immediate manual dosing
+   execution for a pump profile via ``execute_balling_profile``, refresh from
+   the backend on update success, and emit ``Error`` on failure.
 
 .. sw_req:: Manage Feed Profiles and Remote Feed Execution
    :id: SW_REQ__android__kmp_feed_profiles_repository

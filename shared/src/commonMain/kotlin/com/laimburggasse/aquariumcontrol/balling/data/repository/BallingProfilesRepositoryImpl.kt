@@ -146,6 +146,53 @@ open class BallingProfilesRepositoryImpl @Inject constructor(
     }
 
     /**
+     * Triggers the immediate manual execution of a specific Balling dosing pump profile on the
+     * controller hardware.
+     *
+     * @param pumpId The ID of the Balling dosing pump profile to execute.
+     */
+    override suspend fun executeBallingProfile(pumpId: Int) {
+        val controllerAddress = sessionManager.getControllerAddress()
+        if (controllerAddress.isNullOrBlank()) {
+            localState.update {
+                it.copy(
+                    failureResult = DataFetchResult.Error(
+                        exception = null,
+                        errorMessage = GlobalConstants.ERR_MSG_INVALID_CONTROLLER_ADDRESS
+                    )
+                )
+            }
+            return
+        }
+
+        val user = sessionManager.getControllerUser() ?: ""
+        val password = sessionManager.getControllerPassword() ?: ""
+        val port = sessionManager.getControllerPort()
+        val url = "http://" + controllerAddress + ":" + port + WebApiUrls.BALLING_EXECUTE_PROFILE + pumpId
+        val authHeader = "Basic " + Base64.encode(("$user:$password").encodeToByteArray())
+
+        val requestSuccess = withContext(ioDispatcher.dispatcher) {
+            try {
+                apiService.executeBallingProfile(url, authHeader)
+            } catch (e: Exception) {
+                logger.recordException(e)
+                false
+            }
+        }
+
+        if (!requestSuccess) {
+            localState.update {
+                it.copy(
+                    failureResult = DataFetchResult.Error(
+                        exception = null,
+                        errorMessage = GlobalConstants.ERR_MSG_EXECUTING_BALLING_PROFILE_FAILED
+                    )
+                )
+            }
+        }
+    }
+
+    /**
      * Forces a refresh of the Balling profiles from the network.
      * Clears any existing error state before triggering the refresh.
      */

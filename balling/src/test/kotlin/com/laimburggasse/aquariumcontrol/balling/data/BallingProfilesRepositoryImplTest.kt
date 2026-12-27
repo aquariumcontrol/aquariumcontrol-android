@@ -50,8 +50,8 @@ import org.junit.Test
 
 /**
  * Verifies BallingProfilesRepositoryImpl coroutine flow emissions (Loading to Success when a
- * controller is selected), optimistic dosing-volume updates with subsequent refresh, and Error
- * emission on API update failure.
+ * controller is selected), optimistic dosing-volume updates with subsequent refresh, manual
+ * Balling profile execution dispatch, and Error emission on API update or execution failure.
  */
 // [utest->SW_REQ__android__kmp_balling_repository]
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -170,6 +170,51 @@ class BallingProfilesRepositoryImplTest {
             }
             assertTrue("Expected DataFetchResult.Error but never received one", foundError)
 
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `executeBallingProfile calls API endpoint with pumpId and keeps Success state`() = runTest {
+        mockSessionManagerImpl.selectControllerById(0)
+        val pumpId = BallingMockData.mockBallingProfiles[0].pumpId
+
+        repository.ballingProfiles.test {
+            assertTrue(awaitItem() is DataFetchResult.Loading)
+            assertTrue(awaitItem() is DataFetchResult.Success)
+
+            repository.executeBallingProfile(pumpId)
+            testDispatcher.scheduler.advanceUntilIdle()
+
+            assertTrue(
+                "Expected execute_balling_profile URL with pumpId=$pumpId, got ${mockBallingProfileApiService.lastExecutedUrl}",
+                mockBallingProfileApiService.lastExecutedUrl?.endsWith("execute_balling_profile&pumpId=$pumpId") == true
+            )
+            expectNoEvents()
+        }
+    }
+
+    @Test
+    fun `executeBallingProfile failure emits Error result`() = runTest {
+        mockSessionManagerImpl.selectControllerById(0)
+
+        repository.ballingProfiles.test {
+            assertTrue(awaitItem() is DataFetchResult.Loading)
+            assertTrue(awaitItem() is DataFetchResult.Success)
+
+            mockBallingProfileApiService.executeSucceeds = false
+            repository.executeBallingProfile(BallingMockData.mockBallingProfiles[0].pumpId)
+            testDispatcher.scheduler.advanceUntilIdle()
+
+            var foundError = false
+            for (i in 0..10) {
+                val item = awaitItem()
+                if (item is DataFetchResult.Error) {
+                    foundError = true
+                    break
+                }
+            }
+            assertTrue("Expected DataFetchResult.Error on execute failure", foundError)
             cancelAndIgnoreRemainingEvents()
         }
     }
