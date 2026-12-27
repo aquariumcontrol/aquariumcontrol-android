@@ -130,7 +130,23 @@ tasks.register<Test>("e2eTest") {
     val jvmTestTask = tasks.named<Test>("jvmTest").get()
     testClassesDirs = jvmTestTask.testClassesDirs
     classpath = jvmTestTask.classpath
-    include("**/e2e/**")
+    include("**/e2e/SystemE2eTest.class")
+    listOf("e2e.host", "e2e.port", "e2e.user", "e2e.password").forEach { prop ->
+        System.getProperty(prop)?.let { systemProperty(prop, it) }
+    }
+    testLogging {
+        events("passed", "skipped", "failed")
+        showStandardStreams = true
+    }
+}
+
+tasks.register<Test>("e2ePhase2Test") {
+    group = "verification"
+    description = "Runs cross-repository Phase 2 closed-loop E2E tests (KMP :shared <-> PHP API <-> MariaDB <-> aquarium_control + simulator)."
+    val jvmTestTask = tasks.named<Test>("jvmTest").get()
+    testClassesDirs = jvmTestTask.testClassesDirs
+    classpath = jvmTestTask.classpath
+    include("**/e2e/SystemE2ePhase2Test.class")
     listOf("e2e.host", "e2e.port", "e2e.user", "e2e.password").forEach { prop ->
         System.getProperty(prop)?.let { systemProperty(prop, it) }
     }
