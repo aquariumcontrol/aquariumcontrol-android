@@ -85,6 +85,11 @@ kotlin {
         iosMain.dependencies {
             implementation(libs.ktor.client.darwin)
         }
+        jvmTest.dependencies {
+            implementation(libs.ktor.client.cio)
+            implementation(libs.kotlinx.coroutines.test)
+            implementation(libs.junit)
+        }
     }
 }
 
@@ -111,4 +116,26 @@ dependencies {
 
 ksp {
     arg("room.generateKotlin", "true")
+}
+
+// Keep offline JVM unit tests fast by excluding cross-repo E2E tests by default;
+// run E2E tests explicitly via `:shared:e2eTest` (invoked by aquariumcontrol-e2e/scripts/run_phase1.sh).
+tasks.named<Test>("jvmTest") {
+    exclude("**/e2e/**")
+}
+
+tasks.register<Test>("e2eTest") {
+    group = "verification"
+    description = "Runs cross-repository Phase 1 E2E tests (KMP :shared <-> PHP REST API <-> MariaDB)."
+    val jvmTestTask = tasks.named<Test>("jvmTest").get()
+    testClassesDirs = jvmTestTask.testClassesDirs
+    classpath = jvmTestTask.classpath
+    include("**/e2e/**")
+    listOf("e2e.host", "e2e.port", "e2e.user", "e2e.password").forEach { prop ->
+        System.getProperty(prop)?.let { systemProperty(prop, it) }
+    }
+    testLogging {
+        events("passed", "skipped", "failed")
+        showStandardStreams = true
+    }
 }
