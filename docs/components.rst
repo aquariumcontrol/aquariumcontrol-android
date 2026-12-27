@@ -1,6 +1,6 @@
-==================================
-aquariumcontrol-android Components
-==================================
+======================
+Android App Components
+======================
 
 Software module (``sw_mod`` / ``MOD__``) and Gradle-module component inventory
 (``comp`` / ``COMP__``) for ``aquariumcontrol-android``, mirroring

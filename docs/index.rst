@@ -1,6 +1,6 @@
-============================
-aquariumcontrol-android Docs
-============================
+===========
+Android App
+===========
 
 Component-level architecture, software requirements (``sw_req``), auto-extracted
 Kotlin implementation & JUnit test traces (``code_impl``, ``test_case``), and
