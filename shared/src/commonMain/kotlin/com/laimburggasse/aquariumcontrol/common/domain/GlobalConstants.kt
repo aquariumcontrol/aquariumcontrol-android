@@ -23,7 +23,6 @@
 package com.laimburggasse.aquariumcontrol.common.domain
 
 object GlobalConstants {
-    const val PREFS_NAME = "app_prefs"
     const val KEY_DEFAULT_PROFILE_ID = "default_profile_id"
     const val NO_DEFAULT_ID = -1L
 

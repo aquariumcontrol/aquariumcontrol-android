@@ -23,7 +23,6 @@
 package com.laimburggasse.aquariumcontrol
 
 import android.content.Context
-import android.content.SharedPreferences
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -50,7 +49,6 @@ import com.laimburggasse.aquariumcontrol.balling.presentation.history.BallingHis
 import com.laimburggasse.aquariumcontrol.balling.presentation.history.BallingHistoryViewModel
 import com.laimburggasse.aquariumcontrol.balling.presentation.navigation.handleBallingNavigation
 import com.laimburggasse.aquariumcontrol.common.domain.ControllerProfile
-import com.laimburggasse.aquariumcontrol.common.domain.GlobalConstants
 import com.laimburggasse.aquariumcontrol.common.domain.SessionManager
 import com.laimburggasse.aquariumcontrol.common.presentation.MainScaffold
 import com.laimburggasse.aquariumcontrol.common.presentation.ViewNavigationRoutes
@@ -118,29 +116,6 @@ class MainActivity : ComponentActivity() {
      * The global session manager responsible for tracking the active controller profile.
      */
     lateinit var sessionManager: SessionManager
-
-    
-    /**
-     * Called when the activity is pausing. Persists the ID of the default controller profile
-     * to SharedPreferences for retrieval during the next app startup.
-     */
-    override fun onPause() {
-        super.onPause()
-        if (sessionManager.defaultControllerProfileId.value != null) {
-            val sharedPrefs: SharedPreferences =
-                getSharedPreferences(GlobalConstants.PREFS_NAME, MODE_PRIVATE)
-            with(receiver = sharedPrefs.edit()) {
-                sessionManager.defaultControllerProfileId.value.let {
-                    putLong(
-                        GlobalConstants.KEY_DEFAULT_PROFILE_ID,
-                        sessionManager.defaultControllerProfileId.value!!
-                    )
-                    apply()
-                }
-            }
-        }
-    }
-
 
     /**
      * Called when the activity is starting. Initializes the dependency injection component,
