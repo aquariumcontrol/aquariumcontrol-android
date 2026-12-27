@@ -48,6 +48,11 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
+/**
+ * Verifies BallingProfilesRepositoryImpl coroutine flow emissions (Loading to Success when a
+ * controller is selected), optimistic dosing-volume updates with subsequent refresh, and Error
+ * emission on API update failure.
+ */
 // [utest->SW_REQ__android__kmp_balling_repository]
 @OptIn(ExperimentalCoroutinesApi::class)
 class BallingProfilesRepositoryImplTest {

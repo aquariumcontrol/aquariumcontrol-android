@@ -44,6 +44,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
+/**
+ * Verifies ControllerSelectionViewModel profile listing, automatic default-controller countdown
+ * navigation and cancellation, selecting a profile into SessionManager, and deleting profiles via DAO.
+ */
 // [utest->SW_REQ__android__ui_controller_management]
 @OptIn(ExperimentalCoroutinesApi::class)
 class ControllerSelectionViewModelTest {

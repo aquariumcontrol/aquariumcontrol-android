@@ -48,6 +48,11 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
+/**
+ * Verifies HeatingSetValsRepositoryImpl flow emissions, optimistic local setpoint edits, remote
+ * setpoint persistence with refresh, clearing pending edits on reset, refresh recovery from Error
+ * state, and Error propagation on API failure.
+ */
 // [utest->SW_REQ__android__kmp_heating_setpoints_and_sanity]
 @OptIn(ExperimentalCoroutinesApi::class)
 class HeatingSetValsRepositoryImplTest {

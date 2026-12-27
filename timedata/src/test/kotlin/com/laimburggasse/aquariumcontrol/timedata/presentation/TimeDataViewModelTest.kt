@@ -50,6 +50,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
+/**
+ * Verifies TimeDataViewModel UI states (Loading, Success, Empty, Error) from historical telemetry
+ * repository emissions and confirms Refresh events call repository triggerRefresh.
+ */
 // [utest->SW_REQ__android__ui_timedata_charts]
 @OptIn(ExperimentalCoroutinesApi::class)
 class TimeDataViewModelTest {

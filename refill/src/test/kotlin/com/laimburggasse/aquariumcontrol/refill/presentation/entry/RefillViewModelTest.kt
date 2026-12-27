@@ -53,6 +53,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
+/**
+ * Verifies RefillViewModel Loading/Success/Error UI state mapping, toast error event forwarding,
+ * and delegation of StartControl, StopControl, ResetErrors, and Refresh events to the repository.
+ */
 // [utest->SW_REQ__android__ui_refill_manager]
 @OptIn(ExperimentalCoroutinesApi::class)
 class RefillViewModelTest {

@@ -41,6 +41,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
+/**
+ * Verifies BallingProfileEditViewModel state transitions from Loading to Success for a selected
+ * pump profile, editing the unconfirmed dosing volume, and committing updates via the repository.
+ */
 // [utest->SW_REQ__android__ui_balling_manager]
 @OptIn(ExperimentalCoroutinesApi::class)
 class BallingProfileEditViewModelTest {

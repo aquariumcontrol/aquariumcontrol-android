@@ -41,6 +41,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
+/**
+ * Verifies HeatingStatsViewModel UI state transitions (Loading, Success, Error) from repository
+ * statistics emissions and confirms Refresh events invoke repository triggerRefresh.
+ */
 // [utest->SW_REQ__android__ui_heating_manager]
 @OptIn(ExperimentalCoroutinesApi::class)
 class HeatingStatsViewModelTest {

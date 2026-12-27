@@ -62,6 +62,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
+/**
+ * Verifies SummaryRepositoryImpl live summaryData flow emissions (Loading to Success when a
+ * controller is selected), explicit re-fetching via fetchSummaryData, and Error emission on failure.
+ */
 // [utest->SW_REQ__android__kmp_summary_repository]
 @OptIn(ExperimentalCoroutinesApi::class)
 class SummaryRepositoryImplTest {

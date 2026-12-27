@@ -188,6 +188,12 @@ class SystemE2ePhase2Test {
 
     private fun round1(value: Double): Double = round(value * 10.0) / 10.0
 
+    /**
+     * Verifies live end-to-end sensor acquisition and logging: aquarium_test_server feeds
+     * simulated water/ambient/level readings to aquarium_control, which publishes live
+     * RAM-disk files read via KMP SummaryDataReader and continuously inserts new rows
+     * into MariaDB read back via TimeDataReader.
+     */
     // [stest->SYS_REQ__simulator__virtual_sensor_readings]
     // [stest->SYS_REQ__sensors__read_aquarium_sensors]
     // [stest->SYS_REQ__recorder__record_measurements]
@@ -228,6 +234,11 @@ class SystemE2ePhase2Test {
         )
     }
 
+    /**
+     * Verifies the full remote refill IPC loop: KMP sends STOP and START commands to
+     * api.php, which invokes the real Linux aquarium_client over the shared POSIX message
+     * queue to toggle aquarium_control's Refill controller between ACTIVE and STOPPED.
+     */
     // [stest->SYS_REQ__water__stop_remotely]
     // [stest->SYS_REQ__water__start_remotely]
     // [stest->SYS_REQ__dispatch__receive_posix_messages]
@@ -286,6 +297,12 @@ class SystemE2ePhase2Test {
         assertEquals(RefillState.ACTIVE, restarted)
     }
 
+    /**
+     * Verifies end-to-end remote feed execution: creates a short 3-second feed profile via
+     * KMP/API, triggers execute_feed_profile through aquarium_client and POSIX MQ so
+     * aquarium_control actuates simulated feeder relays over TCP, and confirms the new
+     * feed_log entry appears in MariaDB via KtorFeedHistoryApiService.
+     */
     // [stest->SYS_REQ__food__execute_remote_profile]
     // [stest->SYS_REQ__food__log_database]
     // [stest->SYS_REQ__relays__control_actuators]
@@ -368,6 +385,12 @@ class SystemE2ePhase2Test {
         }
     }
 
+    /**
+     * Verifies closed-loop heating setpoint reaction: raising heating_set_vals above the
+     * live simulated water temperature via KMP/API causes aquarium_control to switch the
+     * heater ON in RAM-disk telemetry, and lowering setpoints below water temperature
+     * switches it back OFF.
+     */
     // [stest->SYS_REQ__thermal__heater_heating]
     // [stest->SYS_REQ__thermal__read_heating_window]
     @Test
@@ -412,6 +435,12 @@ class SystemE2ePhase2Test {
         }
     }
 
+    /**
+     * Verifies closed-loop surface ventilation setpoint reaction: lowering
+     * ventilation_set_vals below the live simulated water temperature via KMP/API causes
+     * aquarium_control to switch ventilation ON, and raising setpoints above water
+     * temperature switches it back OFF.
+     */
     // [stest->SYS_REQ__thermal__ventilation_cooling]
     // [stest->SYS_REQ__thermal__read_ventilation_window]
     @Test
@@ -456,6 +485,12 @@ class SystemE2ePhase2Test {
         }
     }
 
+    /**
+     * Verifies closed-loop heating schedule inhibition: drives the heater ON with
+     * schedule limitation disabled, then activates a MariaDB heating schedule excluding
+     * the current server hour via KMP/API and confirms aquarium_control inhibits heating
+     * back to OFF.
+     */
     // [stest->SYS_REQ__schedule__inhibit_heating]
     // [stest->SYS_REQ__schedule__read_entries]
     @Test

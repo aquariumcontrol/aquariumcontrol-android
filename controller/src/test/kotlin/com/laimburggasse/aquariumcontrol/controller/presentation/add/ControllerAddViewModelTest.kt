@@ -40,6 +40,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
+/**
+ * Verifies ControllerAddViewModel default form state, profile name/address/port validation rules,
+ * DAO upsert persistence with completion callback, and ignoring unrelated events.
+ */
 // [utest->SW_REQ__android__ui_controller_management]
 @OptIn(ExperimentalCoroutinesApi::class)
 class ControllerAddViewModelTest {

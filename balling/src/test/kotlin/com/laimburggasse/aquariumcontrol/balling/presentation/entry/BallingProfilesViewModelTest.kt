@@ -44,6 +44,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
+/**
+ * Verifies BallingProfilesViewModel UI states (Loading, Success, Empty, Error) in response to
+ * repository flow emissions and confirms refresh events delegate to repository triggerRefresh.
+ */
 // [utest->SW_REQ__android__ui_balling_manager]
 @OptIn(ExperimentalCoroutinesApi::class)
 class BallingProfilesViewModelTest {

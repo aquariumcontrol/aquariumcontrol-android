@@ -57,6 +57,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
+/**
+ * Verifies FeedProfileAddViewModel duplicate profile-name detection, repository creation flow
+ * transitions to Success, resetting UI state to Idle, and ignoring concurrent Add clicks while Loading.
+ */
 // [utest->SW_REQ__android__ui_feed_manager]
 @OptIn(ExperimentalCoroutinesApi::class)
 class FeedProfileAddViewModelTest {

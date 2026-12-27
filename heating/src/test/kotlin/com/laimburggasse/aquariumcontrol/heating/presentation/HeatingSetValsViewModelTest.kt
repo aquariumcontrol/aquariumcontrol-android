@@ -41,6 +41,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
+/**
+ * Verifies HeatingSetValsViewModel UI states (Loading, Success, Error) and event delegation for
+ * refreshing, modifying heating thresholds locally, committing remote updates, and resetting edits.
+ */
 // [utest->SW_REQ__android__ui_heating_manager]
 @OptIn(ExperimentalCoroutinesApi::class)
 class HeatingSetValsViewModelTest {

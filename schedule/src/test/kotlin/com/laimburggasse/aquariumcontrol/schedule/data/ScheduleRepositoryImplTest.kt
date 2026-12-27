@@ -63,6 +63,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
+/**
+ * Verifies ScheduleRepositoryImpl scheduleFlow emissions (Loading, Success, Error on API failure),
+ * optimistic local schedule modifications, clearing pending changes on reset, and manual refresh.
+ */
 // [utest->SW_REQ__android__kmp_schedule_repository]
 @OptIn(ExperimentalCoroutinesApi::class)
 class ScheduleRepositoryImplTest {

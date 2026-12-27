@@ -96,6 +96,11 @@ class SystemE2eTest {
         client.close()
     }
 
+    /**
+     * Verifies HTTP Basic Auth against live PHP/bcrypt authentication: valid credentials
+     * return HTTP 200, invalid credentials return HTTP 401, and KMP readers map HTTP 401
+     * cleanly to DataFetchResult.Error.
+     */
     // [stest->SYS_REQ__api__authenticate_requests]
     @Test
     fun testAuthenticationValidAndInvalidCredentials() = runBlocking {
@@ -121,6 +126,11 @@ class SystemE2eTest {
         assertTrue("Expected Error on HTTP 401, got $result", result is DataFetchResult.Error)
     }
 
+    /**
+     * Verifies KMP SummaryDataReader and RefillStateReader deserialize live RAM-disk
+     * overview telemetry (temperature, pH, conductivity, level switch, heater/ventilation
+     * status) and refill controller state from the PHP REST API.
+     */
     // [stest->SYS_REQ__api__expose_telemetry_and_config]
     @Test
     fun testOverviewLiveTelemetryAndRefillState() = runBlocking {
@@ -154,6 +164,11 @@ class SystemE2eTest {
         assertEquals(RefillState.ACTIVE, (refillResult as DataFetchResult.Success).data)
     }
 
+    /**
+     * Verifies reading seeded heating thresholds from MariaDB, rejecting inverted or
+     * out-of-range thresholds via KMP heatingSetValsSanityCheck, persisting valid
+     * heating thresholds through the PHP API, and reading them back.
+     */
     // [stest->SYS_REQ__thermal__read_heating_window]
     // [stest->SYS_REQ__thermal__distinct_temperature_windows]
     @Test
@@ -200,6 +215,11 @@ class SystemE2eTest {
         assertEquals(25.5, reloaded.data.first().heatingSwitchOffTemp, 0.01)
     }
 
+    /**
+     * Verifies reading seeded ventilation thresholds from MariaDB, rejecting inverted
+     * thresholds via KMP ventilationSetValsSanityCheck, persisting valid ventilation
+     * thresholds through the PHP API, and reading them back.
+     */
     // [stest->SYS_REQ__thermal__read_ventilation_window]
     // [stest->SYS_REQ__thermal__distinct_temperature_windows]
     @Test
@@ -243,6 +263,11 @@ class SystemE2eTest {
         assertEquals(27.5, reloaded.data.first().ventilationSwitchOnTemp, 0.01)
     }
 
+    /**
+     * Verifies KMP BallingProfileReader and KtorBallingProfileApiService read seeded
+     * Balling dosing profiles from MariaDB, update pump 1 dosing volume via the PHP API,
+     * and persist the change without altering other pumps.
+     */
     // [stest->SYS_REQ__mineral__read_profiles]
     // [stest->SYS_REQ__api__expose_telemetry_and_config]
     @Test
@@ -277,6 +302,11 @@ class SystemE2eTest {
         assertEquals(0.5, reloaded.data.first { it.pumpId == 2 }.volume, 0.01)
     }
 
+    /**
+     * Verifies full feed profile CRUD and execution dispatch across KMP, PHP REST API,
+     * and MariaDB: reading seeded profiles, creating a profile, updating phase durations
+     * via FeedProfileMapper, triggering execute_feed_profile, and deleting the profile.
+     */
     // [stest->SYS_REQ__food__read_profiles]
     // [stest->SYS_REQ__food__execute_remote_profile]
     @Test
@@ -343,6 +373,11 @@ class SystemE2eTest {
         assertFalse(afterDelete.data.any { it.profileId == domainProfile.profileID })
     }
 
+    /**
+     * Verifies full feed schedule CRUD across KMP, PHP REST API, and MariaDB: creating
+     * a daily schedule entry, updating its timestamp and recurrence flag transactionally,
+     * and deleting the entry.
+     */
     // [stest->SYS_REQ__food__read_schedule]
     @Test
     fun testFeedScheduleCreateUpdateAndDeleteLifecycle() = runBlocking {
@@ -405,6 +440,11 @@ class SystemE2eTest {
         assertFalse(afterDelete.data.any { it.timestampString == "2026-12-28 18:15:00" })
     }
 
+    /**
+     * Verifies ScheduleRepositoryImpl and KtorScheduleApiService read all four actuator
+     * schedule entries from MariaDB, toggle activation flags and heating start/stop
+     * times transactionally, and read the updated schedule back.
+     */
     // [stest->SYS_REQ__schedule__read_entries]
     @Test
     fun testActuatorScheduleReadAndUpdateRoundTrip() = runBlocking {
@@ -461,6 +501,10 @@ class SystemE2eTest {
         }
     }
 
+    /**
+     * Verifies KMP HeatingStatsReader retrieves daily heating statistics (date, energy,
+     * average water temperature, and control runtime) from MariaDB via the PHP REST API.
+     */
     // [stest->SYS_REQ__recorder__record_measurements]
     // [stest->SYS_REQ__api__expose_telemetry_and_config]
     @Test
@@ -482,6 +526,10 @@ class SystemE2eTest {
         assertEquals(72000, entries.first().heatingControlRuntime)
     }
 
+    /**
+     * Verifies KMP TimeDataReader loads and deserializes multi-sample historical sensor
+     * time-series rows from MariaDB via the PHP REST API after seeding telemetry data.
+     */
     // [stest->SYS_REQ__recorder__record_measurements]
     // [stest->SYS_REQ__database__low_level_interface]
     @Test

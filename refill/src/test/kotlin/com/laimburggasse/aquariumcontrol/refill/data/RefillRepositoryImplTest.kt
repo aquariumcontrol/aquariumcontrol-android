@@ -64,6 +64,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
+/**
+ * Verifies RefillRepositoryImpl state flow emissions (Loading to Success and Error on API failure),
+ * manual refresh triggering, and remote refill start control command dispatch.
+ */
 // [utest->SW_REQ__android__kmp_refill_repository]
 @OptIn(ExperimentalCoroutinesApi::class)
 class RefillRepositoryImplTest {

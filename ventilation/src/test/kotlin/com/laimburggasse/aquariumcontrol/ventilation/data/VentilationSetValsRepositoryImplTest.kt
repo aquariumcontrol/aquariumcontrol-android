@@ -47,6 +47,11 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
+/**
+ * Verifies VentilationSetValsRepositoryImpl flow emissions, optimistic local threshold edits,
+ * remote update persistence with refresh, clearing pending edits on reset, manual refresh, and
+ * Error emission on API failure.
+ */
 // [utest->SW_REQ__android__kmp_ventilation_setpoints_and_sanity]
 @OptIn(ExperimentalCoroutinesApi::class)
 class VentilationSetValsRepositoryImplTest {

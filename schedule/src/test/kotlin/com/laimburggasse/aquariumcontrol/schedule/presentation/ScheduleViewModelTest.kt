@@ -52,6 +52,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
+/**
+ * Verifies ScheduleViewModel UI state mapping (Loading, Success, Error) and delegation of
+ * ChangeTime, Update, Reset, and Refresh events to the schedule repository.
+ */
 // [utest->SW_REQ__android__ui_schedule_manager]
 @OptIn(ExperimentalCoroutinesApi::class)
 class ScheduleViewModelTest {

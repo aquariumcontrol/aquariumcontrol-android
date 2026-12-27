@@ -62,6 +62,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
+/**
+ * Verifies TimeDataRepositoryImpl timeDataSamples flow emissions (Loading to Success when a
+ * controller is selected), manual re-fetching via triggerRefresh, and Error emission on API failure.
+ */
 // [utest->SW_REQ__android__kmp_timedata_repository]
 @OptIn(ExperimentalCoroutinesApi::class)
 class TimeDataRepositoryImplTest {

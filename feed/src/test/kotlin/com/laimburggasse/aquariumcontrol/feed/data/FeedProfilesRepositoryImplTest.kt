@@ -67,6 +67,10 @@ import org.junit.Before
 import org.junit.Test
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 
+/**
+ * Verifies FeedProfilesRepositoryImpl Loading-to-Success flow emissions, optimistic feed profile
+ * updates with refresh, remote executeFeedProfile API dispatch, and Error propagation on failure.
+ */
 // [utest->SW_REQ__android__kmp_feed_profiles_repository]
 class FeedProfilesRepositoryImplTest {
 

@@ -44,6 +44,10 @@ import org.junit.Assert.assertFalse
 import org.junit.Before
 import org.junit.Test
 
+/**
+ * Verifies ControllerEditViewModel loads an existing controller profile from the Room DAO by ID,
+ * updates edited profile fields in UI state, and persists changes via DAO upsert with the original ID.
+ */
 // [utest->SW_REQ__android__ui_controller_management]
 @OptIn(ExperimentalCoroutinesApi::class)
 class ControllerEditViewModelTest {

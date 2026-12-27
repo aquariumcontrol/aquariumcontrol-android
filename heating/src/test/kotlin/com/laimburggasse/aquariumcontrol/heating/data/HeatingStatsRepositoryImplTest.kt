@@ -48,6 +48,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
+/**
+ * Verifies HeatingStatsRepositoryImpl flow emissions (Loading to Success when a controller is
+ * selected), refresh trigger emission from Success state, and Error emission on fetch failure.
+ */
 // [utest->SW_REQ__android__kmp_heating_stats_repository]
 @OptIn(ExperimentalCoroutinesApi::class)
 class HeatingStatsRepositoryImplTest {

@@ -53,6 +53,11 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
+/**
+ * Verifies VentilationSetValsViewModel UI states (Loading, Success, Error), threshold sanity
+ * validation flagging invalid setpoints, local threshold and range updates, and committing updates
+ * to the repository.
+ */
 // [utest->SW_REQ__android__ui_ventilation_manager]
 @OptIn(ExperimentalCoroutinesApi::class)
 class VentilationSetValsViewModelTest {

@@ -64,6 +64,11 @@ import org.junit.Before
 import org.junit.Test
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 
+/**
+ * Verifies FeedScheduleViewModel schedule parameter binding, Loading/Success/Empty UI state
+ * transitions, adding vs. updating vs. deleting schedule entries via repository, and resolving feed
+ * profile IDs by name.
+ */
 // [utest->SW_REQ__android__ui_feed_manager]
 @OptIn(ExperimentalCoroutinesApi::class)
 class FeedScheduleViewModelTest {

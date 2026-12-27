@@ -37,6 +37,11 @@ import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
 
+/**
+ * Verifies FeedProfileEditViewModel loading a feed profile by ID, editing phase durations and pump
+ * switch states, resetting edits, expanding/collapsing phase items, persisting updates, and
+ * dispatching remote profile execution only when loaded.
+ */
 // [utest->SW_REQ__android__ui_feed_manager]
 @OptIn(ExperimentalCoroutinesApi::class)
 class FeedProfileEditViewModelTest {
