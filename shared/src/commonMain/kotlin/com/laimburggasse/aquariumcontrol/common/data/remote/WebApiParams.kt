@@ -44,6 +44,7 @@ object WebApiParams {
     const val IS_WEEKLY = "isWeekly"
     const val TIMESTAMP = "timestamp"
     const val TIMESTAMP_NEW = "timestampNew"
+    const val ABORTED = "aborted"
     const val SCHEDULE_BALLING_START_TIME = "ballingRangeStartTime"
     const val SCHEDULE_BALLING_STOP_TIME = "ballingRangeFinishTime"
     const val SCHEDULE_BALLING_IS_ACTIVE = "ballingRangeIsActive"

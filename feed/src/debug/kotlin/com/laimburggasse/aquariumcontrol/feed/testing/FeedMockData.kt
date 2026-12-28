@@ -290,20 +290,23 @@ object FeedMockData {
         timestamp = 1737198000000L,
         feederOnTime = 20000.0,
         profileName = "Mock feed profile 1",
-        idx = 1
+        idx = 1,
+        aborted = false
     )
     val mockFeedHistoryLogEntries = listOf(
         FeedHistoryLogEntry(
             timestamp = 1737198000000L,
             feederOnTime = 20000.0,
             profileName = "Mock feed profile 1",
-            idx = 1
+            idx = 1,
+            aborted = false
         ),
         FeedHistoryLogEntry(
             timestamp = 1737198000000L,
             feederOnTime = 10000.0,
             profileName = "Mock feed profile 2",
-            idx = 2
+            idx = 2,
+            aborted = true
         ),
     )
     val mockFeedProfileImportForScheduleScreen = FeedProfileImport()

@@ -11,4 +11,7 @@
     <string name="fresh_water_refill">Fresh water refill</string>
     <string name="schedule">Schedule</string>
     <string name="ventilation">Ventilation</string>
+    <string name="aborted">"Aborted: "</string>
+    <string name="aborted_yes">yes</string>
+    <string name="aborted_no">no</string>
 </resources>

@@ -54,6 +54,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -375,6 +376,7 @@ class SystemE2ePhase2Test {
             }.first { it.idx == domainProfile.profileID }
 
             assertEquals(profileName, matchingEntry.profileName)
+            assertFalse("Completed remote feed operation must log aborted=false", matchingEntry.aborted)
             assertTrue(
                 "Expected feederOnTime >= 1.5s for 2s feed phase, got ${matchingEntry.feederOnTime}",
                 matchingEntry.feederOnTime >= 1.5
@@ -452,6 +454,7 @@ class SystemE2ePhase2Test {
             assertNotNull("Expected a newly logged Balling entry for pump $targetPumpId", newest)
             assertEquals("Ca", newest!!.label)
             assertEquals(targetVolume, newest.volume, 0.05)
+            assertFalse("Completed manual Balling dosing must log aborted=false", newest.aborted)
         } finally {
             ballingApi.updateBallingProfile(
                 url = E2eTestEnvironment.endpoint(WebApiUrls.BALLING_UPDATE_SET_VALS),

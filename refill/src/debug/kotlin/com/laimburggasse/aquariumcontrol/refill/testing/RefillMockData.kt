@@ -31,18 +31,21 @@ object RefillMockData {
     val mockEvent = RefillHistoryLogEntry(
         timestamp = mockFixedTimestamp.time,
         duration = 60.0,
-        volume = 10.0
+        volume = 10.0,
+        aborted = false
     )
     val mockRefillHistoryLogEntries = listOf(
         RefillHistoryLogEntry(
             timestamp = 0L,
             duration = 60.0,
-            volume = 10.0
+            volume = 10.0,
+            aborted = false
         ),
         RefillHistoryLogEntry(
             timestamp = 1000L,
             duration = 30.0,
-            volume = 5.0
+            volume = 5.0,
+            aborted = true
         )
     )
 

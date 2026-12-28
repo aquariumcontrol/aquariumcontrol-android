@@ -13,6 +13,7 @@ import kotlinx.serialization.Serializable
  * @property feederOnTime The duration the feeder was active.
  * @property profileName The name of the feed profile used.
  * @property idx The unique identifier of the feed profile.
+ * @property aborted `false` if the feed operation completed without interruption, `true` otherwise.
  */
 @Serializable
 data class FeedHistoryLogEntryDto(
@@ -23,7 +24,9 @@ data class FeedHistoryLogEntryDto(
     @SerialName(value = WebApiParams.PROFILE_NAME)
     val profileName: String,
     @SerialName(WebApiParams.PROFILE_ID)
-    val idx: Int
+    val idx: Int,
+    @SerialName(value = WebApiParams.ABORTED)
+    val aborted: Boolean = false
 ) {
         /**
      * Converts this DTO into a domain-level [FeedHistoryLogEntry].
@@ -42,7 +45,8 @@ data class FeedHistoryLogEntryDto(
             timestamp = timestampMillis,
             feederOnTime = feederOnTime,
             profileName = profileName,
-            idx = idx
+            idx = idx,
+            aborted = aborted
         )
     }
 }

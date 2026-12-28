@@ -108,7 +108,8 @@ twelve Android Jetpack Compose and application modules under
    ``:balling`` shall present Balling pump profiles (``BallingProfilesViewModel``),
    allow editing individual pump dosing volumes and triggering immediate manual
    execution of the currently edited profile (``BallingProfileEditViewModel``),
-   and display paginated Balling dosing history.
+   and display paginated Balling dosing history including each entry's
+   ``aborted`` status rendered as ``no`` (``false``) or ``yes`` (``true``).
 
 .. sw_req:: Manage Feed Profiles, Phase Visualization, Execution, and Schedule UI
    :id: SW_REQ__android__ui_feed_manager
@@ -126,7 +127,8 @@ twelve Android Jetpack Compose and application modules under
    ``:feed`` shall provide screens and ViewModels for browsing feed profiles,
    creating uniquely named profiles, editing all ten pause/feed phases with
    visual timeline feedback, triggering remote feed execution, editing feed
-   schedules, and viewing paginated feed history.
+   schedules, and viewing paginated feed history including each entry's
+   ``aborted`` status rendered as ``no`` (``false``) or ``yes`` (``true``).
 
 .. sw_req:: Configure Heating Setpoints and Display Heating Statistics
    :id: SW_REQ__android__ui_heating_manager
@@ -178,7 +180,8 @@ twelve Android Jetpack Compose and application modules under
    ``:refill`` shall display the live refill controller state via
    ``RefillViewModel``, provide controls to dispatch ``start``, ``stop``, and
    ``reset`` commands with refresh support, and navigate to paginated refill
-   history.
+   history including each entry's ``aborted`` status rendered as ``no``
+   (``false``) or ``yes`` (``true``).
 
 .. sw_req:: Configure Daily Actuator Operation Schedules
    :id: SW_REQ__android__ui_schedule_manager

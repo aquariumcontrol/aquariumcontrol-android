@@ -48,19 +48,22 @@ object BallingMockData {
             timestamp = 1737198000000L,
             pumpId = 1,
             volume = 1.5,
-            label = "MockDosingUnit 1"
+            label = "MockDosingUnit 1",
+            aborted = false
         ),
         BallingHistoryLogEntry(
             timestamp = 1737198000000L,
             pumpId = 2,
             volume = 2.5,
-            label = "MockDosingUnit 2"
+            label = "MockDosingUnit 2",
+            aborted = true
         ),
     )
     val mockBallingEvent = BallingHistoryLogEntry(
         timestamp = 1737198000000L,
         pumpId = 1,
         volume = 1.5,
-        label = "MockDosingUnit 1"
+        label = "MockDosingUnit 1",
+        aborted = false
     )
 }

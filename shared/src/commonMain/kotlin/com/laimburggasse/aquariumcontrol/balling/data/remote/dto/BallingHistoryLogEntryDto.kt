@@ -13,6 +13,7 @@ import kotlinx.serialization.Serializable
  * @property pumpId The unique identifier of the dosing pump.
  * @property volume The volume dosed in milliliters.
  * @property label A descriptive label for the fluid being dosed (e.g., "Calcium").
+ * @property aborted `false` if the dosing completed without interruption, `true` otherwise.
  */
 @Serializable
 data class BallingHistoryLogEntryDto(
@@ -23,7 +24,9 @@ data class BallingHistoryLogEntryDto(
     @SerialName(value = WebApiParams.DOSING_VOLUME)
     val volume: Double,
     @SerialName(value = WebApiParams.LABEL)
-    val label: String
+    val label: String,
+    @SerialName(value = WebApiParams.ABORTED)
+    val aborted: Boolean = false
 ) {
     /**
      * Converts this DTO into a domain-level [BallingHistoryLogEntry].
@@ -42,7 +45,8 @@ data class BallingHistoryLogEntryDto(
             timestamp = timestampMillis,
             pumpId = pumpId,
             volume = volume,
-            label = label
+            label = label,
+            aborted = aborted
         )
     }
 }

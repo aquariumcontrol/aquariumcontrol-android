@@ -59,8 +59,10 @@ iOS applications via :need:`INT__kmp_shared_bridge`.
 
    ``:shared`` shall fetch earliest log dates (``load_*_log_start``) and
    per-day log pages (``load_*_log&date=...``) through
-   ``HistoryRemoteMediator`` and cache records in local Room tables for
-   Balling, Feed, and Refill history repositories.
+   ``HistoryRemoteMediator`` and cache records — including the boolean
+   ``aborted`` flag — in local Room tables (with schema migration preserving
+   existing controller profiles) for Balling, Feed, and Refill history
+   repositories.
 
 .. sw_req:: Fetch and Stream Live Summary Telemetry
    :id: SW_REQ__android__kmp_summary_repository

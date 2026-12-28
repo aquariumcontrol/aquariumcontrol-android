@@ -36,6 +36,7 @@ import kotlinx.serialization.Serializable
  * @property feederOnTime The duration the feeder was active.
  * @property profileName The name of the feed profile that was executed.
  * @property idx The unique identifier for the feed profile.
+ * @property aborted `false` if the feed operation completed without interruption, `true` otherwise.
  */
 @Entity(tableName = "FEED_LOG")
 @Serializable
@@ -49,5 +50,7 @@ data class FeedHistoryLogEntry(
     @SerialName(value = WebApiParams.PROFILE_NAME)
     val profileName: String,
     @SerialName(WebApiParams.PROFILE_ID)
-    val idx: Int
+    val idx: Int,
+    @SerialName(value = WebApiParams.ABORTED)
+    override val aborted: Boolean = false
 ) : BaseHistoryLogEntry

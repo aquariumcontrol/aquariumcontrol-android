@@ -4,6 +4,9 @@ import androidx.room.ConstructedBy
 import androidx.room.Database
 import androidx.room.RoomDatabase
 import androidx.room.RoomDatabaseConstructor
+import androidx.room.migration.Migration
+import androidx.sqlite.SQLiteConnection
+import androidx.sqlite.execSQL
 import com.laimburggasse.aquariumcontrol.balling.data.local.BallingHistoryDao
 import com.laimburggasse.aquariumcontrol.balling.domain.model.BallingHistoryLogEntry
 import com.laimburggasse.aquariumcontrol.common.domain.ControllerProfile
@@ -20,7 +23,7 @@ import com.laimburggasse.aquariumcontrol.refill.domain.model.RefillHistoryLogEnt
         BallingHistoryLogEntry::class,
         FeedHistoryLogEntry::class
     ],
-    version = 5,
+    version = 6,
     exportSchema = false
 )
 @ConstructedBy(AquariumDatabaseConstructor::class)
@@ -31,11 +34,23 @@ abstract class AquariumDatabase : RoomDatabase() {
     abstract fun feedHistoryDao(): FeedHistoryDao
 }
 
+/**
+ * Adds the non-null `aborted` boolean column (stored as SQLite INTEGER 0/1) to all three
+ * local history log tables while preserving existing controller profiles and cached entries.
+ */
+val MIGRATION_5_6 = object : Migration(5, 6) {
+    override fun migrate(connection: SQLiteConnection) {
+        connection.execSQL("ALTER TABLE BALLING_LOG ADD COLUMN aborted INTEGER NOT NULL DEFAULT 0")
+        connection.execSQL("ALTER TABLE FEED_LOG ADD COLUMN aborted INTEGER NOT NULL DEFAULT 0")
+        connection.execSQL("ALTER TABLE REFILL_LOG ADD COLUMN aborted INTEGER NOT NULL DEFAULT 0")
+    }
+}
 
 fun getRoomDatabase(
     builder: RoomDatabase.Builder<AquariumDatabase>
 ): AquariumDatabase {
     return builder
+        .addMigrations(MIGRATION_5_6)
         .setDriver(androidx.sqlite.driver.bundled.BundledSQLiteDriver())
         .setQueryCoroutineContext(DispatcherIO)
         .build()

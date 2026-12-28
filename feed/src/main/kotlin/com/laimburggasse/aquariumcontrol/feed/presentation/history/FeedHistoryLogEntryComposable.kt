@@ -38,6 +38,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.laimburggasse.aquariumcontrol.common.R as CommonR
 import com.laimburggasse.aquariumcontrol.common.presentation.theme.AquariumControllerTheme
 import com.laimburggasse.aquariumcontrol.feed.preview.FeedPreviewData.mockEvent
 import com.laimburggasse.aquariumcontrol.feed.R
@@ -82,6 +83,12 @@ fun FeedHistoryLogEntryComposable(
             )
             Text(
                 text = feedHistoryLogEntry.profileName,
+                fontSize = 12.sp
+            )
+            Text(
+                text = stringResource(CommonR.string.aborted) + stringResource(
+                    if (feedHistoryLogEntry.aborted) CommonR.string.aborted_yes else CommonR.string.aborted_no
+                ),
                 fontSize = 12.sp
             )
         }

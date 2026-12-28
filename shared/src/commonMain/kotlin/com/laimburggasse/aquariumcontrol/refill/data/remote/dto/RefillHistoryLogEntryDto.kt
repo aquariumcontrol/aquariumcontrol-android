@@ -12,6 +12,7 @@ import kotlinx.serialization.Serializable
  * @property timestamp The raw string representation of the event time from the server.
  * @property duration The duration of the refill event in seconds.
  * @property volume The volume of water added during the refill event in liters.
+ * @property aborted `false` if the refill completed without interruption, `true` otherwise.
  */
 @Serializable
 data class RefillHistoryLogEntryDto(
@@ -20,7 +21,9 @@ data class RefillHistoryLogEntryDto(
     @SerialName(value = WebApiParams.REFILL_DURATION)
     val duration: Double,
     @SerialName(value = WebApiParams.REFILL_VOLUME)
-    val volume: Double
+    val volume: Double,
+    @SerialName(value = WebApiParams.ABORTED)
+    val aborted: Boolean = false
 ) {
     /**
      * Converts this DTO into a domain-level [RefillHistoryLogEntry].
@@ -38,7 +41,8 @@ data class RefillHistoryLogEntryDto(
         return RefillHistoryLogEntry(
             timestamp = timestampMillis,
             duration = duration,
-            volume = volume
+            volume = volume,
+            aborted = aborted
         )
     }
 }

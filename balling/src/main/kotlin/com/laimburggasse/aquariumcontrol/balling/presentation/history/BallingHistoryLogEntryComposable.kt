@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.sp
 import com.laimburggasse.aquariumcontrol.balling.preview.BallingPreviewData.mockBallingEvent
 import com.laimburggasse.aquariumcontrol.balling.R
 import com.laimburggasse.aquariumcontrol.balling.domain.model.BallingHistoryLogEntry
+import com.laimburggasse.aquariumcontrol.common.R as CommonR
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -77,6 +78,12 @@ fun BallingHistoryLogEntryComposable(ballingHistoryLogEntry: BallingHistoryLogEn
                 fontSize = 12.sp
             )
             Text(text = stringResource(R.string.label) + ballingHistoryLogEntry.label, fontSize = 12.sp)
+            Text(
+                text = stringResource(CommonR.string.aborted) + stringResource(
+                    if (ballingHistoryLogEntry.aborted) CommonR.string.aborted_yes else CommonR.string.aborted_no
+                ),
+                fontSize = 12.sp
+            )
         }
     }
 }

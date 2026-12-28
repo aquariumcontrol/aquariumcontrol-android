@@ -35,6 +35,7 @@ import kotlinx.serialization.Serializable
  * @property timestamp The primary key, representing the time of the event in epoch milliseconds.
  * @property duration The duration of the refill event in seconds.
  * @property volume The volume of water added during the refill event in liters.
+ * @property aborted `false` if the refill completed without interruption, `true` otherwise.
  */
 @Entity(tableName = "REFILL_LOG")
 @Serializable
@@ -46,5 +47,7 @@ data class RefillHistoryLogEntry(
     @SerialName(value = WebApiParams.REFILL_DURATION)
     val duration: Double,
     @SerialName(value = WebApiParams.REFILL_VOLUME)
-    val volume: Double
+    val volume: Double,
+    @SerialName(value = WebApiParams.ABORTED)
+    override val aborted: Boolean = false
 ) : BaseHistoryLogEntry

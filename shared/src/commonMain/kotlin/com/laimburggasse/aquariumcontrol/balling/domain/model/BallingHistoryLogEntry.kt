@@ -37,6 +37,7 @@ import com.laimburggasse.aquariumcontrol.common.domain.BaseHistoryLogEntry
  * @property pumpId The identifier of the pump that performed the dosing.
  * @property volume The volume of fluid dosed, in milliliters.
  * @property label A descriptive label for the fluid (e.g., "Calcium").
+ * @property aborted `false` if the dosing completed without interruption, `true` otherwise.
  */
 @Entity(tableName = "BALLING_LOG")
 @Serializable
@@ -49,5 +50,7 @@ data class BallingHistoryLogEntry(
     @SerialName(value = WebApiParams.DOSING_VOLUME)
     val volume: Double,
     @SerialName(value = WebApiParams.LABEL)
-    val label: String
+    val label: String,
+    @SerialName(value = WebApiParams.ABORTED)
+    override val aborted: Boolean = false
 ) : BaseHistoryLogEntry

@@ -23,6 +23,7 @@
 package com.laimburggasse.aquariumcontrol.e2e
 
 import com.laimburggasse.aquariumcontrol.balling.data.remote.BallingProfileReader
+import com.laimburggasse.aquariumcontrol.balling.data.remote.KtorBallingHistoryApiService
 import com.laimburggasse.aquariumcontrol.balling.data.remote.KtorBallingProfileApiService
 import com.laimburggasse.aquariumcontrol.common.data.remote.DataFetchResult
 import com.laimburggasse.aquariumcontrol.common.data.remote.WebApiParams
@@ -31,6 +32,7 @@ import com.laimburggasse.aquariumcontrol.common.di.IoDispatcher
 import com.laimburggasse.aquariumcontrol.common.domain.model.SetValsSanityCheckResult
 import com.laimburggasse.aquariumcontrol.feed.data.remote.FeedProfileReader
 import com.laimburggasse.aquariumcontrol.feed.data.remote.FeedScheduleEntryReader
+import com.laimburggasse.aquariumcontrol.feed.data.remote.KtorFeedHistoryApiService
 import com.laimburggasse.aquariumcontrol.feed.data.remote.KtorFeedProfileApiService
 import com.laimburggasse.aquariumcontrol.feed.data.remote.KtorFeedScheduleEntryApiService
 import com.laimburggasse.aquariumcontrol.feed.domain.model.FeedProfileMapper
@@ -41,6 +43,7 @@ import com.laimburggasse.aquariumcontrol.heating.data.remote.KtorHeatingSetValsA
 import com.laimburggasse.aquariumcontrol.heating.data.remote.KtorHeatingStatsApiService
 import com.laimburggasse.aquariumcontrol.heating.domain.heatingSetValsSanityCheck
 import com.laimburggasse.aquariumcontrol.heating.domain.model.HeatingSetVals
+import com.laimburggasse.aquariumcontrol.refill.data.remote.KtorRefillHistoryApiService
 import com.laimburggasse.aquariumcontrol.refill.data.remote.KtorRefillStateApiService
 import com.laimburggasse.aquariumcontrol.refill.data.remote.RefillStateReader
 import com.laimburggasse.aquariumcontrol.refill.domain.model.RefillState
@@ -564,5 +567,42 @@ class SystemE2eTest {
         assertTrue("Expected > 100 seeded telemetry samples, got ${samples.size}", samples.size > 100)
         val firstTemp = samples.first().temperature
         assertTrue("Expected realistic water temp (15..35 °C), got $firstTemp", firstTemp in 15.0..35.0)
+    }
+
+    /**
+     * Verifies KMP history API services deserialize the boolean `aborted` flag for
+     * Balling, Feed, and Refill log entries returned by the PHP REST API.
+     */
+    // [stest->SYS_REQ__water__log_refill_database]
+    // [stest->SYS_REQ__food__log_database]
+    // [stest->SYS_REQ__mineral__log_database]
+    @Test
+    fun testHistoryLogsIncludeAbortedFlag() = runBlocking {
+        val todayMillis = System.currentTimeMillis()
+        val auth = E2eTestEnvironment.authHeader()
+
+        val ballingEntries = KtorBallingHistoryApiService(client).getHistory(
+            url = E2eTestEnvironment.endpoint(WebApiUrls.BALLING_LOAD_EVENTS),
+            authHeader = auth,
+            date = todayMillis
+        )
+        assertEquals(1, ballingEntries.size)
+        assertFalse("Seeded balling_log entry should have aborted=false", ballingEntries.first().aborted)
+
+        val feedEntries = KtorFeedHistoryApiService(client).getHistory(
+            url = E2eTestEnvironment.endpoint(WebApiUrls.FEED_LOAD_EVENTS),
+            authHeader = auth,
+            date = todayMillis
+        )
+        assertEquals(1, feedEntries.size)
+        assertFalse("Seeded feed_log entry should have aborted=false", feedEntries.first().aborted)
+
+        val refillEntries = KtorRefillHistoryApiService(client).getHistory(
+            url = E2eTestEnvironment.endpoint(WebApiUrls.REFILL_LOAD_EVENTS),
+            authHeader = auth,
+            date = todayMillis
+        )
+        assertEquals(1, refillEntries.size)
+        assertTrue("Seeded refill_log entry with error_code=1 should have aborted=true", refillEntries.first().aborted)
     }
 }

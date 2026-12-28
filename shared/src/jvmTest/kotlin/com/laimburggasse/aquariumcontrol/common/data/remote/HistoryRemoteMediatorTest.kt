@@ -34,12 +34,18 @@ import androidx.paging.PagingState
 import androidx.paging.RemoteMediator
 import androidx.room.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import androidx.sqlite.execSQL
+import com.laimburggasse.aquariumcontrol.balling.data.remote.dto.BallingHistoryLogEntryDto
 import com.laimburggasse.aquariumcontrol.common.data.local.AquariumDatabase
+import com.laimburggasse.aquariumcontrol.common.data.local.MIGRATION_5_6
 import com.laimburggasse.aquariumcontrol.common.data.remote.dto.TimestampJsonObject
 import com.laimburggasse.aquariumcontrol.common.domain.BaseHistoryLogEntry
 import com.laimburggasse.aquariumcontrol.common.domain.ControllerProfile
 import com.laimburggasse.aquariumcontrol.common.domain.SessionManagerImpl
+import com.laimburggasse.aquariumcontrol.feed.data.remote.dto.FeedHistoryLogEntryDto
+import com.laimburggasse.aquariumcontrol.refill.data.remote.dto.RefillHistoryLogEntryDto
 import com.laimburggasse.aquariumcontrol.refill.domain.model.RefillHistoryLogEntry
+import kotlinx.serialization.json.Json
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -174,8 +180,8 @@ class HistoryRemoteMediatorTest {
         sessionManager.updateSelectedControllerProfile(profile)
 
         val day0Entries = listOf(
-            RefillHistoryLogEntry(timestamp = DAY_0_UTC + 1_000L, duration = 12.0, volume = 0.8),
-            RefillHistoryLogEntry(timestamp = DAY_0_UTC + 2_000L, duration = 10.0, volume = 0.6)
+            RefillHistoryLogEntry(timestamp = DAY_0_UTC + 1_000L, duration = 12.0, volume = 0.8, aborted = false),
+            RefillHistoryLogEntry(timestamp = DAY_0_UTC + 2_000L, duration = 10.0, volume = 0.6, aborted = true)
         )
         val dayMinus1Entries = listOf(
             RefillHistoryLogEntry(timestamp = DAY_MINUS_1_UTC + 1_000L, duration = 9.0, volume = 0.5)
@@ -208,7 +214,10 @@ class HistoryRemoteMediatorTest {
         val refreshResult = mediator.load(LoadType.REFRESH, emptyPagingState(pageSize = 2))
         assertTrue(refreshResult is RemoteMediator.MediatorResult.Success)
         assertFalse((refreshResult as RemoteMediator.MediatorResult.Success).endOfPaginationReached)
-        assertEquals(2, readAllCachedRefillEntries().size)
+        val cachedAfterRefresh = readAllCachedRefillEntries().sortedBy { it.timestamp }
+        assertEquals(2, cachedAfterRefresh.size)
+        assertFalse(cachedAfterRefresh[0].aborted)
+        assertTrue(cachedAfterRefresh[1].aborted)
 
         val prefsAfterRefresh = dataStore.data.first()
         assertEquals(DAY_0_UTC, prefsAfterRefresh[longPreferencesKey("refill_start_date")])
@@ -312,5 +321,56 @@ class HistoryRemoteMediatorTest {
         val errorResult = mediator.load(LoadType.REFRESH, emptyPagingState())
         assertTrue(errorResult is RemoteMediator.MediatorResult.Error)
         assertEquals("simulated network timeout", (errorResult as RemoteMediator.MediatorResult.Error).throwable.message)
+    }
+
+    /**
+     * Verifies history DTO deserialization maps the boolean `aborted` field for Balling, Feed,
+     * and Refill logs (including default `false` when omitted) and that `MIGRATION_5_6` adds the
+     * `aborted` column to all three Room tables without losing existing rows.
+     */
+    @Test
+    fun history_dtos_parse_aborted_and_migration_5_6_adds_aborted_column() {
+        val json = Json { ignoreUnknownKeys = true }
+
+        val ballingEntry = json.decodeFromString<BallingHistoryLogEntryDto>(
+            """{"timestamp":"2026-04-10 12:00:00","pumpId":1,"dosingVolume":2.5,"label":"Ca","aborted":true}"""
+        ).toBallingHistoryLogEntry()
+        assertTrue(ballingEntry.aborted)
+
+        val feedEntry = json.decodeFromString<FeedHistoryLogEntryDto>(
+            """{"timestamp":"2026-04-10 12:00:00","feederOnTime":5.0,"profileName":"Morning","profileId":1,"aborted":false}"""
+        ).toFeedHistoryLogEntry()
+        assertFalse(feedEntry.aborted)
+
+        val refillEntry = json.decodeFromString<RefillHistoryLogEntryDto>(
+            """{"timestamp":"2026-04-10 12:00:00","duration":12.0,"volume":0.8,"aborted":true}"""
+        ).toRefillHistoryLogEntry()
+        assertTrue(refillEntry.aborted)
+
+        val refillDefault = json.decodeFromString<RefillHistoryLogEntryDto>(
+            """{"timestamp":"2026-04-10 12:00:00","duration":12.0,"volume":0.8}"""
+        ).toRefillHistoryLogEntry()
+        assertFalse(refillDefault.aborted)
+
+        // Verify MIGRATION_5_6 on a v5 SQLite schema preserves existing data and defaults aborted = 0
+        val driver = BundledSQLiteDriver()
+        val conn = driver.open(":memory:")
+        try {
+            conn.execSQL("CREATE TABLE BALLING_LOG (timestamp INTEGER NOT NULL PRIMARY KEY, pumpId INTEGER NOT NULL, volume REAL NOT NULL, label TEXT NOT NULL)")
+            conn.execSQL("CREATE TABLE FEED_LOG (timestamp INTEGER NOT NULL PRIMARY KEY, feederOnTime REAL NOT NULL, profileName TEXT NOT NULL, idx INTEGER NOT NULL)")
+            conn.execSQL("CREATE TABLE REFILL_LOG (timestamp INTEGER NOT NULL PRIMARY KEY, duration REAL NOT NULL, volume REAL NOT NULL)")
+            conn.execSQL("INSERT INTO REFILL_LOG (timestamp, duration, volume) VALUES (1000, 5.0, 0.5)")
+
+            MIGRATION_5_6.migrate(conn)
+
+            conn.prepare("SELECT aborted FROM REFILL_LOG WHERE timestamp = 1000").use { stmt ->
+                assertTrue(stmt.step())
+                assertEquals(0L, stmt.getLong(0))
+            }
+            conn.execSQL("INSERT INTO BALLING_LOG (timestamp, pumpId, volume, label, aborted) VALUES (2000, 1, 1.0, 'Ca', 1)")
+            conn.execSQL("INSERT INTO FEED_LOG (timestamp, feederOnTime, profileName, idx, aborted) VALUES (3000, 4.0, 'Test', 1, 1)")
+        } finally {
+            conn.close()
+        }
     }
 }

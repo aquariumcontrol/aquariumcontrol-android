@@ -24,4 +24,5 @@ package com.laimburggasse.aquariumcontrol.common.domain
 
 interface BaseHistoryLogEntry {
     val timestamp: Long
+    val aborted: Boolean
 }

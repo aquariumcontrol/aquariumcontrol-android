@@ -38,6 +38,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.laimburggasse.aquariumcontrol.common.R as CommonR
 import com.laimburggasse.aquariumcontrol.common.presentation.theme.AquariumControllerTheme
 import com.laimburggasse.aquariumcontrol.refill.R
 import com.laimburggasse.aquariumcontrol.refill.preview.RefillPreviewData.mockEvent
@@ -90,6 +91,12 @@ fun RefillHistoryLogEntryComposable(
                 text = stringResource(id = R.string.volume) +
                         "%.2f".format(Locale.US, refillHistoryLogEntry.volume) +
                         stringResource(id = R.string.liters),
+                fontSize = 12.sp
+            )
+            Text(
+                text = stringResource(id = CommonR.string.aborted) + stringResource(
+                    id = if (refillHistoryLogEntry.aborted) CommonR.string.aborted_yes else CommonR.string.aborted_no
+                ),
                 fontSize = 12.sp
             )
         }
