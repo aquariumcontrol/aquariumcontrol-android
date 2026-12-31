@@ -43,8 +43,8 @@ import com.laimburggasse.aquariumcontrol.heating.presentation.HeatingStatsViewMo
 import com.laimburggasse.aquariumcontrol.refill.presentation.entry.RefillViewModel
 import com.laimburggasse.aquariumcontrol.refill.presentation.history.RefillHistoryViewModel
 import com.laimburggasse.aquariumcontrol.schedule.presentation.ScheduleViewModel
-import com.laimburggasse.aquariumcontrol.summary.domain.repository.SummaryRepository
-import com.laimburggasse.aquariumcontrol.summary.presentation.SummaryViewModel
+import com.laimburggasse.aquariumcontrol.overview.domain.repository.OverviewRepository
+import com.laimburggasse.aquariumcontrol.overview.presentation.OverviewViewModel
 import com.laimburggasse.aquariumcontrol.timedata.presentation.TimeDataViewModel
 import com.laimburggasse.aquariumcontrol.ventilation.presentation.VentilationSetValsViewModel
 import me.tatarka.inject.annotations.Component
@@ -101,8 +101,8 @@ abstract class AppComponent(
         /** ViewModel for the general actuator schedule. */
     abstract val scheduleViewModel: ScheduleViewModel
 
-        /** ViewModel for the dashboard summary overview. */
-    abstract val summaryViewModel: SummaryViewModel
+        /** ViewModel for the live aquarium overview. */
+    abstract val overviewViewModel: OverviewViewModel
 
         /** ViewModel for the real-time sensor telemetry charts. */
     abstract val timeDataViewModel: TimeDataViewModel
@@ -113,6 +113,6 @@ abstract class AppComponent(
         /** The global manager for active session and controller selection. */
     abstract val sessionManager: SessionManager
 
-        /** The repository responsible for background summary data synchronization. */
-    abstract val summaryRepository: SummaryRepository
+        /** The repository responsible for background overview data synchronization. */
+    abstract val overviewRepository: OverviewRepository
 }

@@ -1,0 +1,77 @@
+digraph OverviewModuleAndroid {
+    node [shape=box, fontname="Helvetica"];
+    rankdir=TB;
+    compound=true;
+
+    // --- Tier 1: Android UI Layer (Jetpack Compose) ---
+    subgraph cluster_AndroidUI {
+        label = "Android Presentation Layer (Compose)";
+        style = dashed;
+        color = blue;
+
+        OverviewScreen [label="OverviewScreen\n(Home Overview)"];
+        
+        subgraph cluster_Composables {
+            label = "UI Components";
+            style = dotted;
+            OverviewTimestampComp [label="OverviewTimestampComposable"];
+            OverviewActuatorsComp [label="OverviewActuatorsComposable"];
+            OverviewWaterSignalsComp [label="OverviewWaterSignalsComposable"];
+            OverviewAmbientComp [label="OverviewAmbientComposable"];
+            OverviewControllerComp [label="OverviewControllerComposable"];
+        }
+    }
+
+    // --- Tier 2: Android ViewModel Layer ---
+    subgraph cluster_AndroidViewModels {
+        label = "ViewModel Layer (Lifecycle)";
+        style = dashed;
+        color = green;
+
+        OverviewViewModel [label="OverviewViewModel\n(State: OverviewUiState)"];
+    }
+
+    // --- Tier 3: Shared KMP Domain Layer ---
+    subgraph cluster_SharedDomain {
+        label = "Shared Domain Layer (Kotlin KMP)";
+        style = dashed;
+        color = orange;
+
+        OverviewRepository [label="<<interface>>\nOverviewRepository"];
+        OverviewData [label="<<entity>>\nOverviewData\n(Sensor & Actuator State)"];
+    }
+
+    // --- Tier 4: Shared KMP Data Layer ---
+    subgraph cluster_SharedData {
+        label = "Shared Data Layer (Ktor)";
+        style = dashed;
+        color = red;
+
+        OverviewRepositoryImpl [label="OverviewRepositoryImpl"];
+        OverviewDataApiService [label="<<interface>>\nOverviewDataApiService"];
+        OverviewDataReader [label="OverviewDataReader\n(Parser)"];
+    }
+
+    // Relationships: UI to ViewModel
+    OverviewScreen -> OverviewViewModel [label="observes"];
+    OverviewScreen -> {
+        OverviewTimestampComp 
+        OverviewActuatorsComp 
+        OverviewWaterSignalsComp 
+        OverviewAmbientComp 
+        OverviewControllerComp
+    } [label="uses"];
+
+    // Relationships: ViewModel to Repository
+    OverviewViewModel -> OverviewRepository [label="calls"];
+
+    // Relationships: Repository Implementations
+    OverviewRepositoryImpl -> OverviewRepository [label="implements", style=dotted];
+
+    // Relationships: Data Sources
+    OverviewRepositoryImpl -> OverviewDataApiService [label="fetches from"];
+    OverviewRepositoryImpl -> OverviewDataReader [label="uses"];
+
+    // Relationships: Models
+    OverviewRepository -> OverviewData [label="exposes"];
+}

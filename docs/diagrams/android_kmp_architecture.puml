@@ -12,7 +12,7 @@ left to right direction
 package "Android Presentation (Jetpack Compose)" #E8F4FD {
     component ":app\nMainActivity & NavHost\nAppComponent (kotlin-inject)" as App #DAE8FC
     component ":common\nMainScaffold, Theme,\nGenericHistoryScreen, Routes" as Common #DAE8FC
-    component "Feature Modules (10)\n:controller, :summary, :timedata,\n:balling, :feed, :heating,\n:ventilation, :refill, :schedule, :info" as Features #DAE8FC
+    component "Feature Modules (10)\n:controller, :overview, :timedata,\n:balling, :feed, :heating,\n:ventilation, :refill, :schedule, :info" as Features #DAE8FC
 }
 
 package "iOS Consumer\n(aquariumcontrol-ios)" #F5F5F5 {

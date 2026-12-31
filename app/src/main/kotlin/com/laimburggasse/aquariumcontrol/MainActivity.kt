@@ -83,9 +83,9 @@ import com.laimburggasse.aquariumcontrol.heating.presentation.HeatingSetValsView
 import com.laimburggasse.aquariumcontrol.heating.presentation.HeatingStatsUiState
 import com.laimburggasse.aquariumcontrol.heating.presentation.HeatingStatsViewModel
 import com.laimburggasse.aquariumcontrol.info.presentation.InfoScreen
-import com.laimburggasse.aquariumcontrol.summary.presentation.SummaryScreen
-import com.laimburggasse.aquariumcontrol.summary.presentation.SummaryUiState
-import com.laimburggasse.aquariumcontrol.summary.presentation.SummaryViewModel
+import com.laimburggasse.aquariumcontrol.overview.presentation.OverviewScreen
+import com.laimburggasse.aquariumcontrol.overview.presentation.OverviewUiState
+import com.laimburggasse.aquariumcontrol.overview.presentation.OverviewViewModel
 import com.laimburggasse.aquariumcontrol.refill.presentation.entry.RefillScreen
 import com.laimburggasse.aquariumcontrol.refill.presentation.entry.RefillScreenEvent
 import com.laimburggasse.aquariumcontrol.refill.presentation.entry.RefillStateUiState
@@ -692,7 +692,7 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                     composable(
-                        route = ViewNavigationRoutes.summary,
+                        route = ViewNavigationRoutes.overview,
                         arguments = listOf(
                             navArgument(name = "controllerProfileId") {
                                 type = NavType.LongType
@@ -709,18 +709,18 @@ class MainActivity : ComponentActivity() {
                                     sessionManager.suppressAutoNavigation() // Controller selection may navigate here without user interaction
                                 }
                             }
-                            val summaryViewModel: SummaryViewModel =
-                                injectedViewModel { appComponent.summaryViewModel }
-                            val summaryUiState: SummaryUiState by
-                                summaryViewModel.summaryUiState.collectAsStateWithLifecycle()
+                            val overviewViewModel: OverviewViewModel =
+                                injectedViewModel { appComponent.overviewViewModel }
+                            val overviewUiState: OverviewUiState by
+                                overviewViewModel.overviewUiState.collectAsStateWithLifecycle()
                             MainScaffold(
                                 isControllerLoaded,
-                                navigationRouteSource = ViewNavigationRoutes.summary,
+                                navigationRouteSource = ViewNavigationRoutes.overview,
                                 screenContent = {
-                                    SummaryScreen(
+                                    OverviewScreen(
                                         selectedControllerProfile,
-                                        summaryUiState,
-                                        onSummaryEvent = summaryViewModel::onSummaryEvent,
+                                        overviewUiState,
+                                        onOverviewEvent = overviewViewModel::onOverviewEvent,
                                     )
                                 },
                                 onNavigate = { event ->

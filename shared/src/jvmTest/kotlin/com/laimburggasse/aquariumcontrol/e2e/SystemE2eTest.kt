@@ -49,8 +49,8 @@ import com.laimburggasse.aquariumcontrol.refill.data.remote.RefillStateReader
 import com.laimburggasse.aquariumcontrol.refill.domain.model.RefillState
 import com.laimburggasse.aquariumcontrol.schedule.data.remote.KtorScheduleApiService
 import com.laimburggasse.aquariumcontrol.schedule.data.repository.ScheduleRepositoryImpl
-import com.laimburggasse.aquariumcontrol.summary.data.remote.KtorSummaryDataApiService
-import com.laimburggasse.aquariumcontrol.summary.data.remote.SummaryDataReader
+import com.laimburggasse.aquariumcontrol.overview.data.remote.KtorOverviewDataApiService
+import com.laimburggasse.aquariumcontrol.overview.data.remote.OverviewDataReader
 import com.laimburggasse.aquariumcontrol.timedata.data.remote.KtorTimeDataApiService
 import com.laimburggasse.aquariumcontrol.timedata.data.remote.TimeDataReader
 import com.laimburggasse.aquariumcontrol.ventilation.data.remote.KtorVentilationSetValsApiService
@@ -130,30 +130,30 @@ class SystemE2eTest {
     }
 
     /**
-     * Verifies KMP SummaryDataReader and RefillStateReader deserialize live RAM-disk
+     * Verifies KMP OverviewDataReader and RefillStateReader deserialize live RAM-disk
      * overview telemetry (temperature, pH, conductivity, level switch, heater/ventilation
      * status) and refill controller state from the PHP REST API.
      */
     // [stest->SYS_REQ__api__expose_telemetry_and_config]
     @Test
     fun testOverviewLiveTelemetryAndRefillState() = runBlocking {
-        val summaryReader = SummaryDataReader(
+        val overviewReader = OverviewDataReader(
             logger = logger,
-            apiService = KtorSummaryDataApiService(client),
+            apiService = KtorOverviewDataApiService(client),
             url = E2eTestEnvironment.endpoint(WebApiUrls.OVERVIEW_GET_DATA),
             username = E2eTestEnvironment.user,
             password = E2eTestEnvironment.password
         )
-        val summaryResult = summaryReader.readSummaryData()
-        assertTrue("Expected SummaryData Success, got $summaryResult", summaryResult is DataFetchResult.Success)
-        val summary = (summaryResult as DataFetchResult.Success).data
-        assertEquals(25.3, summary.waterTemperature, 0.01)
-        assertEquals(25.2, summary.filteredWaterTemperature, 0.01)
-        assertEquals(8.12, summary.phValue, 0.01)
-        assertEquals(52300.0, summary.conductivity, 1.0)
-        assertEquals("HIGH", summary.tankLevelSwitchPosition)
-        assertEquals("OFF", summary.heatingStatus)
-        assertEquals("OFF", summary.surfaceVentilationStatus)
+        val overviewResult = overviewReader.readOverviewData()
+        assertTrue("Expected OverviewData Success, got $overviewResult", overviewResult is DataFetchResult.Success)
+        val overview = (overviewResult as DataFetchResult.Success).data
+        assertEquals(25.3, overview.waterTemperature, 0.01)
+        assertEquals(25.2, overview.filteredWaterTemperature, 0.01)
+        assertEquals(8.12, overview.phValue, 0.01)
+        assertEquals(52300.0, overview.conductivity, 1.0)
+        assertEquals("HIGH", overview.tankLevelSwitchPosition)
+        assertEquals("OFF", overview.heatingStatus)
+        assertEquals("OFF", overview.surfaceVentilationStatus)
 
         val refillReader = RefillStateReader(
             logger = logger,

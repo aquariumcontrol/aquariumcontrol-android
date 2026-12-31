@@ -53,7 +53,7 @@ object ViewNavigationRoutes {
     var info = "info"
     var controllerAdd = "controllerAdd"
     var controllerEdit = "controllerEdit/{$CONTROLLER_ARG_ID}"
-    var summary = "summary/{$CONTROLLER_ARG_ID}"
+    var overview = "overview/{$CONTROLLER_ARG_ID}"
 
     fun feedSchedule(feedProfileId: Int, isNewScheduleEntry: Boolean, millisSinceEpoch: Long): String {
         return "feedSchedule/$feedProfileId/$isNewScheduleEntry/$millisSinceEpoch"
@@ -75,7 +75,7 @@ object ViewNavigationRoutes {
         return "controllerSelection/$controllerProfileId"
     }
 
-    fun summary(controllerProfileId: Long): String {
-        return "summary/$controllerProfileId"
+    fun overview(controllerProfileId: Long): String {
+        return "overview/$controllerProfileId"
     }
 }

@@ -29,7 +29,7 @@ import org.junit.Test
 /**
  * Verifies the shared Android UI framework navigation route catalog (ViewNavigationRoutes):
  * static destination identifiers, argument placeholder templates, and parameterized route
- * builders for feed, balling, controller management, and summary screens.
+ * builders for feed, balling, controller management, and overview screens.
  */
 // [utest->SW_REQ__android__common_ui_framework]
 class ViewNavigationRoutesTest {
@@ -48,7 +48,7 @@ class ViewNavigationRoutesTest {
         assertEquals("feedEdit/7", ViewNavigationRoutes.feedEdit(feedProfileId = 7))
         assertEquals("controllerEdit/42", ViewNavigationRoutes.controllerEdit(controllerProfileId = 42L))
         assertEquals("controllerSelection/42", ViewNavigationRoutes.controllerSelection(controllerProfileId = 42L))
-        assertEquals("summary/42", ViewNavigationRoutes.summary(controllerProfileId = 42L))
+        assertEquals("overview/42", ViewNavigationRoutes.overview(controllerProfileId = 42L))
     }
 
     @Test
@@ -59,7 +59,7 @@ class ViewNavigationRoutesTest {
         assertTrue(ViewNavigationRoutes.feedSchedule.contains("{${ViewNavigationRoutes.FEED_ARG_MILLIS_SINCE_EPOCH}}"))
         assertTrue(ViewNavigationRoutes.controllerSelection.contains("{${ViewNavigationRoutes.CONTROLLER_ARG_ID}}"))
         assertTrue(ViewNavigationRoutes.controllerEdit.contains("{${ViewNavigationRoutes.CONTROLLER_ARG_ID}}"))
-        assertTrue(ViewNavigationRoutes.summary.contains("{${ViewNavigationRoutes.CONTROLLER_ARG_ID}}"))
+        assertTrue(ViewNavigationRoutes.overview.contains("{${ViewNavigationRoutes.CONTROLLER_ARG_ID}}"))
 
         val staticRoutes = listOf(
             ViewNavigationRoutes.feed,

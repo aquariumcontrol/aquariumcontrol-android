@@ -134,7 +134,7 @@ dependencies {
     implementation(project(":feed"))
     implementation(project(":heating"))
     implementation(project(":info"))
-    implementation(project(":summary"))
+    implementation(project(":overview"))
     implementation(project(":refill"))
     implementation(project(":schedule"))
     implementation(project(":timedata"))

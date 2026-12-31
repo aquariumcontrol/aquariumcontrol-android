@@ -1,4 +1,4 @@
-# Gradle & build outputs (root and all submodules: app, balling, shared, summary, etc.)
+# Gradle & build outputs (root and all submodules: app, balling, shared, overview, etc.)
 build/
 .gradle/
 captures/

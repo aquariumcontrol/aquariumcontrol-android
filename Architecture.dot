@@ -15,7 +15,7 @@ digraph AndroidAppArchitecture {
         subgraph cluster_Screens {
             label = "Feature Screens";
             style = dotted;
-            Screens [label="Summary | Heating | Info | Balling | Feed\nRefill | Schedule | Timedata | Controller", shape=record];
+            Screens [label="Overview | Heating | Info | Balling | Feed\nRefill | Schedule | Timedata | Controller", shape=record];
         }
     }
 

@@ -13,7 +13,7 @@ Software module (``sw_mod`` / ``MOD__``) and Gradle-module component inventory
    :status: valid
    :safety: none
    :security: YES
-   :consists_of: COMP__android__shared_kmp, COMP__android__app, COMP__android__common, COMP__android__controller, COMP__android__summary, COMP__android__timedata, COMP__android__balling, COMP__android__feed, COMP__android__heating, COMP__android__ventilation, COMP__android__refill, COMP__android__schedule, COMP__android__info
+   :consists_of: COMP__android__shared_kmp, COMP__android__app, COMP__android__common, COMP__android__controller, COMP__android__overview, COMP__android__timedata, COMP__android__balling, COMP__android__feed, COMP__android__heating, COMP__android__ventilation, COMP__android__refill, COMP__android__schedule, COMP__android__info
    :implements: INT__kmp_shared_bridge
    :uses: INT__rest_api
    :version: 1
@@ -82,8 +82,8 @@ Software module (``sw_mod`` / ``MOD__``) and Gradle-module component inventory
    Multi-controller profile selection (with default auto-navigation countdown),
    profile creation with address validation, and profile editing screens.
 
-.. comp:: Live Summary Dashboard UI (:summary)
-   :id: COMP__android__summary
+.. comp:: Live Overview Dashboard UI (:overview)
+   :id: COMP__android__overview
    :repo: aquariumcontrol-android
    :language: kotlin
    :status: valid
@@ -93,7 +93,7 @@ Software module (``sw_mod`` / ``MOD__``) and Gradle-module component inventory
    :uses: INT__kmp_shared_bridge
    :version: 1
 
-   Live overview dashboard (``:summary``) displaying current sensor telemetry
+   Live overview dashboard (``:overview``) displaying current sensor telemetry
    and actuator statuses with pull-to-refresh.
 
 .. comp:: 24-Hour Time-Series Telemetry UI (:timedata)

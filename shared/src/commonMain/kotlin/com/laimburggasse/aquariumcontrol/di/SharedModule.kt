@@ -32,10 +32,10 @@ import com.laimburggasse.aquariumcontrol.feed.data.di.FeedDataModule
 import com.laimburggasse.aquariumcontrol.heating.data.di.HeatingDataModule
 import com.laimburggasse.aquariumcontrol.refill.data.di.RefillDataModule
 import com.laimburggasse.aquariumcontrol.schedule.data.di.ScheduleDataModule
-import com.laimburggasse.aquariumcontrol.summary.data.di.SummaryDataModule
+import com.laimburggasse.aquariumcontrol.overview.data.di.OverviewDataModule
 import com.laimburggasse.aquariumcontrol.timedata.data.di.TimeDataDataModule
 import com.laimburggasse.aquariumcontrol.ventilation.data.di.VentilationDataModule
 
 interface SharedModule : AppModule, CommonNetwork, Network, DispatchersModule,
     BallingDataModule, FeedDataModule, HeatingDataModule, RefillDataModule,
-    ScheduleDataModule, SummaryDataModule, TimeDataDataModule, VentilationDataModule
+    ScheduleDataModule, OverviewDataModule, TimeDataDataModule, VentilationDataModule

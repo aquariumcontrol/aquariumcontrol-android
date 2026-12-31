@@ -27,7 +27,7 @@ import com.laimburggasse.aquariumcontrol.common.di.ApplicationScope
 import com.laimburggasse.aquariumcontrol.common.di.IosPlatformModule
 import com.laimburggasse.aquariumcontrol.common.domain.SessionManager
 import com.laimburggasse.aquariumcontrol.common.domain.repository.ServerProfileRepository
-import com.laimburggasse.aquariumcontrol.summary.domain.repository.SummaryRepository
+import com.laimburggasse.aquariumcontrol.overview.domain.repository.OverviewRepository
 import com.laimburggasse.aquariumcontrol.refill.domain.repository.RefillRepository
 import com.laimburggasse.aquariumcontrol.refill.domain.repository.RefillHistoryRepository
 import com.laimburggasse.aquariumcontrol.balling.domain.repository.BallingProfilesRepository
@@ -48,7 +48,7 @@ import me.tatarka.inject.annotations.Component
 abstract class IosComponent : SharedModule, IosPlatformModule {
     abstract val sessionManager: SessionManager
     abstract val serverProfileRepository: ServerProfileRepository
-    abstract val summaryRepository: SummaryRepository
+    abstract val overviewRepository: OverviewRepository
     abstract val refillRepository: RefillRepository
     abstract val refillHistoryRepository: RefillHistoryRepository
     abstract val ballingProfilesRepository: BallingProfilesRepository

@@ -25,7 +25,7 @@ package com.laimburggasse.aquariumcontrol
  import android.app.Application
  import com.laimburggasse.aquariumcontrol.di.AppComponent
  import com.laimburggasse.aquariumcontrol.di.create
- import com.laimburggasse.aquariumcontrol.summary.domain.repository.SummaryRepository
+ import com.laimburggasse.aquariumcontrol.overview.domain.repository.OverviewRepository
  import kotlinx.coroutines.CoroutineScope
  import kotlinx.coroutines.delay
  import kotlinx.coroutines.isActive
@@ -52,32 +52,32 @@ class AquariumControlApplication : Application() {
 
      
     /**
-     * The repository responsible for fetching and providing summary data.
+     * The repository responsible for fetching and providing overview data.
      */
-     private val summaryRepository: SummaryRepository by lazy { appComponent.summaryRepository }
+     private val overviewRepository: OverviewRepository by lazy { appComponent.overviewRepository }
 
      
     /**
      * Called when the application is starting, before any activity, service, or receiver objects (excluding content providers) have been created.
-     * Initializes the [appComponent] and starts the summary synchronization task.
+     * Initializes the [appComponent] and starts the overview synchronization task.
      */
      override fun onCreate() {
          super.onCreate()
          appComponent = AppComponent::class.create(this)
-         startSummarySyncTask()
+         startOverviewSyncTask()
      }
 
      
     /**
-     * Starts a background task that periodically fetches summary data from the controller.
+     * Starts a background task that periodically fetches overview data from the controller.
      * The task runs as long as the application is active.
      * This retrieves the timestamp of the server which is then used for certain API calls.
      */
-     private fun startSummarySyncTask() {
+     private fun startOverviewSyncTask() {
          applicationScope.launch {
              while (isActive) {
                  try {
-                     summaryRepository.fetchSummaryData()
+                     overviewRepository.fetchOverviewData()
                  } catch (_: Exception) {
                      // Log error if necessary
                  }

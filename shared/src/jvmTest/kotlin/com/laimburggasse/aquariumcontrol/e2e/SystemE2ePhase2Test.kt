@@ -39,9 +39,9 @@ import com.laimburggasse.aquariumcontrol.refill.data.remote.RefillStateReader
 import com.laimburggasse.aquariumcontrol.refill.domain.model.RefillState
 import com.laimburggasse.aquariumcontrol.schedule.data.remote.KtorScheduleApiService
 import com.laimburggasse.aquariumcontrol.schedule.data.repository.ScheduleRepositoryImpl
-import com.laimburggasse.aquariumcontrol.summary.data.remote.KtorSummaryDataApiService
-import com.laimburggasse.aquariumcontrol.summary.data.remote.SummaryDataReader
-import com.laimburggasse.aquariumcontrol.summary.domain.model.SummaryData
+import com.laimburggasse.aquariumcontrol.overview.data.remote.KtorOverviewDataApiService
+import com.laimburggasse.aquariumcontrol.overview.data.remote.OverviewDataReader
+import com.laimburggasse.aquariumcontrol.overview.domain.model.OverviewData
 import com.laimburggasse.aquariumcontrol.timedata.data.remote.KtorTimeDataApiService
 import com.laimburggasse.aquariumcontrol.timedata.data.remote.TimeDataReader
 import com.laimburggasse.aquariumcontrol.ventilation.data.remote.KtorVentilationSetValsApiService
@@ -107,16 +107,16 @@ class SystemE2ePhase2Test {
         }
     }
 
-    private suspend fun readLiveSummary(): SummaryData {
-        val reader = SummaryDataReader(
+    private suspend fun readLiveOverview(): OverviewData {
+        val reader = OverviewDataReader(
             logger = logger,
-            apiService = KtorSummaryDataApiService(client),
+            apiService = KtorOverviewDataApiService(client),
             url = E2eTestEnvironment.endpoint(WebApiUrls.OVERVIEW_GET_DATA),
             username = E2eTestEnvironment.user,
             password = E2eTestEnvironment.password
         )
-        val result = reader.readSummaryData()
-        assertTrue("Expected SummaryData Success, got $result", result is DataFetchResult.Success)
+        val result = reader.readOverviewData()
+        assertTrue("Expected OverviewData Success, got $result", result is DataFetchResult.Success)
         return (result as DataFetchResult.Success).data
     }
 
@@ -194,7 +194,7 @@ class SystemE2ePhase2Test {
     /**
      * Verifies live end-to-end sensor acquisition and logging: aquarium_test_server feeds
      * simulated water/ambient/level readings to aquarium_control, which publishes live
-     * RAM-disk files read via KMP SummaryDataReader and continuously inserts new rows
+     * RAM-disk files read via KMP OverviewDataReader and continuously inserts new rows
      * into MariaDB read back via TimeDataReader.
      */
     // [stest->SYS_REQ__simulator__virtual_sensor_readings]
@@ -204,15 +204,15 @@ class SystemE2ePhase2Test {
     // [stest->SYS_REQ__utilities__publish_pid_file]
     @Test
     fun testLiveSimulatorTelemetryAndDatabaseRecording() = runBlocking {
-        val summary = readLiveSummary()
-        assertTrue("Expected positive SQL timestamp from live core, got ${summary.timestamp}", summary.timestamp > 0L)
-        assertTrue("Expected simulated waterTemperature in 22..28 °C, got ${summary.waterTemperature}", summary.waterTemperature in 22.0..28.0)
-        assertTrue("Expected filteredWaterTemperature in 22..28 °C, got ${summary.filteredWaterTemperature}", summary.filteredWaterTemperature in 22.0..28.0)
-        assertTrue("Expected simulated pH in 7.5..9.0, got ${summary.phValue}", summary.phValue in 7.5..9.0)
-        assertTrue("Expected simulated conductivity in 40000..60000, got ${summary.conductivity}", summary.conductivity in 40_000.0..60_000.0)
-        assertTrue("Expected simulated ambientTemperature in 20..26 °C, got ${summary.ambientTemperature}", summary.ambientTemperature in 20.0..26.0)
-        assertTrue("Expected simulated ambientHumidity in 50..70 %, got ${summary.ambientHumidity}", summary.ambientHumidity in 50.0..70.0)
-        assertEquals("HIGH", summary.tankLevelSwitchPosition)
+        val overview = readLiveOverview()
+        assertTrue("Expected positive SQL timestamp from live core, got ${overview.timestamp}", overview.timestamp > 0L)
+        assertTrue("Expected simulated waterTemperature in 22..28 °C, got ${overview.waterTemperature}", overview.waterTemperature in 22.0..28.0)
+        assertTrue("Expected filteredWaterTemperature in 22..28 °C, got ${overview.filteredWaterTemperature}", overview.filteredWaterTemperature in 22.0..28.0)
+        assertTrue("Expected simulated pH in 7.5..9.0, got ${overview.phValue}", overview.phValue in 7.5..9.0)
+        assertTrue("Expected simulated conductivity in 40000..60000, got ${overview.conductivity}", overview.conductivity in 40_000.0..60_000.0)
+        assertTrue("Expected simulated ambientTemperature in 20..26 °C, got ${overview.ambientTemperature}", overview.ambientTemperature in 20.0..26.0)
+        assertTrue("Expected simulated ambientHumidity in 50..70 %, got ${overview.ambientHumidity}", overview.ambientHumidity in 50.0..70.0)
+        assertEquals("HIGH", overview.tankLevelSwitchPosition)
 
         // Confirm aquarium_control DataLogger is actively inserting new rows into MariaDB `data`
         val timeReader = TimeDataReader(
@@ -353,7 +353,7 @@ class SystemE2ePhase2Test {
         )
 
         try {
-            val serverDateMillis = readLiveSummary().timestamp
+            val serverDateMillis = readLiveOverview().timestamp
 
             // Trigger remote feed execution over POSIX MQ -> aquarium_control -> aquarium_test_server -> feed_log
             val execOk = profileApi.executeFeedProfile(
@@ -419,7 +419,7 @@ class SystemE2ePhase2Test {
                 )
             )
 
-            val serverDateMillis = readLiveSummary().timestamp
+            val serverDateMillis = readLiveOverview().timestamp
             val beforeCount = historyApi.getHistory(
                 url = E2eTestEnvironment.endpoint(WebApiUrls.BALLING_LOAD_EVENTS),
                 authHeader = E2eTestEnvironment.authHeader(),
@@ -478,7 +478,7 @@ class SystemE2ePhase2Test {
     @Test
     fun testClosedLoopHeatingSetpointReaction() = runBlocking {
         setScheduleLimitations(heatingActive = false, ventilationActive = false)
-        val currentTemp = readLiveSummary().waterTemperature
+        val currentTemp = readLiveOverview().waterTemperature
 
         try {
             // 1. Raise heating window strictly above current simulated water temperature -> heater must turn ON
@@ -493,7 +493,7 @@ class SystemE2ePhase2Test {
                 description = "heatingStatus == ON after raising heating setpoints",
                 predicate = { it.heatingStatus == "ON" }
             ) {
-                readLiveSummary()
+                readLiveOverview()
             }
             assertEquals("ON", heated.heatingStatus)
 
@@ -509,7 +509,7 @@ class SystemE2ePhase2Test {
                 description = "heatingStatus == OFF after lowering heating setpoints",
                 predicate = { it.heatingStatus == "OFF" }
             ) {
-                readLiveSummary()
+                readLiveOverview()
             }
             assertEquals("OFF", cooled.heatingStatus)
         } finally {
@@ -528,7 +528,7 @@ class SystemE2ePhase2Test {
     @Test
     fun testClosedLoopVentilationSetpointReaction() = runBlocking {
         setScheduleLimitations(heatingActive = false, ventilationActive = false)
-        val currentTemp = readLiveSummary().waterTemperature
+        val currentTemp = readLiveOverview().waterTemperature
 
         try {
             // 1. Lower ventilation window strictly below current simulated water temperature -> ventilation must turn ON
@@ -543,7 +543,7 @@ class SystemE2ePhase2Test {
                 description = "surfaceVentilationStatus == ON after lowering ventilation setpoints",
                 predicate = { it.surfaceVentilationStatus == "ON" }
             ) {
-                readLiveSummary()
+                readLiveOverview()
             }
             assertEquals("ON", venting.surfaceVentilationStatus)
 
@@ -559,7 +559,7 @@ class SystemE2ePhase2Test {
                 description = "surfaceVentilationStatus == OFF after raising ventilation setpoints",
                 predicate = { it.surfaceVentilationStatus == "OFF" }
             ) {
-                readLiveSummary()
+                readLiveOverview()
             }
             assertEquals("OFF", stopped.surfaceVentilationStatus)
         } finally {
@@ -578,8 +578,8 @@ class SystemE2ePhase2Test {
     @Test
     fun testHeatingScheduleInhibitionClosesControlLoop() = runBlocking {
         setScheduleLimitations(heatingActive = false, ventilationActive = false)
-        val summary = readLiveSummary()
-        val currentTemp = summary.waterTemperature
+        val overview = readLiveOverview()
+        val currentTemp = overview.waterTemperature
 
         try {
             // 1. Force heater ON with schedule limitation disabled
@@ -589,17 +589,17 @@ class SystemE2ePhase2Test {
                 ventOff = currentTemp + 4.0,
                 ventOn = currentTemp + 5.0
             )
-            val onSummary = pollUntil(
+            val onOverview = pollUntil(
                 timeoutMs = 15_000L,
                 description = "heatingStatus == ON prior to schedule inhibition",
                 predicate = { it.heatingStatus == "ON" }
             ) {
-                readLiveSummary()
+                readLiveOverview()
             }
-            assertEquals("ON", onSummary.heatingStatus)
+            assertEquals("ON", onOverview.heatingStatus)
 
             // 2. Enable a heating schedule window guaranteed to exclude the current server hour
-            val serverTimestampStr = DateTimeUtil.formatToApiTimestamp(onSummary.timestamp)
+            val serverTimestampStr = DateTimeUtil.formatToApiTimestamp(onOverview.timestamp)
             val serverHour = serverTimestampStr.substringAfter(" ").substringBefore(":").toInt()
             val windowStart = if (serverHour in 2..20) 0.0f else 10.0f
             val windowStop = windowStart + 1.0f
@@ -615,7 +615,7 @@ class SystemE2ePhase2Test {
                 description = "heatingStatus == OFF once outside active heating schedule",
                 predicate = { it.heatingStatus == "OFF" }
             ) {
-                readLiveSummary()
+                readLiveOverview()
             }
             assertEquals("OFF", inhibited.heatingStatus)
         } finally {

@@ -33,9 +33,9 @@ fun NavHostController.handleControllerNavigation(event: ControllerNavigationEven
             }
         }
         ControllerNavigationEvent.ToControllerAdd -> this.navigate(route = ViewNavigationRoutes.controllerAdd)
-        ControllerNavigationEvent.ToSummary -> {
+        ControllerNavigationEvent.ToOverview -> {
             if (profileId != null) {
-                this.navigate(route = ViewNavigationRoutes.summary(controllerProfileId = profileId))
+                this.navigate(route = ViewNavigationRoutes.overview(controllerProfileId = profileId))
             }
         }
         ControllerNavigationEvent.ToControllerMain -> {

@@ -26,7 +26,7 @@ The shared module follows Clean Architecture, serving as the Data and Domain
 layer for the MVVM (Model-View-ViewModel) presentation layers:
 
 * **Domain Layer:** Contains the core entities (e.g., ``FeedProfile``,
-  ``HeatingSetVals``, ``SummaryData``) and repository interfaces defining the
+  ``HeatingSetVals``, ``OverviewData``) and repository interfaces defining the
   contracts used by platform UIs.
 * **Data Layer:** Contains concrete repository implementations:
 
@@ -48,7 +48,7 @@ layer for the MVVM (Model-View-ViewModel) presentation layers:
 Functional Domains
 ==================
 
-* **Summary:** Real-time polling of sensors (temperature, pH, conductivity,
+* **Overview:** Real-time polling of sensors (temperature, pH, conductivity,
   tank levels) and actuator states.
 * **Controller Profile & Session:** Manages connection details (host, port,
   credentials) for multiple aquariums and tracks the active session.
@@ -143,13 +143,13 @@ SwiftUI:
        private let iosComponent: IosComponent
 
        // Repositories exposed to Swift
-       let summaryRepository: SummaryRepository
+       let overviewRepository: OverviewRepository
        let heatingSetValsRepository: HeatingSetValsRepository
        // ...
 
        private init() {
            self.iosComponent = IosComponentFactoryKt.createIosComponent()
-           self.summaryRepository = iosComponent.summaryRepository
+           self.overviewRepository = iosComponent.overviewRepository
            self.heatingSetValsRepository = iosComponent.heatingSetValsRepository
            // ...
        }

@@ -39,7 +39,7 @@ class IosBridgeExportTest {
 
         assertNotNull(component.sessionManager)
         assertNotNull(component.serverProfileRepository)
-        assertNotNull(component.summaryRepository)
+        assertNotNull(component.overviewRepository)
         assertNotNull(component.refillRepository)
         assertNotNull(component.refillHistoryRepository)
         assertNotNull(component.ballingProfilesRepository)

@@ -59,21 +59,21 @@ twelve Android Jetpack Compose and application modules under
    countdown navigation to the configured default controller), add (with server
    address validation), and edit controller connection profiles.
 
-.. sw_req:: Display Live Aquarium Summary Dashboard with Pull-to-Refresh
-   :id: SW_REQ__android__ui_summary_dashboard
+.. sw_req:: Display Live Aquarium Overview Dashboard with Pull-to-Refresh
+   :id: SW_REQ__android__ui_overview_dashboard
    :reqtype: Functional
    :safety: none
    :security: NO
    :status: valid
    :repo: aquariumcontrol-android
-   :satisfied_by: COMP__android__summary
+   :satisfied_by: COMP__android__overview
    :derived_from: SYS_REQ__api__expose_telemetry_and_config
    :verification_method: unit_test
    :tags: needs_impl, needs_utest
    :version: 1
 
-   ``:summary`` shall render live water temperature, pH, conductivity, tank
-   level, heating, and ventilation states from ``SummaryViewModel`` with
+   ``:overview`` shall render live water temperature, pH, conductivity, tank
+   level, heating, and ventilation states from ``OverviewViewModel`` with
    loading, error, and pull-to-refresh handling.
 
 .. sw_req:: Visualize 24-Hour Sensor Telemetry Trends

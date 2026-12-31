@@ -64,8 +64,8 @@ iOS applications via :need:`INT__kmp_shared_bridge`.
    existing controller profiles) for Balling, Feed, and Refill history
    repositories.
 
-.. sw_req:: Fetch and Stream Live Summary Telemetry
-   :id: SW_REQ__android__kmp_summary_repository
+.. sw_req:: Fetch and Stream Live Overview Telemetry
+   :id: SW_REQ__android__kmp_overview_repository
    :reqtype: Functional
    :safety: none
    :security: NO
@@ -77,7 +77,7 @@ iOS applications via :need:`INT__kmp_shared_bridge`.
    :tags: needs_impl, needs_utest
    :version: 1
 
-   ``SummaryRepositoryImpl`` shall fetch ``load_overview_signals`` for the
+   ``OverviewRepositoryImpl`` shall fetch ``load_overview_signals`` for the
    active controller profile, emit ``Loading`` followed by ``Success`` or
    ``Error`` via ``StateFlow``, and support explicit refresh requests.
 
