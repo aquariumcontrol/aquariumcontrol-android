@@ -72,9 +72,14 @@ twelve Android Jetpack Compose and application modules under
    :tags: needs_impl, needs_utest
    :version: 1
 
-   ``:overview`` shall render live water temperature, pH, conductivity, tank
-   level, heating, and ventilation states from ``OverviewViewModel`` with
-   loading, error, and pull-to-refresh handling.
+   ``:overview`` shall render the selected controller profile, live water
+   temperature, pH, conductivity, water level, heating, and ventilation states
+   from ``OverviewViewModel`` in a two-row, six-tile layout with symbols, Light
+   and Dark theme support, status-colored borders (green when water level is
+   ``HIGH``, yellow when water level is ``LOW``, red when heating is ``ON``,
+   and blue when ventilation is ``ON``), an update timestamp, lifecycle-aware
+   10-second polling without full-screen loading flicker, and pull-to-refresh
+   handling.
 
 .. sw_req:: Visualize 24-Hour Sensor Telemetry Trends
    :id: SW_REQ__android__ui_timedata_charts

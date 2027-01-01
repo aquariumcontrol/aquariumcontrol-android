@@ -93,8 +93,10 @@ Software module (``sw_mod`` / ``MOD__``) and Gradle-module component inventory
    :uses: INT__kmp_shared_bridge
    :version: 1
 
-   Live overview dashboard (``:overview``) displaying current sensor telemetry
-   and actuator statuses with pull-to-refresh.
+   Live overview dashboard (``:overview``) presenting a two-row, six-tile
+   telemetry and actuator layout (water temperature, pH, conductivity, water
+   level, heating, and ventilation) with status-colored borders, update
+   timestamp, lifecycle-aware 10-second polling, and pull-to-refresh.
 
 .. comp:: 24-Hour Time-Series Telemetry UI (:timedata)
    :id: COMP__android__timedata

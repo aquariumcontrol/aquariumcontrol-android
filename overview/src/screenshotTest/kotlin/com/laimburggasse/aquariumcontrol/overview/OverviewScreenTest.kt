@@ -28,6 +28,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.android.tools.screenshot.PreviewTest
 import com.laimburggasse.aquariumcontrol.overview.presentation.OverviewScreenErrorDarkPreview
 import com.laimburggasse.aquariumcontrol.overview.presentation.OverviewScreenErrorLightPreview
+import com.laimburggasse.aquariumcontrol.overview.presentation.OverviewScreenLowLevelOffDarkPreview
+import com.laimburggasse.aquariumcontrol.overview.presentation.OverviewScreenLowLevelOffLightPreview
 import com.laimburggasse.aquariumcontrol.overview.presentation.OverviewScreenSuccessDarkPreview
 import com.laimburggasse.aquariumcontrol.overview.presentation.OverviewScreenSuccessLightPreview
 
@@ -78,5 +80,19 @@ class OverviewScreenTest {
     @Composable
     fun OverviewScreenSuccessLightTest() {
         OverviewScreenSuccessLightPreview()
+    }
+
+    @PreviewTest
+    @Preview(showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
+    @Composable
+    fun OverviewScreenLowLevelOffDarkTest() {
+        OverviewScreenLowLevelOffDarkPreview()
+    }
+
+    @PreviewTest
+    @Preview(showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_NO)
+    @Composable
+    fun OverviewScreenLowLevelOffLightTest() {
+        OverviewScreenLowLevelOffLightPreview()
     }
 }

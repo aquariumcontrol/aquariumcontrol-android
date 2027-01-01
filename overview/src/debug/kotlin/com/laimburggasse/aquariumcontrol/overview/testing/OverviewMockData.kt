@@ -33,20 +33,35 @@ object OverviewMockData {
         filteredWaterTemperature = 25.5,
         phValue = 7.0,
         filteredPhValue = 7.5,
-        conductivity = 1000.0,
-        filteredConductivity = 1005.0,
+        conductivity = 52.3,
+        filteredConductivity = 52.4,
         tankLevelSwitchPosition = "HIGH",
         surfaceVentilationStatus = "ON",
+        ambientTemperature = 22.0,
+        ambientHumidity = 60.0,
+        heatingStatus = "ON"
+    )
+    val mockOverviewDataLowLevelOff = OverviewData(
+        timestamp = 1682942400000L,
+        waterTemperature = 25.2,
+        filteredWaterTemperature = 25.2,
+        phValue = 8.15,
+        filteredPhValue = 8.15,
+        conductivity = 52.0,
+        filteredConductivity = 52.0,
+        tankLevelSwitchPosition = "LOW",
+        surfaceVentilationStatus = "OFF",
         ambientTemperature = 22.0,
         ambientHumidity = 60.0,
         heatingStatus = "OFF"
     )
     val mockControllerProfile = ControllerProfile(
-        name = "Controller 1",
+        name = "Reef Tank",
         address = "192.168.1.1",
         port = 80,
         user = "user",
     )
     val mockOverviewUiStateSuccess = OverviewUiState.Success(mockOverviewData)
+    val mockOverviewUiStateLowLevelOff = OverviewUiState.Success(mockOverviewDataLowLevelOff)
     val mockOverviewUiStateError = OverviewUiState.Error(errorMessage = "Mock Error loading data")
 }

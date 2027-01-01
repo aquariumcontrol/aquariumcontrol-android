@@ -46,13 +46,15 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
 /**
  * Verifies OverviewViewModel triggers an initial overview fetch on creation, maps repository
- * Success and Error emissions to UI state, and delegates Refresh events to fetchOverviewData.
+ * Success and Error emissions to UI state, preserves previous Success data silently during
+ * background PollRefresh events, and delegates Refresh and PollRefresh events to fetchOverviewData.
  */
 // [utest->SW_REQ__android__ui_overview_dashboard]
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -139,5 +141,51 @@ class OverviewViewModelTest {
         testDispatcher.scheduler.advanceUntilIdle()
 
         coVerify(exactly = 1) { repository.fetchOverviewData() }
+    }
+
+    @Test
+    fun `PollRefresh retains previous Success data without loading flicker`() = runTest {
+        viewModel.overviewUiState.test {
+            assertEquals(OverviewUiState.Loading, awaitItem())
+
+            repositoryFlow.value = DataFetchResult.Success(mockOverviewData)
+            val initialSuccess = awaitItem() as OverviewUiState.Success
+            assertEquals(mockOverviewData, initialSuccess.overviewData)
+            assertFalse(initialSuccess.isRefreshing)
+
+            // Trigger background poll refresh and simulate repository emitting Loading
+            viewModel.onOverviewEvent(OverviewUiEvent.PollRefresh)
+            testDispatcher.scheduler.advanceUntilIdle()
+            coVerify(exactly = 2) { repository.fetchOverviewData() }
+
+            repositoryFlow.value = DataFetchResult.Loading
+            testDispatcher.scheduler.advanceUntilIdle()
+
+            // State must remain Success with isRefreshing == false (no flicker)
+            val current = viewModel.overviewUiState.value as OverviewUiState.Success
+            assertEquals(mockOverviewData, current.overviewData)
+            assertFalse(current.isRefreshing)
+        }
+    }
+
+    @Test
+    fun `manual Refresh sets isRefreshing while retaining previous Success data`() = runTest {
+        viewModel.overviewUiState.test {
+            assertEquals(OverviewUiState.Loading, awaitItem())
+
+            repositoryFlow.value = DataFetchResult.Success(mockOverviewData)
+            assertEquals(OverviewUiState.Success(mockOverviewData, isRefreshing = false), awaitItem())
+
+            viewModel.onOverviewEvent(OverviewUiEvent.Refresh)
+            repositoryFlow.value = DataFetchResult.Loading
+
+            val refreshingState = awaitItem() as OverviewUiState.Success
+            assertEquals(mockOverviewData, refreshingState.overviewData)
+            assertTrue(refreshingState.isRefreshing)
+
+            repositoryFlow.value = DataFetchResult.Success(mockOverviewData)
+            val settledState = awaitItem() as OverviewUiState.Success
+            assertFalse(settledState.isRefreshing)
+        }
     }
 }

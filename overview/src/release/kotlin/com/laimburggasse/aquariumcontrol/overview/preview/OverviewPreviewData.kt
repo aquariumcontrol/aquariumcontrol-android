@@ -29,7 +29,9 @@ import com.laimburggasse.aquariumcontrol.overview.presentation.OverviewUiState
 @Suppress("unused")
 object OverviewPreviewData {
     val mockOverviewData: OverviewData get() = error("Preview only")
+    val mockOverviewDataLowLevelOff: OverviewData get() = error("Preview only")
     val mockControllerProfile: ControllerProfile get() = error("Preview only")
     val mockOverviewUiStateSuccess: OverviewUiState.Success get() = error("Preview only")
+    val mockOverviewUiStateLowLevelOff: OverviewUiState.Success get() = error("Preview only")
     val mockOverviewUiStateError: OverviewUiState.Error get() = error("Preview only")
 }

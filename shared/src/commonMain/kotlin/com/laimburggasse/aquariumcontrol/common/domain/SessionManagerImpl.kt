@@ -120,7 +120,7 @@ open class SessionManagerImpl(
         withContext(DispatcherIO) {
             try {
                 val timestamp = serverTimestamp.first { it != null } ?: return@withContext
-                val instant = kotlinx.datetime.Instant.fromEpochMilliseconds(timestamp)
+                val instant = kotlin.time.Instant.fromEpochMilliseconds(timestamp)
                 val today = instant.toLocalDateTime(TimeZone.currentSystemDefault()).date
                 val todayStart = today.atStartOfDayIn(TimeZone.currentSystemDefault()).toEpochMilliseconds()
                 val msInDay = 86_400_000L

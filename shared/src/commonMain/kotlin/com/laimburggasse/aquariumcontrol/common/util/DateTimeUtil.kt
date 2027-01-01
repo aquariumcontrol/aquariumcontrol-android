@@ -82,7 +82,7 @@ object DateTimeUtil {
      * @return A string formatted as "yyyy-MM-dd".
      */
     fun formatDateToApi(epochMillis: Long): String {
-        val instant = kotlinx.datetime.Instant.fromEpochMilliseconds(epochMillis)
+        val instant = Instant.fromEpochMilliseconds(epochMillis)
         return instant.toLocalDateTime(systemTz).date.toString()
     }
 }

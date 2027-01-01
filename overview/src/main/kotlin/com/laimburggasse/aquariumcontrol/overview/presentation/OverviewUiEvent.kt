@@ -23,5 +23,9 @@
 package com.laimburggasse.aquariumcontrol.overview.presentation
 
 sealed interface OverviewUiEvent {
+    /** User-initiated manual refresh (e.g., pull-to-refresh). */
     object Refresh : OverviewUiEvent
+
+    /** Periodic background poll refresh (keeps current data visible without showing a spinner). */
+    object PollRefresh : OverviewUiEvent
 }
