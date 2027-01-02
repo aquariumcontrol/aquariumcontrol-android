@@ -20,6 +20,8 @@
  * SOFTWARE.
  */
 
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.screenshot)
@@ -36,6 +38,27 @@ plugins {
     }
 
 
+
+val keystorePropertiesFile = rootProject.file("keystore.properties")
+val keystoreProperties = Properties().apply {
+    if (keystorePropertiesFile.isFile) {
+        keystorePropertiesFile.inputStream().use { load(it) }
+    }
+}
+
+fun signingProp(propName: String, envName: String): String? =
+    System.getenv(envName)?.takeIf { it.isNotBlank() }
+        ?: keystoreProperties.getProperty(propName)?.takeIf { it.isNotBlank() }
+
+val releaseStoreFilePath = signingProp("storeFile", "ANDROID_KEYSTORE_PATH")
+val releaseKeyAlias = signingProp("keyAlias", "ANDROID_KEY_ALIAS")
+val releaseStorePassword = signingProp("storePassword", "ANDROID_STORE_PASSWORD")
+val releaseKeyPassword = signingProp("keyPassword", "ANDROID_KEY_PASSWORD") ?: releaseStorePassword
+val hasReleaseSigning =
+    releaseStoreFilePath != null &&
+    releaseKeyAlias != null &&
+    releaseStorePassword != null &&
+    releaseKeyPassword != null
 
 android {
     namespace = "com.laimburggasse.aquariumcontrol"
@@ -60,8 +83,27 @@ android {
         }
     }
 
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                val expandedPath = if (releaseStoreFilePath!!.startsWith("~/")) {
+                    System.getProperty("user.home") + releaseStoreFilePath.substring(1)
+                } else {
+                    releaseStoreFilePath
+                }
+                storeFile = rootProject.file(expandedPath)
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
+    }
+
     buildTypes {
         release {
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(

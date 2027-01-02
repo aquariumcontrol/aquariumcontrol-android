@@ -43,6 +43,7 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 WORKSPACE_ROOT="$(cd "$REPO_ROOT/.." && pwd)"
 
 APP_GRADLE_FILE="$REPO_ROOT/app/build.gradle.kts"
+KEYSTORE_PROPERTIES_FILE="$REPO_ROOT/keystore.properties"
 MAIN_BRANCH="main"
 DOC_DIR="$WORKSPACE_ROOT/aquariumcontrol-doc"
 API_DIR="$WORKSPACE_ROOT/aquariumcontrol-api"
@@ -54,6 +55,7 @@ NO_BRANCH=0
 WITH_LINT=0
 SKIP_SCREENSHOTS=0
 SKIP_BUNDLE=0
+ALLOW_UNSIGNED=0
 SKIP_DOC_RECORD=0
 DRY_RUN=0
 
@@ -79,6 +81,7 @@ Options:
   --with-lint               Also run ./gradlew lint before building.
   --skip-screenshots        Skip ./gradlew validateDebugScreenshotTest.
   --skip-bundle             Skip ./gradlew :app:bundleRelease.
+  --unsigned                Allow building an unsigned release .aab (not uploadable to Play Console).
   --skip-doc-record         Skip recording JUnit results into docs/test_results/.
   --dry-run                 Print planned steps without modifying files, git, or running builds.
   -h, --help                Show this help message
@@ -138,6 +141,10 @@ while [[ $# -gt 0 ]]; do
             SKIP_BUNDLE=1
             shift
             ;;
+        --unsigned)
+            ALLOW_UNSIGNED=1
+            shift
+            ;;
         --skip-doc-record)
             SKIP_DOC_RECORD=1
             shift
@@ -185,6 +192,70 @@ elif mode == "write":
 else:
     sys.exit(f"Unknown mode: {mode}")
 PY
+}
+
+read_keystore_prop() {
+    local key="$1"
+    [[ -f "$KEYSTORE_PROPERTIES_FILE" ]] || return 0
+    python3 - "$KEYSTORE_PROPERTIES_FILE" "$key" <<'PY'
+import sys
+
+path, target = sys.argv[1:3]
+with open(path, "r", encoding="utf-8") as f:
+    for raw in f:
+        line = raw.strip()
+        if not line or line.startswith("#") or line.startswith("!"):
+            continue
+        if "=" in line:
+            k, v = line.split("=", 1)
+        elif ":" in line:
+            k, v = line.split(":", 1)
+        else:
+            continue
+        if k.strip() == target:
+            print(v.strip())
+            break
+PY
+}
+
+find_jarsigner() {
+    if command -v jarsigner >/dev/null 2>&1; then
+        command -v jarsigner
+        return 0
+    fi
+    if [[ -n "${JAVA_HOME:-}" && -x "$JAVA_HOME/bin/jarsigner" ]]; then
+        printf "%s\n" "$JAVA_HOME/bin/jarsigner"
+        return 0
+    fi
+    local studio_jbr="/Applications/Android Studio.app/Contents/jbr/Contents/Home/bin/jarsigner"
+    if [[ -x "$studio_jbr" ]]; then
+        printf "%s\n" "$studio_jbr"
+        return 0
+    fi
+    return 1
+}
+
+verify_aab_signature() {
+    local aab="$1"
+    # First confirm a signature block actually exists (jarsigner -verify exits 0 on unsigned jars!)
+    python3 - "$aab" <<'PY' || die "Release AAB $aab is UNSIGNED (no META-INF/*.RSA|*.EC|*.DSA signature block found)."
+import sys, zipfile
+with zipfile.ZipFile(sys.argv[1]) as z:
+    sigs = [n for n in z.namelist() if n.startswith("META-INF/") and n.upper().endswith((".RSA", ".EC", ".DSA"))]
+    if not sigs:
+        sys.exit(1)
+    print(f"    Found AAB signature block: {', '.join(sigs)}")
+PY
+
+    local js
+    if js="$(find_jarsigner)"; then
+        if "$js" -verify "$aab" >/dev/null 2>&1; then
+            info "Cryptographically verified release AAB signature via jarsigner."
+            return 0
+        else
+            die "Signature verification failed for $aab (jarsigner -verify returned non-zero)."
+        fi
+    fi
 }
 
 next_release_branch() {
@@ -275,6 +346,58 @@ if [[ "$NO_BRANCH" -eq 0 ]]; then
     fi
 fi
 
+# --- Resolve release signing configuration ---
+SIGNING_STATUS="skipped (--skip-bundle)"
+EFFECTIVE_STORE_FILE=""
+EFFECTIVE_KEY_ALIAS=""
+EFFECTIVE_STORE_PASSWORD=""
+EFFECTIVE_KEY_PASSWORD=""
+
+if [[ "$SKIP_BUNDLE" -eq 0 ]]; then
+    if [[ "$ALLOW_UNSIGNED" -eq 1 ]]; then
+        SIGNING_STATUS="unsigned (--unsigned)"
+    else
+        RAW_STORE_FILE="${ANDROID_KEYSTORE_PATH:-$(read_keystore_prop storeFile)}"
+        EFFECTIVE_KEY_ALIAS="${ANDROID_KEY_ALIAS:-$(read_keystore_prop keyAlias)}"
+        EFFECTIVE_STORE_PASSWORD="${ANDROID_STORE_PASSWORD:-$(read_keystore_prop storePassword)}"
+        EFFECTIVE_KEY_PASSWORD="${ANDROID_KEY_PASSWORD:-$(read_keystore_prop keyPassword)}"
+
+        if [[ -z "$RAW_STORE_FILE" || -z "$EFFECTIVE_KEY_ALIAS" ]]; then
+            cat >&2 <<EOF
+❌ Error: Release signing is not configured (missing storeFile and/or keyAlias).
+
+Create a gitignored '$KEYSTORE_PROPERTIES_FILE' file with:
+  storeFile=/absolute/path/to/your-upload-key.jks
+  keyAlias=your-key-alias
+  # Optional (if omitted, prepare_release.sh prompts securely at runtime):
+  # storePassword=...
+  # keyPassword=...
+
+Or set ANDROID_KEYSTORE_PATH and ANDROID_KEY_ALIAS environment variables.
+To intentionally build an unsigned bundle, pass --unsigned.
+EOF
+            exit 1
+        fi
+
+        if [[ "$RAW_STORE_FILE" == "~/"* ]]; then
+            EFFECTIVE_STORE_FILE="$HOME/${RAW_STORE_FILE#\~/}"
+        elif [[ "$RAW_STORE_FILE" == /* ]]; then
+            EFFECTIVE_STORE_FILE="$RAW_STORE_FILE"
+        else
+            EFFECTIVE_STORE_FILE="$REPO_ROOT/$RAW_STORE_FILE"
+        fi
+
+        [[ -f "$EFFECTIVE_STORE_FILE" ]] \
+            || die "Configured keystore file does not exist: $EFFECTIVE_STORE_FILE"
+
+        if [[ -n "$EFFECTIVE_STORE_PASSWORD" ]]; then
+            SIGNING_STATUS="signed (alias=$EFFECTIVE_KEY_ALIAS, keystore=$EFFECTIVE_STORE_FILE)"
+        else
+            SIGNING_STATUS="signed (alias=$EFFECTIVE_KEY_ALIAS, keystore=$EFFECTIVE_STORE_FILE; will prompt for password)"
+        fi
+    fi
+fi
+
 log "Release plan"
 info "Version:         $CURRENT_VERSION ($CURRENT_VERSION_CODE) -> $NEW_VERSION ($NEW_VERSION_CODE)"
 info "Commit on:       $MAIN_BRANCH"
@@ -288,10 +411,33 @@ info "Screenshots:     $( [[ "$SKIP_SCREENSHOTS" -eq 0 ]] && echo "./gradlew val
 info "Lint:            $( [[ "$WITH_LINT" -eq 1 ]] && echo "./gradlew lint" || echo "skipped (pass --with-lint to enable)" )"
 info "Record results:  $( [[ "$SKIP_DOC_RECORD" -eq 0 ]] && echo "docs/test_results/latest.json + v${NEW_VERSION}.json" || echo "skipped (--skip-doc-record)" )"
 info "Release bundle:  $( [[ "$SKIP_BUNDLE" -eq 0 ]] && echo "./gradlew :app:bundleRelease" || echo "skipped (--skip-bundle)" )"
+info "Bundle signing:  $SIGNING_STATUS"
 
 if [[ "$DRY_RUN" -eq 1 ]]; then
     log "Dry run complete — no changes were made."
     exit 0
+fi
+
+# Prompt securely for missing signing passwords upfront before modifying any files
+if [[ "$SKIP_BUNDLE" -eq 0 && "$ALLOW_UNSIGNED" -eq 0 ]]; then
+    if [[ -z "$EFFECTIVE_STORE_PASSWORD" ]]; then
+        if [[ -t 0 ]]; then
+            read -r -s -p "Keystore storePassword ($EFFECTIVE_KEY_ALIAS): " EFFECTIVE_STORE_PASSWORD
+            printf "\n"
+            [[ -n "$EFFECTIVE_STORE_PASSWORD" ]] || die "Keystore storePassword cannot be empty."
+        else
+            die "Keystore storePassword is not set and stdin is not interactive. Set ANDROID_STORE_PASSWORD or storePassword in keystore.properties."
+        fi
+    fi
+    if [[ -z "$EFFECTIVE_KEY_PASSWORD" ]]; then
+        if [[ -t 0 ]]; then
+            read -r -s -p "Key password [Enter to reuse storePassword]: " EFFECTIVE_KEY_PASSWORD
+            printf "\n"
+            EFFECTIVE_KEY_PASSWORD="${EFFECTIVE_KEY_PASSWORD:-$EFFECTIVE_STORE_PASSWORD}"
+        else
+            EFFECTIVE_KEY_PASSWORD="$EFFECTIVE_STORE_PASSWORD"
+        fi
+    fi
 fi
 
 # --- Step 1: Bump versionName & versionCode in app/build.gradle.kts ---
@@ -348,10 +494,23 @@ if [[ "$SKIP_BUNDLE" -eq 0 ]]; then
     log "Step 5/6: Building Release Android App Bundle (:app:bundleRelease)"
     (
         cd "$REPO_ROOT"
-        ./gradlew :app:bundleRelease
+        if [[ "$ALLOW_UNSIGNED" -eq 0 ]]; then
+            ANDROID_KEYSTORE_PATH="$EFFECTIVE_STORE_FILE" \
+            ANDROID_KEY_ALIAS="$EFFECTIVE_KEY_ALIAS" \
+            ANDROID_STORE_PASSWORD="$EFFECTIVE_STORE_PASSWORD" \
+            ANDROID_KEY_PASSWORD="$EFFECTIVE_KEY_PASSWORD" \
+                ./gradlew :app:bundleRelease
+        else
+            ./gradlew :app:bundleRelease
+        fi
     )
     [[ -f "$AAB_PATH" ]] || die "Expected release AAB not found at $AAB_PATH"
-    info "Built release bundle: $AAB_PATH"
+    if [[ "$ALLOW_UNSIGNED" -eq 0 ]]; then
+        verify_aab_signature "$AAB_PATH"
+        info "Built signed release bundle: $AAB_PATH"
+    else
+        warn "Built UNSIGNED release bundle (--unsigned): $AAB_PATH"
+    fi
 else
     log "Step 5/6: Skipping release bundle build (--skip-bundle)"
 fi

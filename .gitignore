@@ -21,3 +21,8 @@ local.properties
 *.aab
 *.apk
 app/release/
+
+# Release signing secrets (never commit keystores or passwords)
+keystore.properties
+*.jks
+*.keystore

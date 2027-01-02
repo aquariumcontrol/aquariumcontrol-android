@@ -19,6 +19,37 @@ Prerequisites
 #. Ensure sibling repositories ``../aquariumcontrol-doc`` and
    ``../aquariumcontrol-api`` are present so test results can be recorded and
    the static API contract check can run.
+#. Configure your Google Play upload keystore in a local, gitignored
+   ``keystore.properties`` file (see below).
+
+One-Time Release Signing Setup
+==============================
+
+To build a **signed** ``app-release.aab`` directly from Gradle and
+``scripts/prepare_release.sh`` (without Android Studio's signing wizard),
+create a local ``keystore.properties`` file in the root of
+``aquariumcontrol-android``:
+
+.. code-block:: properties
+
+   storeFile=/absolute/path/to/your-upload-key.jks
+   keyAlias=your-key-alias
+   # Optional: omit passwords to be prompted securely at release time, or set
+   # them here (with `chmod 600 keystore.properties`) for unattended builds:
+   # storePassword=...
+   # keyPassword=...
+
+Alternatively, pass ``ANDROID_KEYSTORE_PATH``, ``ANDROID_KEY_ALIAS``,
+``ANDROID_STORE_PASSWORD``, and ``ANDROID_KEY_PASSWORD`` as environment
+variables. ``keystore.properties``, ``*.jks``, and ``*.keystore`` are listed
+in ``.gitignore`` so signing credentials are never committed.
+
+.. note::
+
+   If ``keystore.properties`` is absent, plain ``./gradlew :app:assembleRelease``
+   still compiles unsigned for local development, whereas
+   ``scripts/prepare_release.sh`` fails fast unless ``--unsigned`` is passed
+   explicitly.
 
 Updating Version Information (Info Screen & App Bundle)
 =======================================================
@@ -85,15 +116,17 @@ The script automatically performs the following steps:
 #. Records version-linked JUnit test results into ``docs/test_results/``
    (``latest.json`` and ``v<version>.json``) via
    ``aquariumcontrol-doc/scripts/record_test_results.py``.
-#. Builds the release Android App Bundle (``./gradlew :app:bundleRelease``) at
-   ``app/build/outputs/bundle/release/app-release.aab``.
+#. Builds the signed, R8 minified release Android App Bundle
+   (``./gradlew :app:bundleRelease``) at
+   ``app/build/outputs/bundle/release/app-release.aab`` and verifies its
+   signature with ``jarsigner -verify``.
 #. Commits the version bump and recorded ``docs/test_results/`` files on
    ``main`` and *(unless ``--no-branch`` is passed)* creates and checks out
    ``release/YYYYMMDD_NN``.
 
 See `RELEASE.md <https://github.com/aquariumcontrol/aquariumcontrol-android/blob/main/RELEASE.md>`_
 for additional flags (``--version-code``, ``--branch``, ``--no-branch``,
-``--with-lint``, ``--skip-screenshots``, ``--skip-bundle``,
+``--with-lint``, ``--skip-screenshots``, ``--skip-bundle``, ``--unsigned``,
 ``--skip-doc-record``).
 
 Distribute on Google Play Console
