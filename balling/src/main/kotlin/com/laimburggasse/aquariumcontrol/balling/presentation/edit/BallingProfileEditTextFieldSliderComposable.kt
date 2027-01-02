@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -64,12 +65,14 @@ fun BallingProfileEditTextFieldSliderComposable(
             .padding(top = 16.dp),
     )
     Slider(
-        value = sliderPositionNewDosingVolume.toFloat(),
-        modifier = Modifier.padding(all = 16.dp),
+        state = rememberSliderState(
+            value = sliderPositionNewDosingVolume.toFloat(),
+            trackRange = BallingProfileEditSliderRange.RANGE
+        ),
         onValueChange = {
-            onEvent(BallingProfileEditUiEvent.ChangeDosingVolume(newDosingValue = it.toDouble()))
-        },
-        valueRange = BallingProfileEditSliderRange.RANGE
+                onEvent(BallingProfileEditUiEvent.ChangeDosingVolume(newDosingValue = it.toDouble()))
+            },
+        modifier = Modifier.padding(all = 16.dp),
     )
 }
 

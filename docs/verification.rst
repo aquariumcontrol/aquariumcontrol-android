@@ -101,11 +101,28 @@ Omitting ``:<module>`` runs across all modules.
 Instrumented Emulator Tests
 ---------------------------
 
-Run against an Android emulator (**Pixel 5, API S**):
+.. important::
+
+   Prior to executing the instrumented tests, the Android emulator must be
+   started up manually (via Android Studio's **Device Manager** or the Android
+   SDK ``emulator`` CLI) and verified with ``adb devices``. Gradle does not
+   start an emulator automatically and will fail with
+   ``DeviceException: No connected devices!`` if no running emulator or
+   connected device is detected.
+
+As of January 2027, the project utilizes the **Pixel 5** emulator (**API S**)
+for instrumented snapshot testing.
 
 .. code-block:: bash
 
+   # 1. Start the Pixel 5 emulator manually (or launch it from Android Studio)
+   ~/Library/Android/sdk/emulator/emulator -list-avds
+   ~/Library/Android/sdk/emulator/emulator -avd <PIXEL_5_AVD_NAME> &
+   ~/Library/Android/sdk/platform-tools/adb devices
+
+   # 2. Run instrumented tests (single module or all modules)
    ./gradlew :<module>:connectedDebugAndroidTest
+   ./gradlew connectedDebugAndroidTest
 
 Reports are written to ``build/reports/androidTests/connected/debug/``. Each
 instrumented screenshot test class provides a ``recordMode`` flag: ``true``

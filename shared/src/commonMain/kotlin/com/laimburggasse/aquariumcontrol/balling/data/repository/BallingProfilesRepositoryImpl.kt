@@ -79,7 +79,7 @@ open class BallingProfilesRepositoryImpl @Inject constructor(
             Pair(first = controller, second = state)
         }
         .filter{ it.first != null }
-        .flatMapLatest<Pair<ControllerProfile?, BallingProfilesState>, DataFetchResult<List<BallingProfile>>> { (controller, state) ->
+        .flatMapLatest<Pair<ControllerProfile?, BallingProfilesState>, DataFetchResult<List<BallingProfile>>> { [controller, state] ->
             flow {
                 if (state.failureResult != null) {
                     emit(value = state.failureResult)

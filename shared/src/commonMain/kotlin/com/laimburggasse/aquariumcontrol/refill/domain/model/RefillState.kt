@@ -41,9 +41,6 @@ enum class RefillState {
 
     @SerialName(WebApiParams.ERROR)
     /** The refill system is in an error state (e.g., timeout or sensor failure). */
-    ERROR,
+    ERROR;
 
-    @SerialName(WebApiParams.UNKNOWN)
-    /** Fallback state when the current mode cannot be determined. */
-    UNKNOWN;
 }

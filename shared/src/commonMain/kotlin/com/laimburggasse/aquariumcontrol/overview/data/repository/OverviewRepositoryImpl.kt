@@ -48,8 +48,6 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.onEach
 import me.tatarka.inject.annotations.Inject
 
-@OptIn(DelicateCoroutinesApi::class)
-
 /**
  * Implementation of [OverviewRepository] for managing aquarium overview data.
  * Provides a reactive stream of the latest sensor and actuator states.

@@ -60,6 +60,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import kotlin.math.round
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * Phase 2 Cross-Repository Closed-Loop End-to-End (E2E) System Test Suite.
@@ -103,7 +104,7 @@ class SystemE2ePhase2Test {
             if (System.currentTimeMillis() >= deadline) {
                 throw AssertionError("Timed out after ${timeoutMs}ms waiting for $description; last value=$lastValue")
             }
-            delay(intervalMs)
+            delay(intervalMs.milliseconds)
         }
     }
 

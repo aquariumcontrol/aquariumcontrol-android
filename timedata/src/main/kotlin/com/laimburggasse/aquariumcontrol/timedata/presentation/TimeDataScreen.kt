@@ -24,8 +24,6 @@ package com.laimburggasse.aquariumcontrol.timedata.presentation
 
 import android.content.res.Configuration
 import android.graphics.Color
-import android.os.Build
-import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -178,7 +176,6 @@ fun TimeDataScreen(
     }
 }
 
-@RequiresApi(Build.VERSION_CODES.O)
 @Preview(showBackground = true, heightDp = 1250, uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Preview(
     showBackground = true,
@@ -202,7 +199,6 @@ internal fun TimeDataScreenSuccessDarkPreview() {
     )
 }
 
-@RequiresApi(Build.VERSION_CODES.O)
 @Preview(showBackground = true, heightDp = 1250, uiMode = Configuration.UI_MODE_NIGHT_NO)
 @Preview(
     showBackground = true,
@@ -226,7 +222,6 @@ internal fun TimeDataScreenSuccessLightPreview() {
     )
 }
 
-@RequiresApi(Build.VERSION_CODES.O)
 @Preview(showBackground = true, heightDp = 250, uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Preview(
     showBackground = true,
@@ -248,7 +243,6 @@ internal fun TimeDataScreenErrorDarkPreview() {
     )
 }
 
-@RequiresApi(Build.VERSION_CODES.O)
 @Preview(showBackground = true, heightDp = 250, uiMode = Configuration.UI_MODE_NIGHT_NO)
 @Preview(
     showBackground = true,
@@ -270,7 +264,6 @@ internal fun TimeDataScreenErrorLightPreview() {
     )
 }
 
-@RequiresApi(Build.VERSION_CODES.O)
 @Preview(showBackground = true, heightDp = 250, uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Preview(
     showBackground = true,
@@ -294,7 +287,6 @@ internal fun TimeDataScreenEmptyDarkPreview() {
     )
 }
 
-@RequiresApi(Build.VERSION_CODES.O)
 @Preview(showBackground = true, heightDp = 250, uiMode = Configuration.UI_MODE_NIGHT_NO)
 @Preview(
     showBackground = true,

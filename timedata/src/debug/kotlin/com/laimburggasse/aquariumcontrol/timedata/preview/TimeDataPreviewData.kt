@@ -22,11 +22,8 @@
 
 package com.laimburggasse.aquariumcontrol.timedata.preview
 
-import android.os.Build
-import androidx.annotation.RequiresApi
 import com.laimburggasse.aquariumcontrol.timedata.testing.TimeDataMockData
 
-@RequiresApi(Build.VERSION_CODES.O)
 object TimeDataPreviewData {
     val mockTimeDataSets = TimeDataMockData.mockTimeDataSets
     val mockTimeDataUiStateSuccess = TimeDataMockData.mockTimeDataUiStateSuccess

@@ -59,7 +59,7 @@ open class BallingHistoryRepositoryImpl @Inject constructor(
      * @return A list of [BallingHistoryLogEntry] for the given date.
      */
     override suspend fun getHistory(date: Long): List<BallingHistoryLogEntry> {
-        val (url, authHeader) = resolveEndpoint(WebApiUrls.BALLING_LOAD_EVENTS) ?: return emptyList()
+        val [url, authHeader] = resolveEndpoint(WebApiUrls.BALLING_LOAD_EVENTS) ?: return emptyList()
         return apiService.getHistory(url, authHeader, date)
     }
 
@@ -67,7 +67,7 @@ open class BallingHistoryRepositoryImpl @Inject constructor(
      * Fetches the earliest recorded Balling history timestamp (epoch milliseconds).
      */
     override suspend fun getHistoryStart(): Long? {
-        val (url, authHeader) = resolveEndpoint(WebApiUrls.BALLING_LOAD_FIRST_EVENT) ?: return null
+        val [url, authHeader] = resolveEndpoint(WebApiUrls.BALLING_LOAD_FIRST_EVENT) ?: return null
         return apiService.getHistoryStart(url, authHeader).transformToTimestamp().takeIf { it > 0L }
     }
 }

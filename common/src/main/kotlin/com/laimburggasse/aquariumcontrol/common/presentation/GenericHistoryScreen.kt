@@ -89,13 +89,8 @@ fun <T : Any> GenericHistoryScreen(
                 modifier = Modifier.fillMaxSize().padding(paddingValues = innerPadding),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                val isRefreshing = if (previewData == null) {
-                    historyLogEntries.loadState.mediator?.refresh is LoadState.Loading ||
-                            historyLogEntries.loadState.refresh is LoadState.Loading
-                }
-                else {
-                    false
-                }
+                val isRefreshing = previewData == null && (historyLogEntries.loadState.mediator?.refresh is LoadState.Loading ||
+                        historyLogEntries.loadState.refresh is LoadState.Loading)
 
                 PullToRefreshBox(
                     modifier = Modifier.fillMaxWidth(),

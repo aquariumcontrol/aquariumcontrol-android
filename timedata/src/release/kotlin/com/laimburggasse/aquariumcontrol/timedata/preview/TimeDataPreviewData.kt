@@ -22,12 +22,9 @@
 
 package com.laimburggasse.aquariumcontrol.timedata.preview
 
-import android.os.Build
-import androidx.annotation.RequiresApi
 import com.laimburggasse.aquariumcontrol.timedata.presentation.TimeDataSets
 import com.laimburggasse.aquariumcontrol.timedata.presentation.TimeDataUiState
 
-@RequiresApi(Build.VERSION_CODES.O)
 @Suppress("unused")
 object TimeDataPreviewData {
     val mockTimeDataSets: TimeDataSets get() = error("Preview only")

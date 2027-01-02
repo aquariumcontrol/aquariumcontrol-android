@@ -97,7 +97,7 @@ open class RefillRepositoryImpl @Inject constructor(
             Pair(first = controller, second = Unit)
         }
             .filter { it.first != null } // Only proceed if a controller is selected
-            .flatMapLatest { (controller: ControllerProfile?, _) ->
+            .flatMapLatest { [controller: ControllerProfile?, _] ->
                 flow {
                     // UI shall temporarily show loading state, while fetching data
                     emit(value = DataFetchResult.Loading)

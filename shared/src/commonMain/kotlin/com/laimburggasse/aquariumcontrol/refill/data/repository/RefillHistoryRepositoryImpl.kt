@@ -59,7 +59,7 @@ open class RefillHistoryRepositoryImpl @Inject constructor(
      * @return A list of [RefillHistoryLogEntry] for the given date.
      */
     override suspend fun getHistory(date: Long): List<RefillHistoryLogEntry> {
-        val (url, authHeader) = resolveEndpoint(WebApiUrls.REFILL_LOAD_EVENTS) ?: return emptyList()
+        val [url, authHeader] = resolveEndpoint(WebApiUrls.REFILL_LOAD_EVENTS) ?: return emptyList()
         return apiService.getHistory(url, authHeader, date)
     }
 
@@ -67,7 +67,7 @@ open class RefillHistoryRepositoryImpl @Inject constructor(
      * Fetches the earliest recorded refill history timestamp (epoch milliseconds).
      */
     override suspend fun getHistoryStart(): Long? {
-        val (url, authHeader) = resolveEndpoint(WebApiUrls.REFILL_LOAD_FIRST_EVENT) ?: return null
+        val [url, authHeader] = resolveEndpoint(WebApiUrls.REFILL_LOAD_FIRST_EVENT) ?: return null
         return apiService.getHistoryStart(url, authHeader).transformToTimestamp().takeIf { it > 0L }
     }
 }

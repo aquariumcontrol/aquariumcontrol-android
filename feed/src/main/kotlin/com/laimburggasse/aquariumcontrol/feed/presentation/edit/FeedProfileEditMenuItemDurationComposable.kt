@@ -31,6 +31,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -80,15 +81,20 @@ fun FeedProfileEditMenuItemDurationComposable(
             },
             label = stringResource(id = R.string.duration_in_seconds),
         )
-        Slider(value = currentDuration.toFloat(),
-            modifier = Modifier.padding(all = 16.dp),
+        Slider(
+            state = rememberSliderState(
+                value = currentDuration.toFloat(),
+                trackRange = FeedProfileEditSliderRange.RANGE
+            ),
             onValueChange = {
-                onFeedProfileEditUiEvent(FeedProfileEditUiEvent.DurationChange(
-                    menuItemId = feedProfileEditMenuItem.id,
-                    newDuration = it.toDouble())
-                )
-            },
-            valueRange = FeedProfileEditSliderRange.RANGE
+                        onFeedProfileEditUiEvent(
+                            FeedProfileEditUiEvent.DurationChange(
+                                menuItemId = feedProfileEditMenuItem.id,
+                                newDuration = it.toDouble()
+                            )
+                        )
+                    },
+            modifier = Modifier.padding(all = 16.dp),
         )
     }
 }

@@ -53,8 +53,7 @@ kotlin {
         }
     }
 
-    @OptIn(org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi::class)
-        compilerOptions {
+    compilerOptions {
         freeCompilerArgs.add("-Xexpect-actual-classes")
     }
 

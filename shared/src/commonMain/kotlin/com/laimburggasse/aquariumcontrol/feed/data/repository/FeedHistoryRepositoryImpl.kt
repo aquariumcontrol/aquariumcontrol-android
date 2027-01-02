@@ -59,7 +59,7 @@ open class FeedHistoryRepositoryImpl @Inject constructor(
      * @return A list of [FeedHistoryLogEntry] for the given date.
      */
     override suspend fun getHistory(date: Long): List<FeedHistoryLogEntry> {
-        val (url, authHeader) = resolveEndpoint(WebApiUrls.FEED_LOAD_EVENTS) ?: return emptyList()
+        val [url, authHeader] = resolveEndpoint(WebApiUrls.FEED_LOAD_EVENTS) ?: return emptyList()
         return apiService.getHistory(url, authHeader, date)
     }
 
@@ -67,7 +67,7 @@ open class FeedHistoryRepositoryImpl @Inject constructor(
      * Fetches the earliest recorded feed history timestamp (epoch milliseconds).
      */
     override suspend fun getHistoryStart(): Long? {
-        val (url, authHeader) = resolveEndpoint(WebApiUrls.FEED_LOAD_FIRST_EVENT) ?: return null
+        val [url, authHeader] = resolveEndpoint(WebApiUrls.FEED_LOAD_FIRST_EVENT) ?: return null
         return apiService.getHistoryStart(url, authHeader).transformToTimestamp().takeIf { it > 0L }
     }
 }

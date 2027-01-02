@@ -22,23 +22,17 @@
 
 package com.laimburggasse.aquariumcontrol.schedule.presentation
 
+
 import app.cash.turbine.test
 import com.laimburggasse.aquariumcontrol.common.data.remote.DataFetchResult
-import com.laimburggasse.aquariumcontrol.schedule.domain.model.*
+import com.laimburggasse.aquariumcontrol.schedule.domain.model.ScheduleEntries
+import com.laimburggasse.aquariumcontrol.schedule.domain.model.ScheduleType
 import com.laimburggasse.aquariumcontrol.schedule.domain.repository.ScheduleRepository
 import com.laimburggasse.aquariumcontrol.schedule.testing.ScheduleMockData.mockScheduleEntries
-import com.laimburggasse.aquariumcontrol.schedule.testing.MockScheduleApiServiceImpl
-import io.mockk.*
-
-
-
-
-
-
-
-
-
-import app.cash.turbine.test
+import io.mockk.coVerify
+import io.mockk.every
+import io.mockk.mockk
+import io.mockk.verify
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow

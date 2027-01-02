@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.RangeSlider
 import androidx.compose.material3.Surface
+import androidx.compose.material3.rememberRangeSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -72,12 +73,15 @@ fun HeatingRangeSliderTextFieldsLandscapeComposable(
         )
         Spacer(modifier = Modifier.width(width = 10.dp))
         RangeSlider(
-            value = sliderRange,
+            state = rememberRangeSliderState(
+                sliderRange.start,
+                sliderRange.endInclusive,
+                trackRange = 20f..30f
+            ),
             onValueChange = { newValue ->
-                onSliderValueChanged(newValue.start, newValue.endInclusive)
-            },
-            valueRange = 20f..30f,
-            modifier = Modifier.weight(weight = 1f)
+                        onSliderValueChanged(newValue.start, newValue.endInclusive)
+                    },
+            modifier = Modifier.weight(weight = 1f),
         )
         Spacer(modifier = Modifier.width(width = 10.dp))
         NumericDoubleOutlinedTextFieldComposable(

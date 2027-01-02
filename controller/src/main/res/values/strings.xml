@@ -7,9 +7,6 @@
     <string name="port">"Port: "</string>
     <string name="id">"ID: "</string>
     <string name="user">"User: "</string>
-    <string name="controller_name">Controller Name</string>
-    <string name="controller_address">Controller Address</string>
-    <string name="controller_port">Controller Port</string>
     <string name="password_label">"Password: "</string>
     <string name="hostname">Hostname (IP or DNS name)</string>
     <string name="profile_name">Profile name</string>

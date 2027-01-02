@@ -29,6 +29,8 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
+import androidx.compose.material3.RangeSlider
+import androidx.compose.material3.rememberRangeSliderState
 import androidx.compose.runtime.*
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -123,18 +125,22 @@ fun ScheduleAdjustmentComposable(
                     }
                     // Range Slider
                     Column(modifier = Modifier.weight(weight = 0.5f)) {
+                        val value = startTime..stopTime
                         RangeSlider(
-                            value = startTime..stopTime,
+                            state = rememberRangeSliderState(
+                                value.start,
+                                value.endInclusive,
+                                trackRange = 0f..24f
+                            ),
                             onValueChange = { newRange ->
-                                if (newRange.start != startTime) {
-                                    onStartTimeChanged(newRange.start)
-                                }
-                                if (newRange.endInclusive != stopTime) {
-                                    onStopTimeChanged(newRange.endInclusive)
-                                }
-                            },
-                            valueRange = 0f..24f,
-                            modifier = Modifier.fillMaxWidth()
+                                                        if (newRange.start != startTime) {
+                                                            onStartTimeChanged(newRange.start)
+                                                        }
+                                                        if (newRange.endInclusive != stopTime) {
+                                                            onStopTimeChanged(newRange.endInclusive)
+                                                        }
+                                                    },
+                            modifier = Modifier.fillMaxWidth(),
                         )
                     }
                     // Stop Time Button
@@ -154,18 +160,22 @@ fun ScheduleAdjustmentComposable(
             }
             else -> { // Portrait orientation
                 Column {
+                    val value = startTime..stopTime
                     RangeSlider(
-                        value = startTime..stopTime,
+                        state = rememberRangeSliderState(
+                            value.start,
+                            value.endInclusive,
+                            trackRange = 0f..24f
+                        ),
                         onValueChange = { newRange ->
-                            if (newRange.start != startTime) {
-                                onStartTimeChanged(newRange.start)
-                            }
-                            if (newRange.endInclusive != stopTime) {
-                                onStopTimeChanged(newRange.endInclusive)
-                            }
-                        },
-                        valueRange = 0f..24f,
-                        modifier = Modifier.fillMaxWidth()
+                                                if (newRange.start != startTime) {
+                                                    onStartTimeChanged(newRange.start)
+                                                }
+                                                if (newRange.endInclusive != stopTime) {
+                                                    onStopTimeChanged(newRange.endInclusive)
+                                                }
+                                            },
+                        modifier = Modifier.fillMaxWidth(),
                     )
                 }
                 Row {

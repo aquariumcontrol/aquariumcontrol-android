@@ -24,32 +24,18 @@
 
 package com.laimburggasse.aquariumcontrol.schedule.data
 
+
 import app.cash.turbine.test
 import com.laimburggasse.aquariumcontrol.common.data.remote.DataFetchResult
 import com.laimburggasse.aquariumcontrol.common.di.IoDispatcher
-import com.laimburggasse.aquariumcontrol.common.domain.SessionManager
 import com.laimburggasse.aquariumcontrol.common.testing.ControllerMockData.mockControllerProfileList
 import com.laimburggasse.aquariumcontrol.common.testing.MockSessionManagerImpl
-import com.laimburggasse.aquariumcontrol.common.util.Logger
 import com.laimburggasse.aquariumcontrol.schedule.data.repository.ScheduleRepositoryImpl
-import com.laimburggasse.aquariumcontrol.schedule.domain.model.*
-import com.laimburggasse.aquariumcontrol.schedule.domain.repository.ScheduleRepository
-import com.laimburggasse.aquariumcontrol.schedule.testing.ScheduleMockData.mockScheduleEntries
+import com.laimburggasse.aquariumcontrol.schedule.domain.model.ScheduleType
 import com.laimburggasse.aquariumcontrol.schedule.testing.MockScheduleApiServiceImpl
-import io.mockk.*
-import java.util.Calendar
-
-
-
-
-import app.cash.turbine.test
-
-
-
-
-
-
-
+import com.laimburggasse.aquariumcontrol.schedule.testing.ScheduleMockData.mockScheduleEntries
+import io.mockk.mockk
+import io.mockk.unmockkAll
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher

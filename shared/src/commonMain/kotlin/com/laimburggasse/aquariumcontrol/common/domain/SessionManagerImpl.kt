@@ -22,17 +22,14 @@
 
 package com.laimburggasse.aquariumcontrol.common.domain
 
-import com.laimburggasse.aquariumcontrol.common.util.DispatcherIO
-
-import me.tatarka.inject.annotations.Inject
-
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.longPreferencesKey
+import com.laimburggasse.aquariumcontrol.common.data.local.AquariumDatabase
 import com.laimburggasse.aquariumcontrol.common.data.local.ControllerProfileDao
+import com.laimburggasse.aquariumcontrol.common.util.DispatcherIO
 import kotlinx.coroutines.CoroutineScope
-
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -42,10 +39,10 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-
-import com.laimburggasse.aquariumcontrol.common.data.local.AquariumDatabase
-import kotlin.time.Clock
-import kotlinx.datetime.*
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.atStartOfDayIn
+import kotlinx.datetime.toLocalDateTime
+import me.tatarka.inject.annotations.Inject
 
 /**
  * Implementation of [SessionManager] responsible for managing the active controller selection
@@ -121,8 +118,8 @@ open class SessionManagerImpl(
             try {
                 val timestamp = serverTimestamp.first { it != null } ?: return@withContext
                 val instant = kotlin.time.Instant.fromEpochMilliseconds(timestamp)
-                val today = instant.toLocalDateTime(TimeZone.currentSystemDefault()).date
-                val todayStart = today.atStartOfDayIn(TimeZone.currentSystemDefault()).toEpochMilliseconds()
+                val today = instant.toLocalDateTime(TimeZoneContext.System.currentTimeZone()).date
+                val todayStart = today.atStartOfDayIn(TimeZoneContext.System.currentTimeZone()).toEpochMilliseconds()
                 val msInDay = 86_400_000L
                 val cutoffTimestamp = todayStart - 100 * msInDay
 

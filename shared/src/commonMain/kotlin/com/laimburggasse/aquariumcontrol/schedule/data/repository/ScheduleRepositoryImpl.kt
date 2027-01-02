@@ -96,7 +96,7 @@ open class ScheduleRepositoryImpl @Inject constructor(
         Pair(first = controller, second = failure)
     }
     .filter { it.first != null }
-    .flatMapLatest { (controller: ControllerProfile?, failure: DataFetchResult.Error?) ->
+    .flatMapLatest { [controller: ControllerProfile?, failure: DataFetchResult.Error?] ->
         flow {
             if (failure != null) {
                 emit(value = failure)

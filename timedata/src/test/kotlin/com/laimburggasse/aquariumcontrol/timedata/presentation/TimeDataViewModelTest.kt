@@ -22,21 +22,17 @@
 
 package com.laimburggasse.aquariumcontrol.timedata.presentation
 
+
 import app.cash.turbine.test
 import com.laimburggasse.aquariumcontrol.common.data.remote.DataFetchResult
-import com.laimburggasse.aquariumcontrol.timedata.domain.model.*
+import com.laimburggasse.aquariumcontrol.timedata.domain.model.TimeDataSample
 import com.laimburggasse.aquariumcontrol.timedata.domain.repository.TimeDataRepository
-import com.laimburggasse.aquariumcontrol.timedata.testing.*
-import io.mockk.*
-
-
-
-
-
-
-
-
-import app.cash.turbine.test
+import com.laimburggasse.aquariumcontrol.timedata.testing.generateMockTimeData
+import io.mockk.coVerify
+import io.mockk.every
+import io.mockk.mockk
+import io.mockk.mockkStatic
+import io.mockk.unmockkStatic
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow

@@ -30,7 +30,7 @@ plugins {
     alias(libs.plugins.kotlinMultiplatform) apply false
     alias(libs.plugins.kotlinSerialization) apply false
     alias(libs.plugins.ksp) apply false
-    id("com.google.dagger.hilt.android") version "2.60.1" apply false
+    id("com.google.dagger.hilt.android") version "2.61" apply false
 
     // Required for Firebase Crashlytics:
     // Google services Gradle plugin 4.4.1+ dependency

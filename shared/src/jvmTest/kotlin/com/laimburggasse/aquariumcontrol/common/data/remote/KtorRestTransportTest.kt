@@ -150,7 +150,7 @@ class KtorRestTransportTest {
             Triple(HttpStatusCode.OK, "{not valid json", ContentType.Application.Json)
         )
 
-        for ((status, body, contentType) in responses) {
+        for ([status, body, contentType] in responses) {
             val engine = MockEngine {
                 respond(
                     content = body,

@@ -92,7 +92,7 @@ open class FeedProfilesRepositoryImpl @Inject constructor(
             Pair(first = controller, second = state)
         }
         .filter{ it.first != null }
-        .flatMapLatest<Pair<ControllerProfile?, FeedProfilesState>, DataFetchResult<List<FeedProfile>>> { (controller, state) ->
+        .flatMapLatest<Pair<ControllerProfile?, FeedProfilesState>, DataFetchResult<List<FeedProfile>>> { [controller, state] ->
             flow {
                 if (state.failureResult != null) {
                     emit(value = state.failureResult)

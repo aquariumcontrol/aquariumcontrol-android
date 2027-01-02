@@ -79,6 +79,8 @@ fun getRoomDatabase(
         .build()
 }
 
+// The Room KSP compiler generates the platform `actual` implementations automatically.
+@Suppress("KotlinNoActualForExpect")
 expect object AquariumDatabaseConstructor : RoomDatabaseConstructor<AquariumDatabase> {
     override fun initialize(): AquariumDatabase
 }

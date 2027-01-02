@@ -24,6 +24,9 @@
 package com.laimburggasse.aquariumcontrol.common.util
 
 import kotlinx.datetime.*
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.TransitionHandler
+import kotlinx.datetime.toInstant
 import kotlin.time.Instant
 
 /**
@@ -31,7 +34,7 @@ import kotlin.time.Instant
  */
 object DateTimeUtil {
     /** Cached system timezone for performance on iOS. */
-    private val systemTz = TimeZone.currentSystemDefault()
+    private val systemTz = TimeZoneContext.System.currentTimeZone()
 
     /**
      * Parses a string timestamp from the API into epoch milliseconds.
@@ -45,7 +48,7 @@ object DateTimeUtil {
         return try {
             val iso = timestamp.replace(" ", "T")
             if (iso.contains("T")) {
-                LocalDateTime.parse(iso).toInstant(systemTz).toEpochMilliseconds()
+                LocalDateTime.parse(iso).toInstant(systemTz, TransitionHandler.USE_OFFSET_BEFORE).toEpochMilliseconds()
             } else {
                 // Try as LocalDate (yyyy-MM-dd or yyyy-M-d)
                 val parts = iso.split("-")

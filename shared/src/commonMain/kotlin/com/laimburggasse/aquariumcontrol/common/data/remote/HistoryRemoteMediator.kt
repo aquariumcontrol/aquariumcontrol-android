@@ -40,6 +40,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.longPreferencesKey
 import kotlinx.coroutines.flow.first
+import kotlinx.datetime.TimeZoneContext
 
 /**
  *  A Paging Library [RemoteMediator] that orchestrates the loading of history data from
@@ -93,8 +94,8 @@ class HistoryRemoteMediator<T : BaseHistoryLogEntry>(
             serverTime - serverTime % msInDay
         } else {
             // use local time as backup
-            val today = Clock.System.todayIn(TimeZone.currentSystemDefault())
-            today.atStartOfDayIn(TimeZone.currentSystemDefault()).toEpochMilliseconds()
+            val today = Clock.System.todayIn(TimeZoneContext.System.currentTimeZone())
+            today.atStartOfDayIn(TimeZoneContext.System.currentTimeZone()).toEpochMilliseconds()
         }
     }
 

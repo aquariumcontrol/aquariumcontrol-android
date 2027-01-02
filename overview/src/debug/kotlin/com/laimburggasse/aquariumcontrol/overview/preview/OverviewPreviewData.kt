@@ -25,8 +25,6 @@ package com.laimburggasse.aquariumcontrol.overview.preview
 import com.laimburggasse.aquariumcontrol.overview.testing.OverviewMockData
 
 object OverviewPreviewData {
-    val mockOverviewData = OverviewMockData.mockOverviewData
-    val mockOverviewDataLowLevelOff = OverviewMockData.mockOverviewDataLowLevelOff
     val mockControllerProfile = OverviewMockData.mockControllerProfile
     val mockOverviewUiStateSuccess = OverviewMockData.mockOverviewUiStateSuccess
     val mockOverviewUiStateLowLevelOff = OverviewMockData.mockOverviewUiStateLowLevelOff

@@ -64,7 +64,7 @@ data class FeedProfile(
         // This function iterates over the feed profile phases and adds all the parameters to the
         // map which is then used to form the GET part of the API call
         val myMap: MutableMap<String, String> = mutableMapOf()
-        for ((idx: Int, feedProfilePhase: FeedProfilePhase) in feedProfilePhases.withIndex()) {
+        for ([idx: Int, feedProfilePhase: FeedProfilePhase] in feedProfilePhases.withIndex()) {
             myMap += feedProfilePhase.getFeedProfilePhaseApiCallParameters(
                 idx = (idx.toFloat() / 2.0).toInt()
             )

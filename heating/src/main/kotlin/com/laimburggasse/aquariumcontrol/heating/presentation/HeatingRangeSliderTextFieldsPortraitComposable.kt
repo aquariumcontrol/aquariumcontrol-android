@@ -31,6 +31,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.RangeSlider
 import androidx.compose.material3.Surface
+import androidx.compose.material3.rememberRangeSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -58,13 +59,16 @@ fun HeatingRangeSliderTextFieldsPortraitComposable(
     val sliderRange: ClosedFloatingPointRange<Float> = heatingSwitchOnTemp.toFloat()..heatingSwitchOffTemp.toFloat()
 
     RangeSlider(
-        value = sliderRange,
+        state = rememberRangeSliderState(
+            sliderRange.start,
+            sliderRange.endInclusive,
+            trackRange = 20f..30f
+        ),
         onValueChange = { newValue ->
-            onSliderValueChanged(newValue.start, newValue.endInclusive)
-        },
-        valueRange = 20f..30f,
+                onSliderValueChanged(newValue.start, newValue.endInclusive)
+            },
         modifier = Modifier
-            .fillMaxWidth()
+                .fillMaxWidth(),
     )
     Row {
         NumericDoubleOutlinedTextFieldComposable(

@@ -77,6 +77,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
+import kotlin.time.Duration.Companion.milliseconds
 
 /** Automatic polling interval for live overview updates (10 seconds, matching the web dashboard). */
 internal const val OVERVIEW_POLL_INTERVAL_MS = 10_000L
@@ -95,7 +96,7 @@ fun OverviewScreen(
         LaunchedEffect(lifecycleOwner, controllerProfile.id) {
             lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 while (true) {
-                    delay(OVERVIEW_POLL_INTERVAL_MS)
+                    delay(OVERVIEW_POLL_INTERVAL_MS.milliseconds)
                     currentOnOverviewEvent(OverviewUiEvent.PollRefresh)
                 }
             }
