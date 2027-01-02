@@ -1,6 +1,7 @@
 # Gradle & build outputs (root and all submodules: app, balling, shared, overview, etc.)
 build/
 .gradle/
+.kotlin/
 captures/
 .cxx/
 .externalNativeBuild/

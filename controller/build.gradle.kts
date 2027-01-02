@@ -97,14 +97,14 @@ dependencies {
     implementation(libs.androidx.material3.android)
     implementation(libs.androidx.material.icons.extended)
     implementation(libs.androidx.navigation.compose)
-    implementation(libs.androidx.espresso.core)
+    androidTestImplementation(libs.androidx.espresso.core)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
 
     implementation(libs.kotlinx.serialization.json.v162)
     implementation(libs.kotlin.stdlib.jdk8.v1922)
-    implementation(libs.androidx.tracing.perfetto.handshake)
-    implementation(libs.androidx.junit.ktx)
+    androidTestImplementation(libs.androidx.tracing.perfetto.handshake)
+    androidTestImplementation(libs.androidx.junit.ktx)
 
     implementation(libs.kotlin.inject.runtime)
     ksp(libs.kotlin.inject.compiler.ksp)
