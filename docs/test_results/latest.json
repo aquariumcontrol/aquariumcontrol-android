@@ -2,24 +2,44 @@
   "schema_version": 1,
   "repo": "aquariumcontrol-android",
   "short_name": "android",
-  "version": "3.4.0",
-  "semver": "v3.4.0",
+  "version": "3.5.0",
+  "semver": "v3.5.0",
   "git_branch": "main",
-  "git_commit": "590b03272d9c7802105804532cea1a4635d90aec",
-  "code_commit": "590b03272d9c7802105804532cea1a4635d90aec",
-  "git_dirty": false,
-  "timestamp_utc": "2026-12-27T19:27:15Z",
-  "environment": "Darwin 27.0.0 (arm64)",
+  "git_commit": "65590c81a91fd795a0ccfaa9c236c0d2fdb965fc",
+  "code_commit": "65590c81a91fd795a0ccfaa9c236c0d2fdb965fc",
+  "git_dirty": true,
+  "timestamp_utc": "2027-01-02T12:31:33Z",
+  "environment": "Darwin 27.3.0 (arm64)",
   "source_kind": "junit",
-  "runner": "./gradlew lint testDebugUnitTest validateDebugScreenshotTest :shared:jvmTest",
+  "runner": "./gradlew testDebugUnitTest validateDebugScreenshotTest",
   "summary": {
-    "total": 673,
-    "passed": 673,
+    "total": 813,
+    "passed": 813,
     "failed": 0,
     "skipped": 0
   },
   "coverage": {},
   "cases": {
+    "com.laimburggasse.aquariumcontrol.MainActivityNavigationTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainActivityNavigationTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "navigates_to_controller_add_screen_from_selection_fab": {
+      "result": "passed",
+      "message": ""
+    },
+    "navigates_via_main_dropdown_between_controller_selection_and_info": {
+      "result": "passed",
+      "message": ""
+    },
+    "app_launches_on_controller_selection_and_exposes_main_dropdown_menu": {
+      "result": "passed",
+      "message": ""
+    },
     "com.aquariumcontrol.balling.BallingHistoryScreenTest": {
       "result": "passed",
       "message": ""
@@ -400,67 +420,19 @@
       "result": "passed",
       "message": ""
     },
-    "com.laimburggasse.aquariumcontrol.common.MainDropDownMenuItemInfoComposableTest": {
+    "com.laimburggasse.aquariumcontrol.common.HyperlinkTextComposableTest": {
       "result": "passed",
       "message": ""
     },
-    "MainDropDownMenuItemInfoComposableTest": {
+    "HyperlinkTextComposableTest": {
       "result": "passed",
       "message": ""
     },
-    "com.laimburggasse.aquariumcontrol.common.MainDropDownMenuItemScheduleComposableTest": {
+    "HyperlinkTextComposableDarkTest": {
       "result": "passed",
       "message": ""
     },
-    "MainDropDownMenuItemScheduleComposableTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "com.laimburggasse.aquariumcontrol.common.MainDropDownMenuItemRefillComposableTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropDownMenuItemRefillComposableTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "com.laimburggasse.aquariumcontrol.common.MainDropDownMenuItemOverviewComposableTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropDownMenuItemOverviewComposableTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "com.laimburggasse.aquariumcontrol.common.NumericIntOutlinedTextFieldComposableTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "NumericIntOutlinedTextFieldComposableTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "com.laimburggasse.aquariumcontrol.common.MainDropDownMenuItemVentilationComposableTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropDownMenuItemVentilationComposableTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "com.laimburggasse.aquariumcontrol.common.NumericDoubleOutlinedTextFieldComposableTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "NumericDoubleOutlinedTextFieldComposableTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "com.laimburggasse.aquariumcontrol.common.ScreenHeadlineComposableTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "ScreenHeadlineComposableTest": {
+    "HyperlinkTextComposableLightTest": {
       "result": "passed",
       "message": ""
     },
@@ -472,27 +444,19 @@
       "result": "passed",
       "message": ""
     },
-    "com.laimburggasse.aquariumcontrol.common.MainDropDownMenuItemDisplayDataComposableTest": {
+    "MainDropdownMenuItemBallingEnabledDarkTest": {
       "result": "passed",
       "message": ""
     },
-    "MainDropDownMenuItemDisplayDataComposableTest": {
+    "MainDropdownMenuItemBallingDataDisabledLightTest": {
       "result": "passed",
       "message": ""
     },
-    "com.laimburggasse.aquariumcontrol.common.MainDropDownMenuItemHeatingComposableTest": {
+    "MainDropdownMenuItemBallingDataDisabledDarkTest": {
       "result": "passed",
       "message": ""
     },
-    "MainDropDownMenuItemHeatingComposableTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "com.laimburggasse.aquariumcontrol.common.RoundRefreshButtonComposableTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "RoundRefreshButtonComposableTest": {
+    "MainDropdownMenuItemBallingEnabledLightTest": {
       "result": "passed",
       "message": ""
     },
@@ -504,19 +468,35 @@
       "result": "passed",
       "message": ""
     },
-    "com.laimburggasse.aquariumcontrol.common.HyperlinkTextComposableTest": {
+    "MainDropdownMenuItemControllerSelectionDarkTest": {
       "result": "passed",
       "message": ""
     },
-    "HyperlinkTextComposableTest": {
+    "MainDropdownMenuItemControllerSelectionLightTest": {
       "result": "passed",
       "message": ""
     },
-    "com.laimburggasse.aquariumcontrol.common.MainDropdownMenuComposableTest": {
+    "com.laimburggasse.aquariumcontrol.common.MainDropDownMenuItemDisplayDataComposableTest": {
       "result": "passed",
       "message": ""
     },
-    "MainDropdownMenuComposableTest": {
+    "MainDropDownMenuItemDisplayDataComposableTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainDropdownMenuItemDisplayDataDisabledLightTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainDropdownMenuItemDisplayDataEnabledLightTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainDropdownMenuItemDisplayDataEnabledDarkTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainDropdownMenuItemDisplayDataDisabledDarkTest": {
       "result": "passed",
       "message": ""
     },
@@ -528,163 +508,7 @@
       "result": "passed",
       "message": ""
     },
-    "MainDropdownMenuItemInfoLightTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropdownMenuItemScheduleEnabledLightTest_{showBackground=true, uiMode=16}": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropdownMenuItemRefillDisabledDarkTest_{showBackground=true, uiMode=16}": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropdownMenuItemOverviewDisabledLightTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "NumericIntOutlinedTextFieldComposableDarkTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropdownMenuItemScheduleEnabledDarkTest_{showBackground=true, uiMode=16}": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropdownMenuItemVentilationEnabledDarkTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropdownMenuItemRefillEnabledLightTest_{showBackground=false, uiMode=32}": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropdownMenuItemVentilationDisabledDarkTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "NumericDoubleOutlinedTextFieldComposableLightTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropdownMenuItemRefillEnabledDarkTest_{showBackground=true, uiMode=16}": {
-      "result": "passed",
-      "message": ""
-    },
-    "ScreenHeadlineComposableLightTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropdownMenuItemInfoDarkTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropdownMenuItemBallingEnabledDarkTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropdownMenuItemScheduleDisabledLightTest_{showBackground=true, uiMode=16}": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropdownMenuItemDisplayDataEnabledLightTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropdownMenuItemVentilationDisabledLightTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropdownMenuItemHeatingEnabledDarkTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropdownMenuItemOverviewDisabledDarkTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "RoundRefreshButtonComposableDarkTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropdownMenuItemControllerSelectionDarkTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "HyperlinkTextComposableDarkTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropdownMenuItemBallingDataDisabledDarkTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropdownMenuItemDisplayDataEnabledDarkTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropdownMenuItemBallingEnabledLightTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropdownMenuItemBallingDataDisabledLightTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropdownMenuItemRefillDisabledLightTest_{showBackground=false, uiMode=32}": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropdownMenuItemOverviewEnabledDarkTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropdownMenuItemScheduleDisabledDarkTest_{showBackground=true, uiMode=16}": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropdownMenuComposableDarkTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "RoundRefreshButtonComposableLightTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropdownMenuItemOverviewEnabledLightTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropdownMenuItemVentilationEnabledLightTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropdownMenuItemRefillDisabledDarkTest_{showBackground=false, uiMode=32}": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropdownMenuItemScheduleEnabledLightTest_{showBackground=false, uiMode=32}": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropdownMenuComposableLightTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "ScreenHeadlineComposableDarkTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropdownMenuItemDisplayDataDisabledDarkTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropdownMenuItemHeatingEnabledLightTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "HyperlinkTextComposableLightTest": {
+    "MainDropdownMenuItemFeedEnabledDarkTest": {
       "result": "passed",
       "message": ""
     },
@@ -692,23 +516,7 @@
       "result": "passed",
       "message": ""
     },
-    "MainDropdownMenuItemRefillDisabledLightTest_{showBackground=true, uiMode=16}": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropdownMenuItemScheduleEnabledDarkTest_{showBackground=false, uiMode=32}": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropdownMenuItemRefillEnabledLightTest_{showBackground=true, uiMode=16}": {
-      "result": "passed",
-      "message": ""
-    },
-    "MainDropdownMenuItemScheduleDisabledDarkTest_{showBackground=false, uiMode=32}": {
-      "result": "passed",
-      "message": ""
-    },
-    "NumericIntOutlinedTextFieldComposableLightTest": {
+    "MainDropdownMenuItemFeedEnabledLightTest": {
       "result": "passed",
       "message": ""
     },
@@ -716,11 +524,11 @@
       "result": "passed",
       "message": ""
     },
-    "MainDropdownMenuItemFeedEnabledDarkTest": {
+    "com.laimburggasse.aquariumcontrol.common.MainDropDownMenuItemHeatingComposableTest": {
       "result": "passed",
       "message": ""
     },
-    "MainDropdownMenuItemRefillEnabledDarkTest_{showBackground=false, uiMode=32}": {
+    "MainDropDownMenuItemHeatingComposableTest": {
       "result": "passed",
       "message": ""
     },
@@ -728,7 +536,11 @@
       "result": "passed",
       "message": ""
     },
-    "NumericDoubleOutlinedTextFieldComposableDarkTest": {
+    "MainDropdownMenuItemHeatingEnabledDarkTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainDropdownMenuItemHeatingEnabledLightTest": {
       "result": "passed",
       "message": ""
     },
@@ -736,19 +548,227 @@
       "result": "passed",
       "message": ""
     },
-    "MainDropdownMenuItemControllerSelectionLightTest": {
+    "com.laimburggasse.aquariumcontrol.common.MainDropDownMenuItemInfoComposableTest": {
       "result": "passed",
       "message": ""
     },
-    "MainDropdownMenuItemDisplayDataDisabledLightTest": {
+    "MainDropDownMenuItemInfoComposableTest": {
       "result": "passed",
       "message": ""
     },
-    "MainDropdownMenuItemFeedEnabledLightTest": {
+    "MainDropdownMenuItemInfoDarkTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainDropdownMenuItemInfoLightTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "com.laimburggasse.aquariumcontrol.common.MainDropDownMenuItemOverviewComposableTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainDropDownMenuItemOverviewComposableTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainDropdownMenuItemOverviewDisabledDarkTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainDropdownMenuItemOverviewEnabledDarkTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainDropdownMenuItemOverviewEnabledLightTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainDropdownMenuItemOverviewDisabledLightTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "com.laimburggasse.aquariumcontrol.common.MainDropDownMenuItemRefillComposableTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainDropDownMenuItemRefillComposableTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainDropdownMenuItemRefillDisabledDarkTest_{showBackground=false, uiMode=32}": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainDropdownMenuItemRefillDisabledDarkTest_{showBackground=true, uiMode=16}": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainDropdownMenuItemRefillEnabledDarkTest_{showBackground=false, uiMode=32}": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainDropdownMenuItemRefillEnabledDarkTest_{showBackground=true, uiMode=16}": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainDropdownMenuItemRefillEnabledLightTest_{showBackground=false, uiMode=32}": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainDropdownMenuItemRefillEnabledLightTest_{showBackground=true, uiMode=16}": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainDropdownMenuItemRefillDisabledLightTest_{showBackground=false, uiMode=32}": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainDropdownMenuItemRefillDisabledLightTest_{showBackground=true, uiMode=16}": {
+      "result": "passed",
+      "message": ""
+    },
+    "com.laimburggasse.aquariumcontrol.common.MainDropDownMenuItemScheduleComposableTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainDropDownMenuItemScheduleComposableTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainDropdownMenuItemScheduleEnabledLightTest_{showBackground=false, uiMode=32}": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainDropdownMenuItemScheduleEnabledLightTest_{showBackground=true, uiMode=16}": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainDropdownMenuItemScheduleEnabledDarkTest_{showBackground=false, uiMode=32}": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainDropdownMenuItemScheduleEnabledDarkTest_{showBackground=true, uiMode=16}": {
       "result": "passed",
       "message": ""
     },
     "MainDropdownMenuItemScheduleDisabledLightTest_{showBackground=false, uiMode=32}": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainDropdownMenuItemScheduleDisabledLightTest_{showBackground=true, uiMode=16}": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainDropdownMenuItemScheduleDisabledDarkTest_{showBackground=false, uiMode=32}": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainDropdownMenuItemScheduleDisabledDarkTest_{showBackground=true, uiMode=16}": {
+      "result": "passed",
+      "message": ""
+    },
+    "com.laimburggasse.aquariumcontrol.common.MainDropDownMenuItemVentilationComposableTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainDropDownMenuItemVentilationComposableTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainDropdownMenuItemVentilationDisabledDarkTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainDropdownMenuItemVentilationDisabledLightTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainDropdownMenuItemVentilationEnabledLightTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainDropdownMenuItemVentilationEnabledDarkTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "com.laimburggasse.aquariumcontrol.common.MainDropdownMenuComposableTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainDropdownMenuComposableTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainDropdownMenuComposableLightTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "MainDropdownMenuComposableDarkTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "com.laimburggasse.aquariumcontrol.common.NumericDoubleOutlinedTextFieldComposableTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "NumericDoubleOutlinedTextFieldComposableTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "NumericDoubleOutlinedTextFieldComposableLightTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "NumericDoubleOutlinedTextFieldComposableDarkTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "com.laimburggasse.aquariumcontrol.common.NumericIntOutlinedTextFieldComposableTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "NumericIntOutlinedTextFieldComposableTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "NumericIntOutlinedTextFieldComposableDarkTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "NumericIntOutlinedTextFieldComposableLightTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "com.laimburggasse.aquariumcontrol.common.RoundRefreshButtonComposableTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "RoundRefreshButtonComposableTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "RoundRefreshButtonComposableLightTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "RoundRefreshButtonComposableDarkTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "com.laimburggasse.aquariumcontrol.common.ScreenHeadlineComposableTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "ScreenHeadlineComposableTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "ScreenHeadlineComposableDarkTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "ScreenHeadlineComposableLightTest": {
       "result": "passed",
       "message": ""
     },
@@ -832,7 +852,7 @@
       "result": "passed",
       "message": ""
     },
-    "tapping_ControllerProfileSummary_navigates_to_SummaryScreen": {
+    "tapping_ControllerProfileSummary_navigates_to_OverviewScreen": {
       "result": "passed",
       "message": ""
     },
@@ -2052,11 +2072,207 @@
       "result": "passed",
       "message": ""
     },
+    "InfoHeaderComposableLightTest": {
+      "result": "passed",
+      "message": ""
+    },
     "InfoHeaderComposableDarkTest": {
       "result": "passed",
       "message": ""
     },
-    "InfoHeaderComposableLightTest": {
+    "com.laimburggasse.aquariumcontrol.overview.OverviewScreenTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "OverviewScreenTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "overviewScreenDarkTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "overviewScreenLightTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "com.laimburggasse.aquariumcontrol.overview.data.OverviewRepositoryImplTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "OverviewRepositoryImplTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "overviewData emits Loading then Success when controller is selected and fetch is triggered": {
+      "result": "passed",
+      "message": ""
+    },
+    "overviewData emits Error result on API failure": {
+      "result": "passed",
+      "message": ""
+    },
+    "fetchOverviewData causes a re-fetch": {
+      "result": "passed",
+      "message": ""
+    },
+    "com.laimburggasse.aquariumcontrol.overview.presentation.OverviewViewModelTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "OverviewViewModelTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "successful repository fetch updates state to Success": {
+      "result": "passed",
+      "message": ""
+    },
+    "PollRefresh retains previous Success data without loading flicker": {
+      "result": "passed",
+      "message": ""
+    },
+    "Refresh event calls fetchOverviewData on repository": {
+      "result": "passed",
+      "message": ""
+    },
+    "init block calls fetchOverviewData on repository": {
+      "result": "passed",
+      "message": ""
+    },
+    "manual Refresh sets isRefreshing while retaining previous Success data": {
+      "result": "passed",
+      "message": ""
+    },
+    "failed repository fetch updates state to Error": {
+      "result": "passed",
+      "message": ""
+    },
+    "OverviewScreenLowLevelOffLightTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "OverviewScreenLowLevelOffDarkTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "OverviewScreenSuccessLightTest_{showBackground=true, uiMode=16}": {
+      "result": "passed",
+      "message": ""
+    },
+    "OverviewScreenSuccessLightTest_{device=spec:width=800dp,height=400dp,orientation=landscape, showBackground=true, uiMode=16}": {
+      "result": "passed",
+      "message": ""
+    },
+    "OverviewScreenSuccessDarkTest_{showBackground=true, uiMode=32}": {
+      "result": "passed",
+      "message": ""
+    },
+    "OverviewScreenSuccessDarkTest_{device=spec:width=800dp,height=400dp,orientation=landscape, showBackground=true, uiMode=32}": {
+      "result": "passed",
+      "message": ""
+    },
+    "OverviewScreenErrorLightTest_{showBackground=true, uiMode=16}": {
+      "result": "passed",
+      "message": ""
+    },
+    "OverviewScreenErrorLightTest_{device=spec:width=800dp,height=400dp,orientation=landscape, showBackground=true, uiMode=16}": {
+      "result": "passed",
+      "message": ""
+    },
+    "OverviewScreenErrorDarkTest_{showBackground=true, uiMode=32}": {
+      "result": "passed",
+      "message": ""
+    },
+    "OverviewScreenErrorDarkTest_{device=spec:width=800dp,height=400dp,orientation=landscape, showBackground=true, uiMode=32}": {
+      "result": "passed",
+      "message": ""
+    },
+    "com.laimburggasse.aquariumcontrol.overview.OverviewTileTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "OverviewTileTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "HeatingOffTileLightTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "WaterLevelHighTileLightTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "WaterTemperatureTileDarkTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "VentilationOnTileLightTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "WaterLevelNeutralTileDarkTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "WaterLevelLowTileLightTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "VentilationOffTileLightTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "VentilationOnTileDarkTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "WaterLevelNeutralTileLightTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "HeatingOnTileLightTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "HeatingOnTileDarkTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "ConductivityTileLightTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "ConductivityTileDarkTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "VentilationOffTileDarkTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "PhTileDarkTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "WaterTemperatureTileLightTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "PhTileLightTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "HeatingOffTileDarkTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "WaterLevelHighTileDarkTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "WaterLevelLowTileDarkTest": {
       "result": "passed",
       "message": ""
     },
@@ -2148,10 +2364,6 @@
       "result": "passed",
       "message": ""
     },
-    "successful repository fetch updates state to Success": {
-      "result": "passed",
-      "message": ""
-    },
     "onRefillEvent StartControl calls sendStartRequest on repository": {
       "result": "passed",
       "message": ""
@@ -2168,23 +2380,27 @@
       "result": "passed",
       "message": ""
     },
-    "failed repository fetch updates state to Error": {
-      "result": "passed",
-      "message": ""
-    },
     "repository error events are re-emitted as ShowToast screen events": {
       "result": "passed",
       "message": ""
     },
-    "com.laimburggasse.aquariumcontrol.refill.history.RefillHistoryScreenTest": {
+    "com.laimburggasse.aquariumcontrol.refill.entry.RefillScreenTest": {
       "result": "passed",
       "message": ""
     },
-    "com.laimburggasse.aquariumcontrol.refill.history.RefillHistoryLogEntryComposableTest": {
+    "RefillScreenDarkTest_{showBackground=true, uiMode=32}": {
       "result": "passed",
       "message": ""
     },
-    "RefillHistoryLogEntryComposableTest": {
+    "RefillScreenDarkTest_{device=spec:width=800dp,height=400dp,orientation=landscape, showBackground=true, uiMode=32}": {
+      "result": "passed",
+      "message": ""
+    },
+    "RefillScreenLightTest_{showBackground=true, uiMode=16}": {
+      "result": "passed",
+      "message": ""
+    },
+    "RefillScreenLightTest_{device=spec:width=800dp,height=400dp,orientation=landscape, showBackground=true, uiMode=16}": {
       "result": "passed",
       "message": ""
     },
@@ -2196,15 +2412,35 @@
       "result": "passed",
       "message": ""
     },
-    "com.laimburggasse.aquariumcontrol.refill.entry.RefillScreenTest": {
+    "RefillStateComposableDarkTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "RefillStateComposableLightTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "com.laimburggasse.aquariumcontrol.refill.history.RefillHistoryLogEntryComposableTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "RefillHistoryLogEntryComposableTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "RefillEventComposableLightTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "RefillEventComposableDarkTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "com.laimburggasse.aquariumcontrol.refill.history.RefillHistoryScreenTest": {
       "result": "passed",
       "message": ""
     },
     "RefillHistoryScreenSuccessLightTest_{showBackground=true, uiMode=16}": {
-      "result": "passed",
-      "message": ""
-    },
-    "RefillHistoryScreenLoadingLightTest_{showBackground=true, uiMode=16}": {
       "result": "passed",
       "message": ""
     },
@@ -2216,15 +2452,7 @@
       "result": "passed",
       "message": ""
     },
-    "RefillEventComposableDarkTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "RefillStateComposableDarkTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "RefillScreenLightTest_{device=spec:width=800dp,height=400dp,orientation=landscape, showBackground=true, uiMode=16}": {
+    "RefillHistoryScreenSuccessDarkTest_{device=spec:width=800dp,height=400dp,orientation=landscape, showBackground=true, uiMode=32}": {
       "result": "passed",
       "message": ""
     },
@@ -2232,35 +2460,15 @@
       "result": "passed",
       "message": ""
     },
-    "RefillHistoryScreenSuccessDarkTest_{device=spec:width=800dp,height=400dp,orientation=landscape, showBackground=true, uiMode=32}": {
-      "result": "passed",
-      "message": ""
-    },
-    "RefillScreenDarkTest_{device=spec:width=800dp,height=400dp,orientation=landscape, showBackground=true, uiMode=32}": {
-      "result": "passed",
-      "message": ""
-    },
     "RefillHistoryScreenLoadingDarkTest_{device=spec:width=800dp,height=400dp,orientation=landscape, showBackground=true, uiMode=32}": {
       "result": "passed",
       "message": ""
     },
-    "RefillScreenDarkTest_{showBackground=true, uiMode=32}": {
-      "result": "passed",
-      "message": ""
-    },
-    "RefillScreenLightTest_{showBackground=true, uiMode=16}": {
+    "RefillHistoryScreenLoadingLightTest_{showBackground=true, uiMode=16}": {
       "result": "passed",
       "message": ""
     },
     "RefillHistoryScreenLoadingLightTest_{device=spec:width=800dp,height=400dp,orientation=landscape, showBackground=true, uiMode=16}": {
-      "result": "passed",
-      "message": ""
-    },
-    "RefillEventComposableLightTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "RefillStateComposableLightTest": {
       "result": "passed",
       "message": ""
     },
@@ -2400,6 +2608,94 @@
       "result": "passed",
       "message": ""
     },
+    "com.laimburggasse.aquariumcontrol.e2e.SystemE2ePhase2Test": {
+      "result": "passed",
+      "message": ""
+    },
+    "SystemE2ePhase2Test": {
+      "result": "passed",
+      "message": ""
+    },
+    "testRemoteRefillStopAndStartViaPosixMqIpc": {
+      "result": "passed",
+      "message": ""
+    },
+    "testClosedLoopHeatingSetpointReaction": {
+      "result": "passed",
+      "message": ""
+    },
+    "testRemoteFeedExecutionViaPosixMqLogsToDatabase": {
+      "result": "passed",
+      "message": ""
+    },
+    "testRemoteBallingExecutionViaPosixMqLogsToDatabase": {
+      "result": "passed",
+      "message": ""
+    },
+    "testClosedLoopVentilationSetpointReaction": {
+      "result": "passed",
+      "message": ""
+    },
+    "testHeatingScheduleInhibitionClosesControlLoop": {
+      "result": "passed",
+      "message": ""
+    },
+    "testLiveSimulatorTelemetryAndDatabaseRecording": {
+      "result": "passed",
+      "message": ""
+    },
+    "com.laimburggasse.aquariumcontrol.e2e.SystemE2eTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "SystemE2eTest": {
+      "result": "passed",
+      "message": ""
+    },
+    "testAuthenticationValidAndInvalidCredentials": {
+      "result": "passed",
+      "message": ""
+    },
+    "testOverviewLiveTelemetryAndRefillState": {
+      "result": "passed",
+      "message": ""
+    },
+    "testHistoryLogsIncludeAbortedFlag": {
+      "result": "passed",
+      "message": ""
+    },
+    "testActuatorScheduleReadAndUpdateRoundTrip": {
+      "result": "passed",
+      "message": ""
+    },
+    "testFeedProfileCreateUpdateExecuteAndDeleteLifecycle": {
+      "result": "passed",
+      "message": ""
+    },
+    "testVentilationSetpointsCrudAndSanityGuard": {
+      "result": "passed",
+      "message": ""
+    },
+    "testHeatingStatsReadFromDatabase": {
+      "result": "passed",
+      "message": ""
+    },
+    "testFeedScheduleCreateUpdateAndDeleteLifecycle": {
+      "result": "passed",
+      "message": ""
+    },
+    "testTimeDataSeriesReadFromDatabase": {
+      "result": "passed",
+      "message": ""
+    },
+    "testHeatingSetpointsCrudAndSanityGuard": {
+      "result": "passed",
+      "message": ""
+    },
+    "testBallingProfilesReadAndUpdatePersistence": {
+      "result": "passed",
+      "message": ""
+    },
     "iosSimulatorArm64Test.com.laimburggasse.aquariumcontrol.di.IosBridgeExportTest": {
       "result": "passed",
       "message": ""
@@ -2421,6 +2717,10 @@
       "message": ""
     },
     "remote_mediator_refresh_and_append_cache_entries_and_stop_at_history_start[jvm]": {
+      "result": "passed",
+      "message": ""
+    },
+    "history_dtos_parse_aborted_and_migration_5_6_adds_aborted_column[jvm]": {
       "result": "passed",
       "message": ""
     },
@@ -2473,170 +2773,6 @@
       "message": ""
     },
     "session_manager_selects_profile_exposes_credentials_and_persists_default[jvm]": {
-      "result": "passed",
-      "message": ""
-    },
-    "com.laimburggasse.aquariumcontrol.overview.OverviewScreenTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "OverviewScreenTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "overviewScreenDarkTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "overviewScreenLightTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "com.laimburggasse.aquariumcontrol.overview.data.OverviewRepositoryImplTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "OverviewRepositoryImplTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "overviewData emits Loading then Success when controller is selected and fetch is triggered": {
-      "result": "passed",
-      "message": ""
-    },
-    "overviewData emits Error result on API failure": {
-      "result": "passed",
-      "message": ""
-    },
-    "fetchOverviewData causes a re-fetch": {
-      "result": "passed",
-      "message": ""
-    },
-    "com.laimburggasse.aquariumcontrol.overview.presentation.OverviewViewModelTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "OverviewViewModelTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "Refresh event calls fetchOverviewData on repository": {
-      "result": "passed",
-      "message": ""
-    },
-    "init block calls fetchOverviewData on repository": {
-      "result": "passed",
-      "message": ""
-    },
-    "com.laimburggasse.aquariumcontrol.overview.OverviewTimestampComposableTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "OverviewTimestampComposableTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "com.laimburggasse.aquariumcontrol.overview.OverviewAmbientComposableTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "OverviewAmbientComposableTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "com.laimburggasse.aquariumcontrol.overview.OverviewActuatorsComposableTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "OverviewActuatorsComposableTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "com.laimburggasse.aquariumcontrol.overview.OverviewControllerComposableTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "OverviewControllerComposableTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "com.laimburggasse.aquariumcontrol.overview.OverviewWaterSignalsComposableTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "OverviewWaterSignalsComposableTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "OverviewTimestampComposableDarkTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "OverviewScreenErrorLightTest_{device=spec:width=800dp,height=400dp,orientation=landscape, showBackground=true, uiMode=16}": {
-      "result": "passed",
-      "message": ""
-    },
-    "OverviewAmbientComposableLightTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "OverviewActuatorsComposableLightTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "OverviewScreenSuccessLightTest_{showBackground=true, uiMode=16}": {
-      "result": "passed",
-      "message": ""
-    },
-    "OverviewScreenSuccessDarkTest_{device=spec:width=800dp,height=400dp,orientation=landscape, showBackground=true, uiMode=32}": {
-      "result": "passed",
-      "message": ""
-    },
-    "OverviewControllerComposableDarkTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "OverviewScreenSuccessLightTest_{device=spec:width=800dp,height=400dp,orientation=landscape, showBackground=true, uiMode=16}": {
-      "result": "passed",
-      "message": ""
-    },
-    "OverviewTimestampComposableLightTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "OverviewWaterSignalsComposableLightTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "OverviewScreenErrorDarkTest_{device=spec:width=800dp,height=400dp,orientation=landscape, showBackground=true, uiMode=32}": {
-      "result": "passed",
-      "message": ""
-    },
-    "OverviewControllerComposableLightTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "OverviewScreenErrorDarkTest_{showBackground=true, uiMode=32}": {
-      "result": "passed",
-      "message": ""
-    },
-    "OverviewAmbientComposableDarkTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "OverviewScreenErrorLightTest_{showBackground=true, uiMode=16}": {
-      "result": "passed",
-      "message": ""
-    },
-    "OverviewWaterSignalsComposableDarkTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "OverviewActuatorsComposableDarkTest": {
-      "result": "passed",
-      "message": ""
-    },
-    "OverviewScreenSuccessDarkTest_{showBackground=true, uiMode=32}": {
       "result": "passed",
       "message": ""
     },
