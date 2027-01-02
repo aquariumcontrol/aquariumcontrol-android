@@ -45,7 +45,9 @@ import com.laimburggasse.aquariumcontrol.info.BuildConfig
 import com.laimburggasse.aquariumcontrol.info.R
 
 @Composable
-fun InfoHeaderComposable() {
+fun InfoHeaderComposable(
+    appVersion: String = "Version: 3.5.0 (Build 21)",
+) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -87,7 +89,7 @@ fun InfoHeaderComposable() {
             textAlign = TextAlign.Center
         )
         Text(
-            text = stringResource(id = R.string.aquarium_control_version),
+            text = appVersion,
             textAlign = TextAlign.Center,
             style = MaterialTheme.typography.bodySmall
         )

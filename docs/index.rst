@@ -21,3 +21,4 @@ aggregated and built centrally by ``aquariumcontrol-doc`` (Option B).
    requirements/index
    generated_traces
    verification
+   release

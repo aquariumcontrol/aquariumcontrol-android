@@ -48,7 +48,9 @@ import com.mikepenz.aboutlibraries.util.withContext
 
 // [impl->SW_REQ__android__ui_info_and_licenses]
 @Composable
-fun InfoScreen() {
+fun InfoScreen(
+    appVersion: String = "Version: 3.5.0 (Build 21)",
+) {
     // This screen displays information about the app, the developer and the licenses.
     val context: Context = LocalContext.current
 
@@ -76,7 +78,7 @@ fun InfoScreen() {
                 modifier = Modifier.fillMaxSize(),
                 header = {
                     item {
-                        InfoHeaderComposable()
+                        InfoHeaderComposable(appVersion = appVersion)
                     }
                 }
             )

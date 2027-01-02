@@ -681,7 +681,11 @@ class MainActivity : ComponentActivity() {
                         MainScaffold(
                             isControllerLoaded,
                             navigationRouteSource = ViewNavigationRoutes.info,
-                            screenContent = { InfoScreen() },
+                            screenContent = {
+                                InfoScreen(
+                                    appVersion = "Version: ${BuildConfig.VERSION_NAME} (Build ${BuildConfig.VERSION_CODE})"
+                                )
+                            },
                             onNavigate = { event ->
                                 navHostController.handleMainDropDownMenuNavigation(
                                     event,
