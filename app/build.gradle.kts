@@ -49,7 +49,7 @@ android {
         applicationId = "com.laimburggasse.aquariumcontrol"
         minSdk = 26
         targetSdk = 37
-        versionCode = 21
+        versionCode = 22
         versionName = "3.5.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
