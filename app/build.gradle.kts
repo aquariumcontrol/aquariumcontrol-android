@@ -72,8 +72,8 @@ android {
         applicationId = "com.laimburggasse.aquariumcontrol"
         minSdk = 26
         targetSdk = 37
-        versionCode = 22
-        versionName = "3.5.0"
+        versionCode = 23
+        versionName = "3.6.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         testInstrumentationRunnerArguments["clearPackageData"] = "false"
